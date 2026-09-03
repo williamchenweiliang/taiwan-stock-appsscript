@@ -1,0 +1,13 @@
+# Credentials & Keys
+.clasprc.json
+*.secret.json
+.env
+
+# System & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
