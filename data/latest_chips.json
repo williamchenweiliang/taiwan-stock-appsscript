@@ -1,30 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T23:38:51+08:00",
-  "date": "2026-12-03",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-04T21:07:56+08:00",
+  "date": "2026-12-04",
+  "as_of": "2026-12-04",
   "status": "final",
   "turnover": {
-    "shares": 10118164570,
-    "amount_twd": 783412230305,
-    "amount_billion_twd": 7834.12,
-    "transactions": 3662339,
-    "taiex_close": 42043.09,
-    "change": 791.08,
-    "avg_5d": 9175.58,
-    "avg_20d": 9597.74,
-    "avg_5d_twd": 917558330008,
-    "avg_20d_twd": 959773881423,
-    "rel_v5": 0.8538,
-    "rel_v20": 0.8162,
+    "shares": 10774189769,
+    "amount_twd": 883371748830,
+    "amount_billion_twd": 8833.72,
+    "transactions": 4398910,
+    "taiex_close": 40963.46,
+    "change": -1079.63,
+    "avg_5d": 9553.01,
+    "avg_20d": 9378.89,
+    "avg_5d_twd": 955300521668,
+    "avg_20d_twd": 937888875932,
+    "rel_v5": 0.9247,
+    "rel_v20": 0.9419,
     "recent_20d": [
-      {
-        "date": "2026-11-06",
-        "amount_twd": 1321071858650,
-        "amount_billion_twd": 13210.72,
-        "shares": 19339729647,
-        "taiex_close": 39701.64
-      },
       {
         "date": "2026-11-09",
         "amount_twd": 877025617232,
@@ -157,37 +150,44 @@
         "amount_billion_twd": 7834.12,
         "shares": 10118164570,
         "taiex_close": 42043.09
+      },
+      {
+        "date": "2026-12-04",
+        "amount_twd": 883371748830,
+        "amount_billion_twd": 8833.72,
+        "shares": 10774189769,
+        "taiex_close": 40963.46
       }
     ]
   },
   "institutional_investors": [
     {
       "item": "自營商(自行買賣)",
-      "buy_twd": 9666681537,
-      "sell_twd": 5444245945,
-      "net_twd": 4222435592,
-      "net_billion_twd": 42.22
+      "buy_twd": 8109054798,
+      "sell_twd": 10854915563,
+      "net_twd": -2745860765,
+      "net_billion_twd": -27.46
     },
     {
       "item": "自營商(避險)",
-      "buy_twd": 4670602896,
-      "sell_twd": 1662889696,
-      "net_twd": 3007713200,
-      "net_billion_twd": 30.08
+      "buy_twd": 2485907622,
+      "sell_twd": 4661324943,
+      "net_twd": -2175417321,
+      "net_billion_twd": -21.75
     },
     {
       "item": "投信",
-      "buy_twd": 31104333007,
-      "sell_twd": 21872048326,
-      "net_twd": 9232284681,
-      "net_billion_twd": 92.32
+      "buy_twd": 26343367656,
+      "sell_twd": 18938116435,
+      "net_twd": 7405251221,
+      "net_billion_twd": 74.05
     },
     {
       "item": "外資及陸資(不含外資自營商)",
-      "buy_twd": 309671789540,
-      "sell_twd": 275294946065,
-      "net_twd": 34376843475,
-      "net_billion_twd": 343.77
+      "buy_twd": 326602340193,
+      "sell_twd": 367820699432,
+      "net_twd": -41218359239,
+      "net_billion_twd": -412.18
     },
     {
       "item": "外資自營商",
@@ -198,41 +198,41 @@
     },
     {
       "item": "合計",
-      "buy_twd": 355113406980,
-      "sell_twd": 304274130032,
-      "net_twd": 50839276948,
-      "net_billion_twd": 508.39
+      "buy_twd": 363540670269,
+      "sell_twd": 402275056373,
+      "net_twd": -38734386104,
+      "net_billion_twd": -387.34
     }
   ],
   "tpex_institutional": {
     "provider": "TPEx",
     "dataset": "上櫃三大法人買賣金額彙總表",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "matches_as_of": true,
     "summary": {
-      "foreign_net_twd": 3571014575,
-      "foreign_net_billion_twd": 35.71,
-      "trust_net_twd": 2050874333,
-      "trust_net_billion_twd": 20.51,
-      "dealer_net_twd": 2372961485,
-      "dealer_net_billion_twd": 23.73,
-      "total_net_twd": 7994850393,
-      "total_net_billion_twd": 79.95
+      "foreign_net_twd": -12134710771,
+      "foreign_net_billion_twd": -121.35,
+      "trust_net_twd": 2224195351,
+      "trust_net_billion_twd": 22.24,
+      "dealer_net_twd": -1180691433,
+      "dealer_net_billion_twd": -11.81,
+      "total_net_twd": -11091206853,
+      "total_net_billion_twd": -110.91
     },
     "items": [
       {
         "item": "外資及陸資合計",
-        "buy_twd": 60852683873,
-        "sell_twd": 57281669298,
-        "net_twd": 3571014575,
-        "net_billion_twd": 35.71
+        "buy_twd": 63400487946,
+        "sell_twd": 75535198717,
+        "net_twd": -12134710771,
+        "net_billion_twd": -121.35
       },
       {
         "item": "外資及陸資(不含自營商)",
-        "buy_twd": 60852683873,
-        "sell_twd": 57281669298,
-        "net_twd": 3571014575,
-        "net_billion_twd": 35.71
+        "buy_twd": 63400487946,
+        "sell_twd": 75535198717,
+        "net_twd": -12134710771,
+        "net_billion_twd": -121.35
       },
       {
         "item": "外資自營商",
@@ -243,80 +243,80 @@
       },
       {
         "item": "投信",
-        "buy_twd": 7109352994,
-        "sell_twd": 5058478661,
-        "net_twd": 2050874333,
-        "net_billion_twd": 20.51
+        "buy_twd": 5744940926,
+        "sell_twd": 3520745575,
+        "net_twd": 2224195351,
+        "net_billion_twd": 22.24
       },
       {
         "item": "自營商合計",
-        "buy_twd": 4869895642,
-        "sell_twd": 2496934157,
-        "net_twd": 2372961485,
-        "net_billion_twd": 23.73
+        "buy_twd": 3249191380,
+        "sell_twd": 4429882813,
+        "net_twd": -1180691433,
+        "net_billion_twd": -11.81
       },
       {
         "item": "自營商(自行買賣)",
-        "buy_twd": 2342160576,
-        "sell_twd": 1105188229,
-        "net_twd": 1236972347,
-        "net_billion_twd": 12.37
+        "buy_twd": 1229016875,
+        "sell_twd": 1403601220,
+        "net_twd": -174584345,
+        "net_billion_twd": -1.75
       },
       {
         "item": "自營商(避險)",
-        "buy_twd": 2527735066,
-        "sell_twd": 1391745928,
-        "net_twd": 1135989138,
-        "net_billion_twd": 11.36
+        "buy_twd": 2020174505,
+        "sell_twd": 3026281593,
+        "net_twd": -1006107088,
+        "net_billion_twd": -10.06
       },
       {
         "item": "三大法人合計*",
-        "buy_twd": 72831932509,
-        "sell_twd": 64837082116,
-        "net_twd": 7994850393,
-        "net_billion_twd": 79.95
+        "buy_twd": 72394620252,
+        "sell_twd": 83485827105,
+        "net_twd": -11091206853,
+        "net_billion_twd": -110.91
       }
     ]
   },
   "margin_trading": [
     [
       "融資(交易單位)",
-      "336,770",
-      "358,091",
-      "9,969",
-      "8,626,384",
-      "8,595,094"
+      "384,184",
+      "493,367",
+      "6,191",
+      "8,595,096",
+      "8,479,722"
     ],
     [
       "融券(交易單位)",
-      "19,332",
-      "25,756",
-      "2,298",
-      "202,320",
-      "206,446"
+      "20,316",
+      "26,910",
+      "1,532",
+      "206,446",
+      "211,508"
     ],
     [
       "融資金額(仟元)",
-      "24,722,344",
-      "20,214,941",
-      "795,065",
-      "434,179,578",
-      "437,891,916"
+      "26,230,236",
+      "26,749,543",
+      "391,562",
+      "437,891,989",
+      "436,981,120"
     ]
   ],
   "taifex_foreign_tx": {
     "provider": "TAIFEX",
     "source": "futContractsDateDown_csv",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "matches_as_of": true,
     "contract": "臺股期貨",
     "identity": "外資及陸資",
-    "trading_volume_long": 55598,
-    "trading_volume_short": 55105,
-    "trading_volume_net": 493,
-    "open_interest_long": 7650,
-    "open_interest_short": 114338,
-    "open_interest_net": -106688,
+    "trading_volume_long": 77527,
+    "trading_volume_short": 74411,
+    "trading_volume_net": 3116,
+    "open_interest_long": 7311,
+    "open_interest_short": 110897,
+    "open_interest_net": -103586,
     "math_verified": true
   },
   "errors": []
