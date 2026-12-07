@@ -1,12 +1,12 @@
 {
   "status": "READY",
-  "as_of": "2026-12-04",
-  "generated_at": "2026-12-04T20:18:51+08:00",
-  "analysis_file": "analysis_input/stock_analysis_input_20261204.json",
-  "analysis_file_id": "1Md-c6_6YQcJKPHv14MBvmktPbbvRs3d3",
-  "analysis_file_url": "https://drive.google.com/file/d/1Md-c6_6YQcJKPHv14MBvmktPbbvRs3d3/view",
-  "daily_file": "daily/2026/12/stock_metrics_20261204.json",
-  "daily_file_id": "1VIIPIbUqW4EPrGhg2CQah_SCSbnLFVQt",
-  "daily_file_url": "https://drive.google.com/file/d/1VIIPIbUqW4EPrGhg2CQah_SCSbnLFVQt/view",
+  "as_of": "2026-12-07",
+  "generated_at": "2026-12-07T20:18:24+08:00",
+  "analysis_file": "analysis_input/stock_analysis_input_20261207.json",
+  "analysis_file_id": "1i6NMtgKK0_QW73fePii7FGiR1L1zL03U",
+  "analysis_file_url": "https://drive.google.com/file/d/1i6NMtgKK0_QW73fePii7FGiR1L1zL03U/view",
+  "daily_file": "daily/2026/12/stock_metrics_20261207.json",
+  "daily_file_id": "1mk7fw7zG1GD3roBOAM6X1hrWTqweXaQ-",
+  "daily_file_url": "https://drive.google.com/file/d/1mk7fw7zG1GD3roBOAM6X1hrWTqweXaQ-/view",
   "stock_count": 13
 }
