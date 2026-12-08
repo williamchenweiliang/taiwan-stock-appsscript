@@ -1,4 +1,5 @@
 // #region 異動紀錄
+//20261208 william 整合新的技術分析規則 新增李永年量價波段與外資訊號，固定11檔並補足20日分析歷史
 //20261203 陳威良 線上問題 新增GitHub公開資料同步(publishToGithub_與syncLatestStockToGithub)，供Gemini背景排程讀取最新個股分析JSON
 //20261202 陳威良 線上問題 新增2330近6個月連續日線重建入口(rebuildStockHistory2330)修正均線偏差，並強化日常斷層自動填補機制
 //20261127 陳威良 線上問題 精簡analysis_input之recent_records解決檔案超過2MB致ChatGPT讀取截斷問題，並於ready/latest.json補齊檔案直連ID與URL及新增快取重產入口
@@ -25,8 +26,14 @@ const CONFIG = Object.freeze({
     '2330':'台積電','3231':'緯創','2327':'國巨','2344':'華邦電','2891':'中信金',
     '2610':'華航','2618':'長榮航','2317':'鴻海','3037':'欣興','2303':'聯電'
     */
+    //20261208 william 整合新的技術分析規則 固定8檔個股與3檔ETF，排除聯電及清單外華航
+    /*
     '2330':'台積電','3231':'緯創','2327':'國巨','2344':'華邦電','2891':'中信金',
     '2610':'華航','2618':'長榮航','2317':'鴻海','3037':'欣興','2303':'聯電',
+    '00632R':'元大台灣50反1','00631L':'元大台灣50正2','0050':'元大台灣50'
+    */
+    '2330':'台積電','3231':'緯創','2327':'國巨','2344':'華邦電','2891':'中信金',
+    '2618':'長榮航','2317':'鴻海','3037':'欣興',
     '00632R':'元大台灣50反1','00631L':'元大台灣50正2','0050':'元大台灣50'
   })
 });
@@ -786,6 +793,113 @@ function regenerateLatestOutputs(){
   finally{lock.releaseLock();}
 }
 
+/**
+ * 李永年量價與波段訊號。dailyBars 為 enrichBars_ 的日 K，依日期由舊到新。
+ * instFlows 為同期間的 {date, foreign_net_shares} 陣列；缺值不得補零或跳日。
+ * 純記憶體運算，不修改輸入，也不讀取 Drive、快取或外部服務。
+ */
+function calcLionTechnicalSignals(dailyBars, instFlows) {
+  const bars = dailyBars || [], count = bars.length;
+  const signals = {
+    vol_spike_ref:null, vol_spike_status:'量能資料不足，無法判定爆量',
+    rebound_pct:null, recovery_rate_pct:null, rebound_status:'波段資料不足（需近60個交易日）',
+    foreign_consec_days:null, foreign_3d_sum:null, chip_divergence_flag:false
+  };
+  if (!count) return signals;
+  const latest = bars[count - 1], recentStart = Math.max(0, count - 5);
+  let spikeIndex = -1, completeVolumeWindow = count >= 5;
+  for (let i = recentStart; i < count; i++) {
+    const bar = bars[i], volume = bar.volume;
+    if (!volume || !Number.isFinite(volume.shares) || volume.shares < 0 ||
+        !Number.isFinite(volume.avg_20d) || volume.avg_20d <= 0 ||
+        !Number.isFinite(bar.high) || !Number.isFinite(bar.low) || !Number.isFinite(bar.close)) {
+      completeVolumeWindow = false;
+      continue;
+    }
+    // 均量採用爆量當日既有 V20（包含當日），同量時採較近期的 K 棒。
+    if (volume.shares >= volume.avg_20d * 1.8 &&
+        (spikeIndex < 0 || volume.shares >= bars[spikeIndex].volume.shares)) spikeIndex = i;
+  }
+  if (spikeIndex >= 0) {
+    const spike = bars[spikeIndex], after = bars.slice(spikeIndex + 1);
+    const elapsed = count - 1 - spikeIndex;
+    signals.vol_spike_ref = {
+      spike_date:spike.date, spike_high:spike.high, spike_low:spike.low,
+      spike_close:spike.close, days_elapsed:elapsed
+    };
+    if (after.some(bar => Number.isFinite(bar.close) && bar.close < spike.low)) {
+      signals.vol_spike_status = '爆量轉出貨量（跌破大量低點，上方形成套牢壓力）';
+    } else if (after.some(bar => !Number.isFinite(bar.close))) {
+      signals.vol_spike_status = '大量區資料不足，無法確認低點防守與換手結果';
+    } else if (after.some(bar => bar.close > spike.high)) {
+      signals.vol_spike_status = '爆量換手成功（站穩大量高點，支撐上移至大量低點）';
+    } else if (elapsed >= 3 && latest.close < spike.close) {
+      signals.vol_spike_status = '爆量三日未站穩（動能轉弱，嚴防轉為出貨量）';
+    } else {
+      signals.vol_spike_status = '大量區消化觀察中（第 ' + elapsed + ' 日，守穩低點 ' + spike.low + '）';
+    }
+  } else if (completeVolumeWindow) {
+    signals.vol_spike_status = '近期無顯著爆量';
+  }
+
+  const swing = bars.slice(-60);
+  if (swing.length === 60 && Number.isFinite(latest.close) && latest.close > 0 &&
+      swing.every(bar => Number.isFinite(bar.high) && Number.isFinite(bar.low) && bar.low > 0 && bar.high >= bar.low)) {
+    let highIndex = 0, lowIndex = 0;
+    swing.forEach((bar, i) => {
+      if (bar.high > swing[highIndex].high) highIndex = i;
+      if (bar.low <= swing[lowIndex].low) lowIndex = i;
+    });
+    const high = swing[highIndex].high, low = swing[lowIndex].low;
+    const rebound = (latest.close - low) / low * 100;
+    const recovery = highIndex < lowIndex && high > low ? (latest.close - low) / (high - low) * 100 : null;
+    signals.rebound_pct = round_(rebound);
+    signals.recovery_rate_pct = round_(recovery);
+    // 以未四捨五入值比較門檻，只容忍機器浮點誤差；紅／黑 K 依收盤與開盤判定。
+    const atLeast = (value, threshold) => value !== null &&
+      value >= threshold - Number.EPSILON * Math.max(1, Math.abs(value), threshold) * 8;
+    if (!Number.isFinite(latest.open)) {
+      signals.rebound_status = '當日開盤資料不足，無法判定反彈轉強或轉弱';
+    } else if (atLeast(rebound, 45) || atLeast(recovery, 50)) {
+      signals.rebound_status = latest.close < latest.open
+        ? '反彈滿足轉回檔（漲多就是最大利空，防技術性修正）'
+        : latest.close > latest.open
+          ? '反彈已達滿足區（漲幅已大，切忌盲目追高）'
+          : '反彈已達滿足區（當日十字線，留意轉折風險）';
+    } else if (recovery !== null && !atLeast(recovery, 38.2) && latest.close < latest.open) {
+      signals.rebound_status = '弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）';
+    } else {
+      signals.rebound_status = recovery === null ? '波段觀察中（未形成先高後低，回補率不適用）' : '反彈尚未達滿足區（持續觀察量價與支撐）';
+    }
+  }
+
+  const flowByDate = Object.create(null);
+  (instFlows || []).forEach(flow => {
+    if (flow && flow.date) flowByDate[flow.date] = flow.foreign_net_shares;
+  });
+  const currentFlow = flowByDate[latest.date];
+  if (Number.isFinite(currentFlow)) {
+    const direction = Math.sign(currentFlow);
+    let consecutive = 0;
+    if (direction) {
+      for (let i = count - 1; i >= 0; i--) {
+        const value = flowByDate[bars[i].date];
+        if (!Number.isFinite(value) || Math.sign(value) !== direction) break;
+        consecutive++;
+      }
+    }
+    signals.foreign_consec_days = direction * consecutive;
+  }
+  const lastThree = bars.slice(-3).map(bar => flowByDate[bar.date]);
+  if (lastThree.length === 3 && lastThree.every(Number.isFinite)) {
+    signals.foreign_3d_sum = lastThree.reduce((sum, value) => sum + value, 0);
+  }
+  // 三日報酬採 C[t] 相對 C[t-3]，與既有 momentum.return_3d_pct 定義一致。
+  signals.chip_divergence_flag = count >= 4 && signals.foreign_consec_days <= -3 &&
+    Number.isFinite(latest.close) && Number.isFinite(bars[count - 4].close) && latest.close > bars[count - 4].close;
+  return signals;
+}
+
 function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly){
   const symbols=Object.keys(CONFIG.STOCKS),stocks={};
   symbols.forEach(s=>{const latest=daily[s].filter(x=>x.date<=asOf).slice(-1)[0];stocks[s]={symbol:s,name:CONFIG.STOCKS[s],latest};});
@@ -796,7 +910,18 @@ function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly){
   upsertJson_(ensurePath_(folders.monthly,[asOf.slice(0,4)]),'stock_metrics_'+month.replace('-','')+'.json',Object.assign(baseDoc_('monthly',asOf,generatedAt),{period:month,stocks:monthStocks}));
   const year=asOf.slice(0,4),yearStocks={};symbols.forEach(s=>{const row=yearly[s].filter(x=>x.date.slice(0,4)===year).slice(-1)[0];yearStocks[s]={symbol:s,name:CONFIG.STOCKS[s],latest:row};});
   upsertJson_(folders.yearly,'stock_metrics_'+year+'.json',Object.assign(baseDoc_('yearly',asOf,generatedAt),{period:year,stocks:yearStocks}));
-  const analysis={};symbols.forEach(s=>analysis[s]={symbol:s,name:CONFIG.STOCKS[s],latest:stocks[s].latest,recent_records:daily[s].filter(x=>x.date<=asOf).slice(-15).map(compactRecentRecord_)});
+
+  //20261208 william 整合新的技術分析規則 使用完整日線純運算並合併訊號，保留既有欄位及20日繪圖資料
+  //const analysis={};symbols.forEach(s=>analysis[s]={symbol:s,name:CONFIG.STOCKS[s],latest:stocks[s].latest,recent_records:daily[s].filter(x=>x.date<=asOf).slice(-15).map(compactRecentRecord_)});
+  const analysis = {};
+  symbols.forEach(s => {
+    const dailyBars = daily[s].filter(bar => bar.date <= asOf);
+    const instFlows = dailyBars.map(bar => ({date:bar.date,
+      foreign_net_shares:bar.institutional ? bar.institutional.foreign_net_shares : null}));
+    analysis[s] = Object.assign({symbol:s,name:CONFIG.STOCKS[s],latest:stocks[s].latest,
+      recent_records:dailyBars.slice(-20).map(compactRecentRecord_)}, calcLionTechnicalSignals(dailyBars, instFlows));
+  });
+
   const analysisName='stock_analysis_input_'+asOf.replace(/-/g,'')+'.json';
   const analysisDoc=Object.assign(baseDoc_('analysis_input',asOf,generatedAt),{stocks:analysis});
   const analysisFile=upsertJson_(folders.analysis_input,analysisName,analysisDoc);
