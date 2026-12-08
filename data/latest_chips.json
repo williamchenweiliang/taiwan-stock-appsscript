@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T21:07:59+08:00",
+  "generated_at": "2026-12-08T23:35:48+08:00",
   "date": "2026-12-08",
   "as_of": "2026-12-08",
   "status": "final",
@@ -318,6 +318,21 @@
     "open_interest_short": 107636,
     "open_interest_net": -97085,
     "math_verified": true
+  },
+  "lion_signals": {
+    "vol_spike_threshold_rel_v20": 1.25,
+    "vol_spike_ref": null,
+    "vol_spike_status": "近期無顯著大量",
+    "rebound_pct": 9.97,
+    "recovery_rate_pct": 24.33,
+    "rebound_status": "反彈尚未達滿足區（持續觀察量價與支撐）",
+    "volume_rebound_warning": true,
+    "rsi_bullish_divergence_hint": false,
+    "volume_rebound_status": "量縮反彈警訊（反彈量低於前日下跌量且尚無RSI底背離，追價無力慎防二次回測）",
+    "foreign_consec_days": -3,
+    "foreign_3d_sum_billion_twd": -768.71,
+    "chip_divergence_flag": false,
+    "tx_net_change": null
   },
   "errors": []
 }
