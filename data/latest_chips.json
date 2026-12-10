@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T21:07:58+08:00",
+  "generated_at": "2026-12-10T23:35:53+08:00",
   "date": "2026-12-10",
   "as_of": "2026-12-10",
   "status": "final",
@@ -326,6 +326,27 @@
     "rebound_pct": 9.7,
     "recovery_rate_pct": 23.67,
     "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
+    "volume_rebound_detected": false,
+    "volume_rebound_level": "none",
+    "volume_ratio_vs_prev": 1.07,
+    "intraday_rebound_candle": false,
+    "daily_divergence_status": "none",
+    "daily_divergence_detail": {
+      "first_low": {
+        "date": "2026-12-07",
+        "close": 38886.28,
+        "rsi_6": 37.8631,
+        "rsi_12": 41.4845,
+        "confirmed": true
+      },
+      "second_low": {
+        "date": "2026-12-09",
+        "close": 38633.29,
+        "rsi_6": 36.3452,
+        "rsi_12": 40.7238,
+        "confirmed": true
+      }
+    },
     "volume_rebound_warning": false,
     "rsi_bullish_divergence_hint": false,
     "volume_rebound_status": "無量縮反彈警訊",
