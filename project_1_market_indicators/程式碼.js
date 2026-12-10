@@ -1,4 +1,5 @@
 // #region 異動紀錄
+//20261210 陳威良 規則與邏輯修正 修正5日融資淨變化口徑與交易日對齊、重構兩級量縮反彈與同日配對RSI底背離、補齊MA120與週線RSI、補跑追蹤GitHub推送狀態、強化備援驗證並移除孤立敘述
 //20261208 陳威良 整合新的技術分析規則 大盤整合李永年實戰量價波段、量縮反彈、外資連買賣背離與TX增減(lion_signals)
 //20261203 陳威良 線上問題 新增GitHub公開資料同步(publishToGithub_與syncLatestMarketToGithub)，供Gemini背景排程讀取最新大盤與籌碼JSON
 //20261202 陳威良 線上問題 整合根目錄快取檔與額外籌碼模組(成交值/三大法人/融資/期交所外資TX)，維持RWD雙端點與既有補跑相容；補齊近60日RSI與均線序列、近20日成交金額RelV20與上櫃三大法人
@@ -42,6 +43,9 @@ const CONFIG = Object.freeze({
   //20261208 陳威良 整合新的技術分析規則 新增大盤外資現貨與TX歷史滾動快取檔名
   CHIPS_HISTORY_FILE: 'market_chips_history.json',
 
+  //20261210 陳威良 規則與邏輯修正 新增GitHub發佈狀態追蹤檔名，確保補跑可自動補推
+  GITHUB_PUBLISH_STATE_FILE: 'github_publish_state.json',
+
   RETRIES: 4,
 
   //20261105 陳威良 線上問題 調整重試基準間隔降低TWSE頻率攔截
@@ -83,14 +87,18 @@ function runForDate_ (asOf) {
 
     const dailyFolder = ensurePath_(folders.daily, [asOf.slice(0, 4), asOf.slice(5, 7)]);
     const dailyDoc=dailyDocument_(daily,dayBar,generatedAt);
+    const recent5TradingDates = daily.slice(-5).map(x => x.date);
     const margin=fetchMargin_(asOf);
-    dailyDoc.margin_financing=margin?saveMargin_(folders,margin,generatedAt):{status:'pending',date:asOf,reason:'twse_margin_not_ready',checked_at:generatedAt};
+    //20261210 陳威良 規則與邏輯修正 傳入最近5個實際交易日供saveMargin_對齊計算，並改由共用發佈函式追蹤GitHub同步狀態
+    //dailyDoc.margin_financing=margin?saveMargin_(folders,margin,generatedAt):{status:'pending',date:asOf,reason:'twse_margin_not_ready',checked_at:generatedAt};
+    dailyDoc.margin_financing=margin?saveMargin_(folders,margin,generatedAt,recent5TradingDates):{status:'pending',date:asOf,reason:'twse_margin_not_ready',checked_at:generatedAt};
     upsertJson_(dailyFolder,'market_metrics_'+asOf.replace(/-/g,'')+'.json',dailyDoc);
 
     //20261202 陳威良 線上問題 同步輸出根目錄最新市場指標檔，便於外部快速讀取
     //20261203 陳威良 線上問題 同步發佈至GitHub公開data/latest_market_metrics.json（失敗不中斷主流程）
     upsertJson_(root, 'latest_market_metrics.json', dailyDoc);
-    publishToGithub_('data/latest_market_metrics.json', dailyDoc, `chore(data): update market metrics ${asOf}`);
+    //publishToGithub_('data/latest_market_metrics.json', dailyDoc, `chore(data): update market metrics ${asOf}`);
+    publishMarketArtifact_(folders, 'data/latest_market_metrics.json', dailyDoc, `chore(data): update market metrics ${asOf}`, asOf);
 
     const monthlyFolder = ensurePath_(folders.monthly, [asOf.slice(0, 4)]);
     upsertJson_(monthlyFolder, `market_metrics_${asOf.slice(0, 7).replace('-', '')}.json`, periodDocument_('monthly', monthBar, asOf, generatedAt));
@@ -193,27 +201,40 @@ function retryMissingMarginFinancing(){
 
     if(isCompleteMargin_(doc.margin_financing,asOf)){
       //20261202 陳威良 線上問題 融資已完整時一併確認根目錄快取(含60日records)與當日籌碼檔(含RelV20/TPEx)是否齊全
+      //20261210 陳威良 規則與邏輯修正 補寫Drive根目錄檔與既往GitHub推送失敗時皆透過共用函式補推，避免漏同步
       const compactDate=asOf.replace(/-/g,'');
       const latestDoc=readJsonByName_(root,'latest_market_metrics.json');
-      if(!latestDoc||latestDoc.date!==asOf||!Array.isArray(latestDoc.records)||latestDoc.records.length===0){
-        if(!Array.isArray(doc.records)||doc.records.length===0){
+      let updatedMetrics = false;
+      if(!latestDoc||latestDoc.date!==asOf||!Array.isArray(latestDoc.records)||latestDoc.records.length===0||!latestDoc.weekly_rsi){
+        if(!Array.isArray(doc.records)||doc.records.length===0||!doc.weekly_rsi){
           const cache=readJsonByName_(folders.state,CONFIG.CACHE_FILE);
           if(cache&&Array.isArray(cache.records)){
             const daily=enrichBars_(cache.records.filter(r=>r.date<=asOf).map(r=>({...r})));
             const dayBar=daily[daily.length-1];
-            if(dayBar&&dayBar.date===asOf)doc.records=buildRecentRecords_(daily,dayBar,60);
+            if(dayBar&&dayBar.date===asOf){
+              doc.records=buildRecentRecords_(daily,dayBar,60);
+              doc.metrics=dayBar.metrics;
+              doc.weekly_rsi=buildWeeklyRsi_(daily,asOf);
+            }
           }
         }
         upsertJson_(dailyFolder,fileName,doc);
         upsertJson_(root,'latest_market_metrics.json',doc);
+        updatedMetrics = true;
+      }
+      if (updatedMetrics || needsGithubPublish_(folders, 'data/latest_market_metrics.json', asOf)) {
+        publishMarketArtifact_(folders, 'data/latest_market_metrics.json', doc, `chore(data): retry publish market metrics ${asOf}`, asOf);
       }
       const existingChips=readJsonByName_(dailyFolder,'chips_'+compactDate+'.json');
       const chipsIncomplete=!existingChips||!existingChips.margin_trading||!existingChips.taifex_foreign_tx
         ||!existingChips.tpex_institutional||!existingChips.turnover||existingChips.turnover.rel_v20===undefined
-        ||!existingChips.lion_signals;
+        ||!existingChips.lion_signals||existingChips.lion_signals.volume_rebound_level===undefined;
       if(chipsIncomplete){
         const chipsStatus=tryUpdateExtraChips_(root,dailyFolder,asOf,nowIso_(),folders);
         return{status:'completed_chips_only',as_of:asOf,extra_chips:chipsStatus};
+      }
+      if (needsGithubPublish_(folders, 'data/latest_chips.json', asOf)) {
+        publishMarketArtifact_(folders, 'data/latest_chips.json', existingChips, `chore(data): retry publish market chips ${asOf}`, asOf);
       }
       return{status:'skipped',reason:'margin_already_complete',as_of:asOf};
     }
@@ -224,21 +245,26 @@ function retryMissingMarginFinancing(){
       upsertJson_(dailyFolder,fileName,doc);
       return{status:'pending',reason:'twse_margin_not_ready',as_of:asOf};
     }
-    doc.margin_financing=saveMargin_(folders,row,checkedAt);
+    const cacheForMargin = readJsonByName_(folders.state, CONFIG.CACHE_FILE);
+    const recent5Dates = (cacheForMargin && Array.isArray(cacheForMargin.records))
+      ? cacheForMargin.records.filter(r => r.date <= asOf).slice(-5).map(r => r.date) : null;
+    doc.margin_financing=saveMargin_(folders,row,checkedAt,recent5Dates);
     upsertJson_(dailyFolder,fileName,doc);
 
     //20261202 陳威良 線上問題 融資補抓完成後同步更新根目錄快取與當日籌碼檔
     //20261203 陳威良 線上問題 同步更新GitHub公開大盤指標JSON
-    //return{status:'completed',as_of:asOf,margin_financing:doc.margin_financing};
+    //20261210 陳威良 規則與邏輯修正 改用共用發佈函式追蹤GitHub同步結果
     upsertJson_(root,'latest_market_metrics.json',doc);
-    publishToGithub_('data/latest_market_metrics.json',doc,`chore(data): update market metrics with margin ${asOf}`);
+    publishMarketArtifact_(folders,'data/latest_market_metrics.json',doc,`chore(data): update market metrics with margin ${asOf}`,asOf);
     const chipsStatus=tryUpdateExtraChips_(root,dailyFolder,asOf,checkedAt,folders);
     return{status:'completed',as_of:asOf,margin_financing:doc.margin_financing,extra_chips:chipsStatus};
   }catch(error){writeErrorLog_(error);throw error;}finally{if(lockHeld)lock.releaseLock();}
 }
 
 function installMarginRetryTriggers(){
-  const defs=[{handler:'retryMarginAt2145',hour:21,minute:45},{handler:'retryMarginAt2330',hour:23,minute:30}];
+  //20261210 陳威良 規則與邏輯修正 首次融資補抓提前至21:25避免與晚間分析排程重疊（保留既有handler名稱向下相容）
+  //const defs=[{handler:'retryMarginAt2145',hour:21,minute:45},{handler:'retryMarginAt2330',hour:23,minute:30}];
+  const defs=[{handler:'retryMarginAt2145',hour:21,minute:25},{handler:'retryMarginAt2330',hour:23,minute:30}];
   const triggers=ScriptApp.getProjectTriggers(),created=[],existing=[];
   defs.forEach(def=>{
     if(triggers.some(t=>t.getHandlerFunction()===def.handler)){existing.push(def.handler);return;}
@@ -272,7 +298,10 @@ function fetchMargin_(asOf){
   const urls=[CONFIG.MARGIN_ENDPOINT,CONFIG.MARGIN_FALLBACK_ENDPOINT].filter(Boolean)
     .map(ep=>ep+'?response=json&date='+compactDate+'&selectType=MS');
   try{
-    const payload=fetchJsonWithFallback_(urls,{referer:'https://www.twse.com.tw/'});
+    const payload=fetchJsonWithFallback_(urls,{
+      referer:'https://www.twse.com.tw/',
+      validate:p=>p&&(!p.stat||p.stat==='OK')&&!!parseMargin_(p,asOf),
+    });
     if(payload.stat&&payload.stat!=='OK')return null;
     return parseMargin_(payload,asOf);
   }catch(error){
@@ -297,11 +326,21 @@ function parseMargin_(payload,asOf){
   return null;
 }
 
-function saveMargin_(folders,current,updatedAt){
+//20261210 陳威良 規則與邏輯修正 近5日融資淨變化改採實際交易日對齊之5日daily_change加總，並保留balance_diff與缺日標記
+function saveMargin_(folders,current,updatedAt,recentTradingDates){
   const old=readJsonByName_(folders.state,CONFIG.MARGIN_CACHE_FILE);
   const map=new Map(((old&&old.records)||[]).map(x=>[x.date,x]));
   map.set(current.date,current);
-  if(Array.from(map.values()).filter(x=>x.date<=current.date).length<5){
+  const targetDates = Array.isArray(recentTradingDates) && recentTradingDates.length > 0
+    ? Array.from(new Set(recentTradingDates.filter(d => d <= current.date).concat([current.date]))).sort().slice(-5)
+    : null;
+  if(targetDates){
+    targetDates.forEach(date=>{
+      if(map.has(date))return;
+      const row=fetchMargin_(date);
+      if(row)map.set(date,row);
+    });
+  } else if(Array.from(map.values()).filter(x=>x.date<=current.date).length<5){
     const cursor=parseIsoDate_(current.date);
     for(let offset=1;offset<=15&&Array.from(map.values()).filter(x=>x.date<=current.date).length<5;offset++){
       const day=new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate()-offset);
@@ -313,12 +352,35 @@ function saveMargin_(folders,current,updatedAt){
   }
   const records=Array.from(map.values()).sort((a,b)=>a.date.localeCompare(b.date));
   upsertJson_(folders.state,CONFIG.MARGIN_CACHE_FILE,{schema_version:1,updated_at:updatedAt,as_of:current.date,source:marginSource_(),records});
-  const recent=records.filter(x=>x.date<=current.date).slice(-5);
+  const recent = targetDates
+    ? targetDates.map(d => map.get(d)).filter(Boolean)
+    : records.filter(x=>x.date<=current.date).slice(-5);
+  const missingDates = targetDates ? targetDates.filter(d => !map.has(d)) : [];
+  const isComplete5d = targetDates ? (missingDates.length === 0 && recent.length === targetDates.length) : recent.length === 5;
+  /* 原4日差額算法：
   const net=recent.length?recent[recent.length-1].current_balance_thousand_twd-recent[0].current_balance_thousand_twd:0;
+  */
+  const net = recent.reduce((sum, x) => sum + (Number.isFinite(x.daily_change_thousand_twd) ? x.daily_change_thousand_twd : 0), 0);
+  const balanceDiff = recent.length
+    ? recent[recent.length-1].current_balance_thousand_twd - recent[0].previous_balance_thousand_twd
+    : 0;
   return{status:'final',date:current.date,unit:'thousand_twd',
     previous_balance:current.previous_balance_thousand_twd,current_balance:current.current_balance_thousand_twd,daily_change:current.daily_change_thousand_twd,
     current_balance_billion_twd:round_(current.current_balance_thousand_twd/100000,4),daily_change_billion_twd:round_(current.daily_change_thousand_twd/100000,4),
-    recent_5d:{records:recent,net_change:net,net_change_billion_twd:round_(net/100000,4),trend:net>0?'increasing':net<0?'decreasing':'flat'},
+    current_balance_yi_twd:round_(current.current_balance_thousand_twd/100000,4),daily_change_yi_twd:round_(current.daily_change_thousand_twd/100000,4),
+    recent_5d:{
+      status:isComplete5d?'complete':'partial',
+      valid_days:recent.length,
+      missing_dates:missingDates,
+      records:recent,
+      net_change:net,
+      net_change_billion_twd:round_(net/100000,4),
+      net_change_yi_twd:round_(net/100000,4),
+      balance_diff:balanceDiff,
+      balance_diff_billion_twd:round_(balanceDiff/100000,4),
+      balance_diff_yi_twd:round_(balanceDiff/100000,4),
+      trend:net>0?'increasing':net<0?'decreasing':'flat',
+    },
     source:marginSource_(),updated_at:updatedAt};
 }
 
@@ -379,16 +441,20 @@ function fetchWithRedirect_(url, options) {
 }
 
 function fetchJsonWithFallback_(urls, options) {
+  const opts = options || {};
+  const validator = typeof opts.validate === 'function' ? opts.validate : null;
   const errors = [];
   for (const url of urls) {
     for (let attempt = 1; attempt <= CONFIG.RETRIES; attempt++) {
       try {
-        const response = fetchWithRedirect_(url, options);
+        const response = fetchWithRedirect_(url, opts);
         const code = response.getResponseCode();
         if (code !== 200) throw new Error(`HTTP ${code}`);
         const text = response.getContentText('UTF-8').replace(/^\uFEFF/, '').trim();
         if (!text || text.startsWith('<')) throw new Error('回應非JSON（可能遭阻擋或端點無效）');
-        return JSON.parse(text);
+        const parsed = JSON.parse(text);
+        if (validator && !validator(parsed)) throw new Error('回應內容未通過驗證');
+        return parsed;
       } catch (error) {
         errors.push(`${url.split('?')[0]}: ${error.message}`);
         if (attempt < CONFIG.RETRIES) Utilities.sleep(CONFIG.RETRY_BASE_MS * Math.pow(2, attempt - 1));
@@ -523,7 +589,9 @@ function tryUpdateExtraChips_(root, dailyFolder, asOf, generatedAt, folders, dai
     upsertJson_(root, 'latest_chips.json', doc);
 
     //20261203 陳威良 線上問題 同步發佈至GitHub公開data/latest_chips.json
-    publishToGithub_('data/latest_chips.json', doc, `chore(data): update market chips ${asOf}`);
+    //20261210 陳威良 規則與邏輯修正 改用共用發佈函式追蹤GitHub同步結果
+    //publishToGithub_('data/latest_chips.json', doc, `chore(data): update market chips ${asOf}`);
+    publishMarketArtifact_(resolvedFolders, 'data/latest_chips.json', doc, `chore(data): update market chips ${asOf}`, asOf);
 
     return doc.errors.length === 0 ? 'ok' : `partial (${doc.errors.length} errors)`;
   } catch (e) {
@@ -616,6 +684,12 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
     rebound_pct: null,
     recovery_rate_pct: null,
     rebound_status: '波段資料不足（需近60個交易日）',
+    volume_rebound_detected: false,
+    volume_rebound_level: 'none',
+    volume_ratio_vs_prev: null,
+    intraday_rebound_candle: false,
+    daily_divergence_status: 'unconfirmed',
+    daily_divergence_detail: null,
     volume_rebound_warning: false,
     rsi_bullish_divergence_hint: false,
     volume_rebound_status: '無量縮反彈警訊',
@@ -627,7 +701,7 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
   if (!count) return signals;
   const latest = bars[count - 1];
 
-  // 1. 大量區三日換手／出貨（大盤口徑：RelV20 >= 1.25）
+  // 1. 大量區三日換手／出貨（大盤口徑：RelV20 >= 1.25；明確區分T+1~T+3換手判定與T+4後支撐追蹤）
   const fmtList = (fmtqikRows || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const fmtIndexByDate = Object.create(null);
   fmtList.forEach((row, idx) => { fmtIndexByDate[row.date] = idx; });
@@ -659,6 +733,7 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
 
   if (spikeIndex >= 0) {
     const spike = bars[spikeIndex], after = bars.slice(spikeIndex + 1);
+    const within3 = after.slice(0, 3), after3 = after.slice(3);
     const elapsed = count - 1 - spikeIndex;
     signals.vol_spike_ref = {
       spike_date: spike.date,
@@ -671,8 +746,12 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
     };
     if (after.some(b => Number.isFinite(b.close) && b.close < spike.low)) {
       signals.vol_spike_status = '大量轉出貨量（跌破大量低點，上方形成套牢壓力）';
-    } else if (after.some(b => b.close > spike.high)) {
-      signals.vol_spike_status = '大量換手成功（站穩大量高點，支撐上移至大量低點）';
+    } else if (after.some(b => !Number.isFinite(b.close))) {
+      signals.vol_spike_status = '大量區資料不足，無法確認低點防守與換手結果';
+    } else if (within3.some(b => b.close > spike.high)) {
+      signals.vol_spike_status = '大量換手成功（三日內站穩大量高點，支撐上移至大量低點）';
+    } else if (after3.some(b => b.close > spike.high)) {
+      signals.vol_spike_status = '大量區重新站上高點（逾三日後補量突破，支撐上移至大量低點）';
     } else if (elapsed >= 3 && latest.close < spike.close) {
       signals.vol_spike_status = '大量三日未站穩（動能轉弱，嚴防轉為出貨量）';
     } else {
@@ -713,35 +792,59 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
     }
   }
 
-  // 3. 大盤量縮反彈警訊（反彈日量能 < 前一日下跌日量能，且尚無近20日RSI底背離）
+  // 3. 大盤兩級量縮反彈警訊 ＋ 近20日同日配對RSI轉折低點底背離（背離降級警訊解讀，不抹消量縮反彈事實）
   if (count >= 20) {
-    const recent20Bars = bars.slice(-20);
-    const prior15 = recent20Bars.slice(0, 15);
-    const tail5 = recent20Bars.slice(15);
-    const priorCloses = prior15.map(b => b.close).filter(Number.isFinite);
-    const tailCloses = tail5.map(b => b.close).filter(Number.isFinite);
-    const priorRsi6s = prior15.map(b => b.metrics && b.metrics.rsi_6).filter(Number.isFinite);
-    const tailRsi6s = tail5.map(b => b.metrics && b.metrics.rsi_6).filter(Number.isFinite);
-    if (priorCloses.length > 0 && tailCloses.length > 0 && priorRsi6s.length > 0 && tailRsi6s.length > 0) {
-      signals.rsi_bullish_divergence_hint = Math.min(...tailCloses) < Math.min(...priorCloses) &&
-        Math.min(...tailRsi6s) > Math.min(...priorRsi6s);
-    }
+    const divRes = detectDailyRsiBullishDivergence_(bars.slice(-20));
+    signals.daily_divergence_status = divRes.status;
+    signals.daily_divergence_detail = divRes.detail;
+    signals.rsi_bullish_divergence_hint = divRes.status === 'rsi6_confirmed' || divRes.status === 'dual_confirmed';
+  }
+  if (Number.isFinite(latest.open) && Number.isFinite(latest.close)) {
+    signals.intraday_rebound_candle = latest.close > latest.open;
   }
   if (count >= 3) {
     const prevBar = bars[count - 2], prev2Bar = bars[count - 3];
     const todayFIdx = fmtIndexByDate[latest.date], prevFIdx = fmtIndexByDate[prevBar.date];
-    const todayUp = latest.close > prevBar.close || latest.close > latest.open;
-    const prevDown = prevBar.close < prev2Bar.close || prevBar.close < prevBar.open;
-    if (todayUp && prevDown && todayFIdx !== undefined && prevFIdx !== undefined && todayFIdx >= 19) {
-      const todayAmt = fmtList[todayFIdx].amount_twd;
-      const prevAmt = fmtList[prevFIdx].amount_twd;
-      const avg20 = fmtList.slice(todayFIdx - 19, todayFIdx + 1).reduce((s, x) => s + x.amount_twd, 0) / 20;
-      if (todayAmt < prevAmt && todayAmt < avg20) {
-        if (!signals.rsi_bullish_divergence_hint) {
-          signals.volume_rebound_warning = true;
-          signals.volume_rebound_status = '量縮反彈警訊（反彈量低於前日下跌量且尚無RSI底背離，追價無力慎防二次回測）';
-        } else {
-          signals.volume_rebound_status = '量縮反彈但具初步RSI底背離跡象（仍須補量站穩壓力確認）';
+    const closesValid = Number.isFinite(latest.close) && Number.isFinite(prevBar.close) && Number.isFinite(prev2Bar.close);
+    const todayUp = closesValid && latest.close > prevBar.close;
+    const prevDown = closesValid && prevBar.close < prev2Bar.close;
+    if (todayUp && prevDown) {
+      if (todayFIdx === undefined || prevFIdx === undefined) {
+        signals.volume_rebound_level = 'insufficient_data';
+        signals.volume_rebound_status = '成交金額資料缺漏，無法判定量縮反彈';
+      } else {
+        const todayAmt = fmtList[todayFIdx].amount_twd;
+        const prevAmt = fmtList[prevFIdx].amount_twd;
+        if (Number.isFinite(todayAmt) && Number.isFinite(prevAmt) && prevAmt > 0) {
+          signals.volume_ratio_vs_prev = round_(todayAmt / prevAmt, 4);
+          if (todayAmt < prevAmt) {
+            signals.volume_rebound_detected = true;
+            const win20 = todayFIdx >= 19 ? fmtList.slice(todayFIdx - 19, todayFIdx + 1) : [];
+            const validAvg20 = win20.length === 20 && win20.every(x => Number.isFinite(x.amount_twd) && x.amount_twd > 0);
+            const avg20 = validAvg20 ? win20.reduce((s, x) => s + x.amount_twd, 0) / 20 : null;
+            if (avg20 === null) {
+              signals.volume_rebound_level = 'insufficient_data';
+            } else if (todayAmt < avg20) {
+              signals.volume_rebound_level = 'strong';
+            } else {
+              signals.volume_rebound_level = 'mild';
+            }
+            const ratioPct = round_(todayAmt / prevAmt * 100, 1);
+            const hasConfirmedDiv = signals.rsi_bullish_divergence_hint;
+            const hasCandidateDiv = signals.daily_divergence_status === 'rsi6_candidate';
+            signals.volume_rebound_warning = !hasConfirmedDiv;
+            if (hasConfirmedDiv) {
+              const divTag = signals.daily_divergence_status === 'dual_confirmed' ? 'RSI6/12雙線底背離' : 'RSI6初步底背離';
+              const lvTag = signals.volume_rebound_level === 'strong' ? '強量縮（低於前日量且低於20日均量）' : '一般量縮（低於前日量但守20日均量）';
+              signals.volume_rebound_status = `量縮反彈（${lvTag}，量比 ${ratioPct}%），具${divTag}降級警戒（仍須補量站穩壓力確認）`;
+            } else if (signals.volume_rebound_level === 'strong') {
+              signals.volume_rebound_status = `量縮反彈強警訊（反彈量為前日 ${ratioPct}% 且低於20日均量${hasCandidateDiv ? '，僅見未確認底背離候選' : ''}，追價無力慎防二次回測）`;
+            } else if (signals.volume_rebound_level === 'mild') {
+              signals.volume_rebound_status = `量縮反彈一般提示（反彈量為前日 ${ratioPct}%、仍守20日均量之上${hasCandidateDiv ? '，見底背離候選' : ''}，觀察續航量能）`;
+            } else {
+              signals.volume_rebound_status = `量縮反彈成立（反彈量為前日 ${ratioPct}%，20日均量缺漏強度待判）`;
+            }
+          }
         }
       }
     }
@@ -777,6 +880,53 @@ function calcLionMarketSignals_(dailyBars, fmtqikRows, chipsHistory) {
     }
   }
   return signals;
+}
+
+//20261210 陳威良 規則與邏輯修正 同日配對之近20日收盤轉折低點RSI底背離偵測（避免跨日拼湊假背離）
+function detectDailyRsiBullishDivergence_(bars) {
+  const n = (bars || []).length;
+  if (n < 5) return {status: 'unconfirmed', detail: null};
+  const pivots = [];
+  for (let i = 1; i < n - 1; i++) {
+    const c = bars[i].close, nextC = bars[i + 1].close;
+    if (!Number.isFinite(c) || !Number.isFinite(nextC) || !(c < nextC)) continue;
+    let left = i - 1;
+    while (left > 0 && Number.isFinite(bars[left].close) && bars[left].close === c) left--;
+    if (!Number.isFinite(bars[left].close) || !(bars[left].close > c)) continue;
+    const m = bars[i].metrics || {};
+    if (Number.isFinite(m.rsi_6)) {
+      pivots.push({
+        date: bars[i].date,
+        close: round_(c, 2),
+        rsi_6: m.rsi_6,
+        rsi_12: Number.isFinite(m.rsi_12) ? m.rsi_12 : null,
+        confirmed: true,
+      });
+    }
+  }
+  // 若最後一根當日收盤低於前日，納入未確認候選低點（需等右側確認）
+  const last = bars[n - 1], prev = bars[n - 2];
+  if (Number.isFinite(last.close) && Number.isFinite(prev.close) && last.close < prev.close &&
+      last.metrics && Number.isFinite(last.metrics.rsi_6)) {
+    pivots.push({
+      date: last.date,
+      close: round_(last.close, 2),
+      rsi_6: last.metrics.rsi_6,
+      rsi_12: Number.isFinite(last.metrics.rsi_12) ? last.metrics.rsi_12 : null,
+      confirmed: false,
+    });
+  }
+  if (pivots.length < 2) return {status: 'unconfirmed', detail: null};
+  const p2 = pivots[pivots.length - 1], p1 = pivots[pivots.length - 2];
+  const detail = {first_low: p1, second_low: p2};
+  if (p2.close < p1.close && p2.rsi_6 > p1.rsi_6) {
+    if (!p2.confirmed) return {status: 'rsi6_candidate', detail};
+    if (p1.rsi_12 !== null && p2.rsi_12 !== null && p2.rsi_12 > p1.rsi_12) {
+      return {status: 'dual_confirmed', detail};
+    }
+    return {status: 'rsi6_confirmed', detail};
+  }
+  return {status: 'none', detail};
 }
 
 /** 人工執行入口：立即以現有快取重算最新交易日籌碼檔(含lion_signals)並同步至GitHub。 */
@@ -856,6 +1006,37 @@ function publishToGithub_(repoPath, contentObj, commitMessage) {
   }
 }
 
+//20261210 陳威良 規則與邏輯修正 共用GitHub發佈與狀態追蹤，補跑可自動補推前次失敗之最新JSON
+function publishMarketArtifact_(folders, repoPath, contentObj, commitMessage, asOf) {
+  const res = publishToGithub_(repoPath, contentObj, commitMessage);
+  try {
+    if (folders && folders.state) {
+      const state = readJsonByName_(folders.state, CONFIG.GITHUB_PUBLISH_STATE_FILE) || {schema_version: 1, files: {}};
+      state.files = state.files || {};
+      state.files[repoPath] = {
+        as_of: asOf || (contentObj && (contentObj.as_of || contentObj.date)) || null,
+        status: res && res.status ? res.status : 'unknown',
+        http_code: res && res.http_code ? res.http_code : null,
+        updated_at: nowIso_(),
+      };
+      upsertJson_(folders.state, CONFIG.GITHUB_PUBLISH_STATE_FILE, state);
+    }
+  } catch (ignored) {}
+  return res;
+}
+
+function needsGithubPublish_(folders, repoPath, asOf) {
+  try {
+    if (!folders || !folders.state) return false;
+    const state = readJsonByName_(folders.state, CONFIG.GITHUB_PUBLISH_STATE_FILE);
+    const rec = state && state.files && state.files[repoPath];
+    if (!rec) return true;
+    return rec.as_of !== asOf || rec.status !== 'published';
+  } catch (ignored) {
+    return false;
+  }
+}
+
 /** 人工執行入口：立即將Drive根目錄現有最新大盤指標與籌碼檔同步至GitHub。 */
 function syncLatestMarketToGithub() {
   const root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID);
@@ -878,7 +1059,10 @@ function fetchRecentFmtqikRows_(asOf, targetDays) {
     const monthParam = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}01`;
     const fmtUrls = [CONFIG.TWSE_FMTQIK_ENDPOINT, CONFIG.TWSE_FMTQIK_FALLBACK_ENDPOINT]
       .filter(Boolean).map(ep => `${ep}?response=json&date=${monthParam}`);
-    const fmtqik = fetchJsonWithFallback_(fmtUrls, {referer: 'https://www.twse.com.tw/'});
+    const fmtqik = fetchJsonWithFallback_(fmtUrls, {
+      referer: 'https://www.twse.com.tw/',
+      validate: p => p && p.stat === 'OK' && Array.isArray(p.data) && p.data.length > 0,
+    });
     if (fmtqik && fmtqik.stat === 'OK' && Array.isArray(fmtqik.data)) {
       fmtqik.data.forEach(r => {
         const iso = rocToIso_(r[0]);
@@ -909,7 +1093,10 @@ function fetchTpexInstitutional_(asOf) {
     `${CONFIG.TPEX_INSTI_ENDPOINT}?date=${slashDate}&type=Daily&response=json`,
     `${CONFIG.TPEX_INSTI_FALLBACK_ENDPOINT}?l=zh-tw&o=json&se=EW&t=D&d=${rocDate}`,
   ];
-  const payload = fetchJsonWithFallback_(urls, {referer: 'https://www.tpex.org.tw/'});
+  const payload = fetchJsonWithFallback_(urls, {
+    referer: 'https://www.tpex.org.tw/',
+    validate: p => p && String(p.stat || '').toUpperCase() === 'OK' && ((Array.isArray(p.tables) && p.tables[0] && Array.isArray(p.tables[0].data)) || Array.isArray(p.aaData)),
+  });
   if (!payload || String(payload.stat || '').toUpperCase() !== 'OK') {
     throw new Error(`TPEx 回應異常：${payload && payload.stat ? payload.stat : 'unknown'}`);
   }
@@ -1081,9 +1268,10 @@ function mergeRows_(oldRows, newRows) {
 function enrichBars_(bars) {
   const closes = bars.map(x => x.close);
   const rsi6 = wilder_(closes, 6), rsi12 = wilder_(closes, 12);
-  const ma5 = movingAverage_(closes, 5), ma20 = movingAverage_(closes, 20), ma60 = movingAverage_(closes, 60);
+  //20261210 陳威良 規則與邏輯修正 補齊大盤MA120供中長期趨勢背景使用
+  const ma5 = movingAverage_(closes, 5), ma20 = movingAverage_(closes, 20), ma60 = movingAverage_(closes, 60), ma120 = movingAverage_(closes, 120);
   return bars.map((bar, i) => ({...bar, metrics: {
-    rsi_6: round_(rsi6.values[i]), rsi_12: round_(rsi12.values[i]), ma_5: round_(ma5[i]), ma_20: round_(ma20[i]), ma_60: round_(ma60[i]),
+    rsi_6: round_(rsi6.values[i]), rsi_12: round_(rsi12.values[i]), ma_5: round_(ma5[i]), ma_20: round_(ma20[i]), ma_60: round_(ma60[i]), ma_120: round_(ma120[i]),
   }, state: {rsi_6: rsi6.states[i], rsi_12: rsi12.states[i]}}));
 }
 
@@ -1135,15 +1323,65 @@ function dailyDocument_(allDaily, bar, generatedAt) {
   const index = allDaily.findIndex(x => x.date === bar.date);
 
   //20261202 陳威良 線上問題 在每日指標檔與latest_market_metrics.json補齊最近60個交易日精簡線型與RSI序列
-  /*
-  return {...baseDocument_('daily', 'final', generatedAt), date: bar.date,
-    previous_trading_date: index > 0 ? allDaily[index - 1].date : null,
-    price: price_(bar), metrics: bar.metrics, state_after_close: bar.state};
-  */
+  //20261210 陳威良 規則與邏輯修正 補齊週線RSI(weekly_rsi)供大盤與ETF大盤連動規則直接讀取
   return {...baseDocument_('daily', 'final', generatedAt), date: bar.date, as_of: bar.date,
     previous_trading_date: index > 0 ? allDaily[index - 1].date : null,
     price: price_(bar), metrics: bar.metrics, state_after_close: bar.state,
+    weekly_rsi: buildWeeklyRsi_(allDaily, bar.date),
     records: buildRecentRecords_(allDaily, bar, 60)};
+}
+
+//20261210 陳威良 規則與邏輯修正 依UTC週一分組彙總週K並計算Wilder週線RSI6/12（區分已完成完整週與當週暫算值）
+function weekStartKeyUtc_(isoDate) {
+  const d = new Date(isoDate + 'T00:00:00Z');
+  const day = d.getUTCDay(); // 0=Sun..6=Sat
+  const diffToMon = (day + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - diffToMon);
+  return d.toISOString().slice(0, 10);
+}
+
+function buildWeeklyRsi_(allDaily, asOf) {
+  const filtered = (allDaily || []).filter(b => b && b.date && b.date <= asOf && Number.isFinite(b.close));
+  if (filtered.length === 0) return {latest_completed: null, current_week: null};
+  const groups = new Map();
+  filtered.forEach(row => {
+    const key = weekStartKeyUtc_(row.date);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  });
+  const weeks = Array.from(groups.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([weekStart, items]) => ({
+      week_start: weekStart,
+      period_start: items[0].date,
+      period_end: items[items.length - 1].date,
+      close: round_(items[items.length - 1].close, 2),
+      trading_days: items.length,
+    }));
+  const closes = weeks.map(w => w.close);
+  const rsi6 = wilder_(closes, 6).values;
+  const rsi12 = wilder_(closes, 12).values;
+  const enrichedWeeks = weeks.map((w, i) => ({
+    ...w,
+    rsi_6: round_(rsi6[i]),
+    rsi_12: round_(rsi12[i]),
+  }));
+  const lastIdx = enrichedWeeks.length - 1;
+  const lastWeek = enrichedWeeks[lastIdx];
+  const asOfUtcDay = new Date(asOf + 'T00:00:00Z').getUTCDay();
+  const isCurrentWeekFinal = asOfUtcDay === 5 && lastWeek.period_end === asOf;
+  const currentWeek = {
+    ...lastWeek,
+    status: isCurrentWeekFinal ? 'final' : 'provisional',
+  };
+  const latestCompleted = isCurrentWeekFinal
+    ? {...lastWeek, status: 'final'}
+    : (lastIdx >= 1 ? {...enrichedWeeks[lastIdx - 1], status: 'final'} : null);
+  return {
+    latest_completed: latestCompleted,
+    current_week: currentWeek,
+    recent_12w: enrichedWeeks.slice(-12),
+  };
 }
 
 //20261202 陳威良 線上問題 擷取截至指定日期最近N個交易日之精簡OHLC/RSI/MA序列
@@ -1162,6 +1400,7 @@ function buildRecentRecords_(allDaily, bar, limit) {
     ma_5: item.metrics ? item.metrics.ma_5 : null,
     ma_20: item.metrics ? item.metrics.ma_20 : null,
     ma_60: item.metrics ? item.metrics.ma_60 : null,
+    ma_120: item.metrics ? item.metrics.ma_120 : null,
   }));
 }
 
@@ -1289,9 +1528,6 @@ function nextMonth_(value) {
   const next = month === 12 ? [year + 1, 1] : [year, month + 1];
   return `${next[0]}-${String(next[1]).padStart(2, '0')}`;
 }
-
-
-initializeSeedHistoryBatch
 
 // #region REMARK 20261105 陳威良 線上問題
 /*

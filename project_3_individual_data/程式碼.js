@@ -1,4 +1,5 @@
 // #region 異動紀錄
+//20261210 陳威良 規則與邏輯修正 新增stock_order固定順序與逐檔READY日期檢核、法人5日改對齊實際交易日、T86共用解析(.trim/欄名映射/雙端點備援)、修正manual_resume_wait與跨日307解鎖及回補不覆蓋最新檔
 //20261208 william 整合新的技術分析規則 新增李永年量價波段與外資訊號，固定11檔並補足20日分析歷史
 //20261203 陳威良 線上問題 新增GitHub公開資料同步(publishToGithub_與syncLatestStockToGithub)，供Gemini背景排程讀取最新個股分析JSON
 //20261202 陳威良 線上問題 新增2330近6個月連續日線重建入口(rebuildStockHistory2330)修正均線偏差，並強化日常斷層自動填補機制
@@ -19,7 +20,14 @@ const CONFIG = Object.freeze({
   GITHUB_BRANCH: 'main',
   STOCK_DAY_URL: 'https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY',
   T86_URL: 'https://www.twse.com.tw/rwd/zh/fund/T86',
+  //20261210 陳威良 規則與邏輯修正 新增T86舊端點備援與規則固定標的順序陣列
+  T86_FALLBACK_URL: 'https://www.twse.com.tw/fund/T86',
   CACHE_FILE: 'stock_history_cache.json', RETRIES: 4, RETRY_BASE_MS: 800,
+  STOCK_ORDER: Object.freeze([
+    '2330','3231','2327','2344','2891',
+    '2618','2317','3037',
+    '00632R','00631L','0050'
+  ]),
   STOCKS: Object.freeze({
     //20261117 陳威良 線上問題 新增00632R、00631L、0050三檔ETF
     /*
@@ -50,16 +58,28 @@ function runDailyStockUpdate() {
     const today = Utilities.formatDate(new Date(), CONFIG.TIME_ZONE, 'yyyy-MM-dd');
     const state = readJson_(folders.state, stateName);
     if (state) deleteDailyContinuation_(state);
-    const symbols = Object.keys(CONFIG.STOCKS);
+    const symbols = CONFIG.STOCK_ORDER.slice();
 
     //20261117 陳威良 線上問題 若當日已完成但清單有新增未抓取之標的，自動續跑補齊新標的
-    //const active = state && ['running','batch_cooldown','waiting_307','finalizing','paused_security_denial','failed'].indexOf(state.status) >= 0;
+    //20261210 陳威良 規則與邏輯修正 將manual_resume_wait納入續跑並依as_of隔離跨日checkpoint，避免舊日paused_security_denial永久卡死新交易日
+    /*
     const hasMissingToday = state && state.as_of === today && state.status === 'completed' && symbols.some(s => !state.stock_fresh_rows || state.stock_fresh_rows[s] === undefined);
     const active = (state && ['running','batch_cooldown','waiting_307','finalizing','paused_security_denial','failed'].indexOf(state.status) >= 0) || hasMissingToday;
-
     const asOf = active ? state.as_of : today;
     let checkpoint = active ? state : {schema_version:1,as_of:asOf,status:'running',next_index:0,stock_fresh_rows:{},stock_fetch_results:{},institutions:null,consecutive_307:0,continuation_trigger_id:null};
     if (hasMissingToday) checkpoint.status = 'running';
+    */
+    const resumableStatuses = ['running','batch_cooldown','waiting_307','finalizing','paused_security_denial','failed'];
+    const isManualResume = !!(state && state.status === 'manual_resume_wait');
+    const isSameDayActive = !!(state && state.as_of === today && resumableStatuses.indexOf(state.status) >= 0);
+    const hasMissingToday = !!(state && state.as_of === today && state.status === 'completed' && symbols.some(s => !state.stock_fresh_rows || state.stock_fresh_rows[s] === undefined));
+    if (state && state.as_of && state.as_of < today && !isManualResume && resumableStatuses.indexOf(state.status) >= 0) {
+      upsertJson_(folders.state, 'daily_update_checkpoint_' + state.as_of.replace(/-/g, '') + '.json', state);
+    }
+    const active = isManualResume || isSameDayActive || hasMissingToday;
+    const asOf = active ? state.as_of : today;
+    let checkpoint = active ? state : {schema_version:1,as_of:asOf,status:'running',next_index:0,stock_fresh_rows:{},stock_fetch_results:{},institutions:null,consecutive_307:0,continuation_trigger_id:null};
+    if (hasMissingToday || isManualResume) checkpoint.status = 'running';
     deleteDailyContinuation_(checkpoint);
     if (checkpoint.status === 'paused_security_denial') return {status:'paused',reason:'TWSE_HTTP_307_SECURITY_DENIAL',next_index:checkpoint.next_index,as_of:asOf};
     if (checkpoint.next_allowed_at && Date.now() < checkpoint.next_allowed_at) {
@@ -430,7 +450,8 @@ function runForDate_(asOf, preloadedData, lockAlreadyHeld) {
     const root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID), folders = ensureFolders_(root);
     const cache = readJson_(folders.state, CONFIG.CACHE_FILE);
     if (!cache || !cache.stocks) throw new Error('缺少 state/stock_history_cache.json，請先上傳回補快取');
-    const stockRows = {}, symbols = Object.keys(CONFIG.STOCKS);
+    const stockRows = {}, symbols = CONFIG.STOCK_ORDER.slice();
+    const isHistoricalBackfill = !!(cache.as_of && asOf < cache.as_of);
     let isTradingDay = false;
     symbols.forEach(symbol => {
       //20261117 陳威良 線上問題 若新標的快取歷史筆數不足130筆，自動以Yahoo Finance近1年日線暖機打底再由TWSE官方資料覆蓋
@@ -452,25 +473,27 @@ function runForDate_(asOf, preloadedData, lockAlreadyHeld) {
       const fresh = preloadedData && preloadedData.stockFreshRows && preloadedData.stockFreshRows[symbol] !== undefined
         ? preloadedData.stockFreshRows[symbol] : fetchStockMonth_(symbol, asOf.slice(0, 7));
       if (fresh.some(x => x.date === asOf)) isTradingDay = true;
-      stockRows[symbol] = mergeRows_(oldRows, fresh).filter(x => x.date <= asOf);
+      const mergedAll = mergeRows_(oldRows, fresh);
+      stockRows[symbol] = isHistoricalBackfill ? mergedAll : mergedAll.filter(x => x.date <= asOf);
     });
     if (!isTradingDay) return {status:'skipped', reason:'non_trading_day', as_of:asOf};
     const t86 = preloadedData && preloadedData.institutions !== undefined ? preloadedData.institutions : fetchInstitutions_(asOf);
-    const institutional = cache.institutional || {};
+    const oldInstitutional = cache.institutional || {}, institutional = {};
     symbols.forEach(symbol => {
-      institutional[symbol] = institutional[symbol] || {};
+      institutional[symbol] = Object.assign({}, oldInstitutional[symbol] || {});
       if (t86[symbol]) institutional[symbol][asOf] = t86[symbol];
     });
     const generatedAt = Utilities.formatDate(new Date(), CONFIG.TIME_ZONE, "yyyy-MM-dd'T'HH:mm:ssXXX");
     const daily = {}, monthly = {}, yearly = {};
     symbols.forEach(symbol => {
-      daily[symbol] = enrichBars_(stockRows[symbol], institutional[symbol]);
-      monthly[symbol] = enrichBars_(aggregate_(stockRows[symbol], 'monthly'), {});
-      yearly[symbol] = enrichBars_(aggregate_(stockRows[symbol], 'yearly'), {});
+      const targetRows = stockRows[symbol].filter(x => x.date <= asOf);
+      daily[symbol] = enrichBars_(targetRows, institutional[symbol]);
+      monthly[symbol] = enrichBars_(aggregate_(targetRows, 'monthly'), {});
+      yearly[symbol] = enrichBars_(aggregate_(targetRows, 'yearly'), {});
     });
-    writeOutputs_(folders, asOf, generatedAt, daily, monthly, yearly);
-    upsertJson_(folders.state, CONFIG.CACHE_FILE, {schema_version:1, updated_at:generatedAt, as_of:asOf, stocks:stockRows, institutional});
-    return {status:'completed', as_of:asOf, stock_count:symbols.length};
+    writeOutputs_(folders, asOf, generatedAt, daily, monthly, yearly, isHistoricalBackfill);
+    upsertJson_(folders.state, CONFIG.CACHE_FILE, {schema_version:1, updated_at:generatedAt, as_of:isHistoricalBackfill ? cache.as_of : asOf, stocks:stockRows, institutional});
+    return {status:'completed', as_of:asOf, stock_count:symbols.length, historical_backfill:isHistoricalBackfill};
   } catch (error) { writeError_(error); throw error; }
   finally { if (!lockAlreadyHeld) lock.releaseLock(); }
 }
@@ -577,7 +600,7 @@ function rebuildStockHistory_(symbol, months) {
     const stockRows = Object.assign({}, cache.stocks);
     stockRows[symbol] = mergedTarget;
 
-    const symbols = Object.keys(CONFIG.STOCKS);
+    const symbols = CONFIG.STOCK_ORDER.slice();
     const institutional = cache.institutional || {};
     const generatedAt = Utilities.formatDate(new Date(), CONFIG.TIME_ZONE, "yyyy-MM-dd'T'HH:mm:ssXXX");
     const daily = {}, monthly = {}, yearly = {};
@@ -626,18 +649,9 @@ function parseStockMonthPayload_(payload) {
   return (payload.data||[]).map(row=>({date:rocToIso_(row[0]),volume:number_(row[1]),turnover:number_(row[2]),open:number_(row[3]),high:number_(row[4]),low:number_(row[5]),close:number_(row[6]),source:'TWSE STOCK_DAY'}));
 }
 
+//20261210 陳威良 規則與邏輯修正 T86共用解析器(.trim/欄名映射/缺值保留null)與雙端點備援
 function fetchInstitutions_(asOf) {
-  const url = CONFIG.T86_URL + '?response=json&date=' + asOf.replace(/-/g, '') + '&selectType=ALLBUT0999';
-  const payload = fetchJson_(url), output = {};
-  if (payload.stat !== 'OK') return output;
-  (payload.data || []).forEach(row => {
-    const symbol = row[0]; if (!CONFIG.STOCKS[symbol]) return;
-    const foreign = numberOrZero_(row[4]) + numberOrZero_(row[7]);
-    const trust = numberOrZero_(row[10]), dealer = numberOrZero_(row[11]);
-    output[symbol] = {foreign_net_shares:foreign, investment_trust_net_shares:trust,
-      dealer_net_shares:dealer, total_net_shares:row.length > 18 ? numberOrZero_(row[18]) : foreign + trust + dealer};
-  });
-  return output;
+  return fetchInstitutionsWithFallback_(asOf, fetchJson_);
 }
 
 function fetchStockMonthBackfill_(symbol, yearMonth) {
@@ -645,15 +659,71 @@ function fetchStockMonthBackfill_(symbol, yearMonth) {
 }
 
 function fetchInstitutionsBackfill_(asOf) {
-  const url = CONFIG.T86_URL + '?response=json&date=' + asOf.replace(/-/g, '') + '&selectType=ALLBUT0999';
-  const payload = fetchJsonBackfill_(url), output = {};
-  if (payload.stat !== 'OK') return output;
-  (payload.data || []).forEach(row => {
-    const symbol = row[0]; if (!CONFIG.STOCKS[symbol]) return;
-    const foreign = numberOrZero_(row[4]) + numberOrZero_(row[7]);
-    const trust = numberOrZero_(row[10]), dealer = numberOrZero_(row[11]);
-    output[symbol] = {foreign_net_shares:foreign, investment_trust_net_shares:trust,
-      dealer_net_shares:dealer, total_net_shares:row.length > 18 ? numberOrZero_(row[18]) : foreign + trust + dealer};
+  return fetchInstitutionsWithFallback_(asOf, fetchJsonBackfill_);
+}
+
+function fetchInstitutionsWithFallback_(asOf, fetcher) {
+  const query = '?response=json&date=' + asOf.replace(/-/g, '') + '&selectType=ALLBUT0999';
+  const urls = [CONFIG.T86_URL + query, CONFIG.T86_FALLBACK_URL + query];
+  let lastError = null;
+  for (let i = 0; i < urls.length; i++) {
+    try {
+      const payload = fetcher(urls[i]);
+      if (!payload || payload.stat !== 'OK' || !Array.isArray(payload.data) || payload.data.length === 0) {
+        lastError = new Error('T86 回應無有效資料（stat=' + (payload && payload.stat ? payload.stat : 'unknown') + '）');
+        continue;
+      }
+      const parsed = parseInstitutionsPayload_(payload);
+      if (Object.keys(parsed).length > 0) return parsed;
+      lastError = new Error('T86 未匹配任何清單標的');
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (lastError && lastError.isTwse307) throw lastError;
+  console.warn('T86 抓取回退空值：' + (lastError ? lastError.message : 'unknown'));
+  return {};
+}
+
+function numberOrNull_(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const s = String(v).replace(/,/g, '').trim();
+  if (!s || s === '--' || s === '-' || s === 'N/A') return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseInstitutionsPayload_(payload) {
+  const output = {};
+  if (!payload || payload.stat !== 'OK' || !Array.isArray(payload.data)) return output;
+  const fields = Array.isArray(payload.fields) ? payload.fields.map(f => String(f || '').replace(/\s+/g, '')) : [];
+  const findCol = (pred, fallbackIdx) => {
+    const idx = fields.findIndex(pred);
+    return idx >= 0 ? idx : fallbackIdx;
+  };
+  const codeCol = findCol(f => f.indexOf('證券代號') >= 0, 0);
+  const fExCol = findCol(f => f.indexOf('外陸資買賣超股數') >= 0 && f.indexOf('不含') >= 0, 4);
+  const fSelfCol = findCol(f => f.indexOf('外資自營商買賣超股數') >= 0, 7);
+  const trustCol = findCol(f => f.indexOf('投信買賣超股數') >= 0, 10);
+  const dealerCol = findCol(f => f === '自營商買賣超股數', 11);
+  const totalCol = findCol(f => f.indexOf('三大法人買賣超股數') >= 0, 18);
+  payload.data.forEach(row => {
+    const symbol = String(row[codeCol] == null ? '' : row[codeCol]).trim();
+    if (!CONFIG.STOCKS[symbol]) return;
+    const fEx = numberOrNull_(row[fExCol]);
+    const fSelf = numberOrNull_(row[fSelfCol]);
+    const foreign = (fEx === null && fSelf === null) ? null : ((fEx || 0) + (fSelf || 0));
+    const trust = numberOrNull_(row[trustCol]);
+    const dealer = numberOrNull_(row[dealerCol]);
+    const totalFromCol = row.length > totalCol ? numberOrNull_(row[totalCol]) : null;
+    const total = totalFromCol !== null ? totalFromCol
+      : ([foreign, trust, dealer].every(Number.isFinite) ? foreign + trust + dealer : null);
+    output[symbol] = {
+      foreign_net_shares: foreign,
+      investment_trust_net_shares: trust,
+      dealer_net_shares: dealer,
+      total_net_shares: total
+    };
   });
   return output;
 }
@@ -736,7 +806,7 @@ function enrichBars_(bars, institutions) {
   const rsi6=wilder_(closes,6),rsi12=wilder_(closes,12), tr=trueRanges_(bars),atr14=atr_(tr,14);
   const vol5=histVol_(closes,5),vol20=histVol_(closes,20),vol60=histVol_(closes,60),v5=sma_(volumes,5),v20=sma_(volumes,20);
   const h5=extreme_(highs,5,true),l5=extreme_(lows,5,false),h20=extreme_(highs,20,true),l20=extreme_(lows,20,false),h60=extreme_(highs,60,true),l60=extreme_(lows,60,false);
-  const output=[], instWindow=[];
+  const output=[];
   bars.forEach((bar,i)=>{
     const prev=i?bars[i-1]:null, metrics={rsi_6:round_(rsi6[i]),rsi_12:round_(rsi12[i]),ma_5:round_(ma5[i]),ma_20:round_(ma20[i]),ma_60:round_(ma60[i]),ma_120:round_(ma120[i])};
     const change=prev?bar.close-prev.close:null, range=bar.high-bar.low, body=Math.abs(bar.close-bar.open), upper=Math.max(0,bar.high-Math.max(bar.open,bar.close)),lower=Math.max(0,Math.min(bar.open,bar.close)-bar.low);
@@ -753,8 +823,27 @@ function enrichBars_(bars, institutions) {
     const levels={high_5d:round_(h5[i]),low_5d:round_(l5[i]),high_20d:round_(h20[i]),low_20d:round_(l20[i]),high_60d:round_(h60[i]),low_60d:round_(l60[i])};
     levels.drawdown_from_20d_high_pct=safePct_(bar.close-levels.high_20d,levels.high_20d);levels.rebound_from_20d_low_pct=safePct_(bar.close-levels.low_20d,levels.low_20d);
     [20,60].forEach(n=>{levels['new_'+n+'d_high']=i>=n-1?bar.high>Math.max.apply(null,highs.slice(i-n+1,i)):null;levels['new_'+n+'d_low']=i>=n-1?bar.low<Math.min.apply(null,lows.slice(i-n+1,i)):null;});
+    //20261210 陳威良 規則與邏輯修正 法人近5日累計改依最近5個實際交易日對齊，避免跨缺日湊滿5筆並標記完整度
+    /*
     const current=institutions&&institutions[bar.date]; if(current){instWindow.push(current);if(instWindow.length>5)instWindow.shift();}
     const institutional=!current?null:Object.assign({},current,{five_day:Object.keys(current).reduce((a,k)=>(a[k]=instWindow.reduce((s,x)=>s+x[k],0),a),{})});
+    */
+    const current=institutions&&institutions[bar.date];
+    let institutional=null;
+    if(current){
+      const recent5Bars=bars.slice(Math.max(0,i-4),i+1);
+      const valid5=recent5Bars.map(b=>institutions&&institutions[b.date]).filter(Boolean);
+      const fiveDay={};
+      Object.keys(current).forEach(k=>{
+        const vals=valid5.map(x=>x[k]).filter(Number.isFinite);
+        fiveDay[k]=vals.length>0?vals.reduce((s,v)=>s+v,0):null;
+      });
+      institutional=Object.assign({},current,{
+        five_day:fiveDay,
+        five_day_valid_days:valid5.length,
+        five_day_complete:recent5Bars.length===5&&valid5.length===5
+      });
+    }
     output.push({date:bar.date,open:round_(bar.open,2),high:round_(bar.high,2),low:round_(bar.low,2),close:round_(bar.close,2),
       rsi_6:metrics.rsi_6,rsi_12:metrics.rsi_12,ma_5:metrics.ma_5,ma_20:metrics.ma_20,ma_60:metrics.ma_60,ma_120:metrics.ma_120,
       volume:{shares:bar.volume,turnover:bar.turnover,avg_5d:round_(v5[i]),avg_20d:round_(v20[i]),vs_5d:v5[i]?round_(bar.volume/v5[i]):null,vs_20d:v20[i]?round_(bar.volume/v20[i]):null},
@@ -778,7 +867,7 @@ function regenerateLatestOutputs(){
     const root=DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID),folders=ensureFolders_(root);
     const cache=readJson_(folders.state,CONFIG.CACHE_FILE);
     if(!cache||!cache.stocks||!cache.as_of)throw new Error('缺少 state/stock_history_cache.json');
-    const asOf=cache.as_of,symbols=Object.keys(CONFIG.STOCKS),institutional=cache.institutional||{};
+    const asOf=cache.as_of,symbols=CONFIG.STOCK_ORDER.slice(),institutional=cache.institutional||{};
     const generatedAt=Utilities.formatDate(new Date(),CONFIG.TIME_ZONE,"yyyy-MM-dd'T'HH:mm:ssXXX");
     const daily={},monthly={},yearly={};
     symbols.forEach(symbol=>{
@@ -822,6 +911,7 @@ function calcLionTechnicalSignals(dailyBars, instFlows) {
   }
   if (spikeIndex >= 0) {
     const spike = bars[spikeIndex], after = bars.slice(spikeIndex + 1);
+    const within3 = after.slice(0, 3), after3 = after.slice(3);
     const elapsed = count - 1 - spikeIndex;
     signals.vol_spike_ref = {
       spike_date:spike.date, spike_high:spike.high, spike_low:spike.low,
@@ -831,8 +921,10 @@ function calcLionTechnicalSignals(dailyBars, instFlows) {
       signals.vol_spike_status = '爆量轉出貨量（跌破大量低點，上方形成套牢壓力）';
     } else if (after.some(bar => !Number.isFinite(bar.close))) {
       signals.vol_spike_status = '大量區資料不足，無法確認低點防守與換手結果';
-    } else if (after.some(bar => bar.close > spike.high)) {
-      signals.vol_spike_status = '爆量換手成功（站穩大量高點，支撐上移至大量低點）';
+    } else if (within3.some(bar => bar.close > spike.high)) {
+      signals.vol_spike_status = '爆量換手成功（三日內站穩大量高點，支撐上移至大量低點）';
+    } else if (after3.some(bar => bar.close > spike.high)) {
+      signals.vol_spike_status = '爆量區重新站上高點（逾三日後補量突破，支撐上移至大量低點）';
     } else if (elapsed >= 3 && latest.close < spike.close) {
       signals.vol_spike_status = '爆量三日未站穩（動能轉弱，嚴防轉為出貨量）';
     } else {
@@ -895,24 +987,25 @@ function calcLionTechnicalSignals(dailyBars, instFlows) {
     signals.foreign_3d_sum = lastThree.reduce((sum, value) => sum + value, 0);
   }
   // 三日報酬採 C[t] 相對 C[t-3]，與既有 momentum.return_3d_pct 定義一致。
-  signals.chip_divergence_flag = count >= 4 && signals.foreign_consec_days <= -3 &&
+  signals.chip_divergence_flag = count >= 4 && Number.isFinite(signals.foreign_consec_days) && signals.foreign_consec_days <= -3 &&
     Number.isFinite(latest.close) && Number.isFinite(bars[count - 4].close) && latest.close > bars[count - 4].close;
   return signals;
 }
 
-function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly){
-  const symbols=Object.keys(CONFIG.STOCKS),stocks={};
+function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly,skipLatestPublish){
+  const symbols=CONFIG.STOCK_ORDER.slice(),stocks={};
   symbols.forEach(s=>{const latest=daily[s].filter(x=>x.date<=asOf).slice(-1)[0];stocks[s]={symbol:s,name:CONFIG.STOCKS[s],latest};});
+  const missingTodaySymbols=symbols.filter(s=>!stocks[s].latest||stocks[s].latest.date!==asOf);
   const dayFolder=ensurePath_(folders.daily,[asOf.slice(0,4),asOf.slice(5,7)]);
   const dailyName='stock_metrics_'+asOf.replace(/-/g,'')+'.json';
-  const dailyFile=upsertJson_(dayFolder,dailyName,Object.assign(baseDoc_('daily',asOf,generatedAt),{stocks}));
+  const dailyFile=upsertJson_(dayFolder,dailyName,Object.assign(baseDoc_('daily',asOf,generatedAt),{stock_order:symbols.slice(),all_symbols_updated:missingTodaySymbols.length===0,missing_today_symbols:missingTodaySymbols,stocks}));
   const month=asOf.slice(0,7),monthStocks={};symbols.forEach(s=>{const row=monthly[s].filter(x=>x.date.slice(0,7)===month).slice(-1)[0];monthStocks[s]={symbol:s,name:CONFIG.STOCKS[s],latest:row};});
-  upsertJson_(ensurePath_(folders.monthly,[asOf.slice(0,4)]),'stock_metrics_'+month.replace('-','')+'.json',Object.assign(baseDoc_('monthly',asOf,generatedAt),{period:month,stocks:monthStocks}));
+  upsertJson_(ensurePath_(folders.monthly,[asOf.slice(0,4)]),'stock_metrics_'+month.replace('-','')+'.json',Object.assign(baseDoc_('monthly',asOf,generatedAt),{period:month,stock_order:symbols.slice(),stocks:monthStocks}));
   const year=asOf.slice(0,4),yearStocks={};symbols.forEach(s=>{const row=yearly[s].filter(x=>x.date.slice(0,4)===year).slice(-1)[0];yearStocks[s]={symbol:s,name:CONFIG.STOCKS[s],latest:row};});
-  upsertJson_(folders.yearly,'stock_metrics_'+year+'.json',Object.assign(baseDoc_('yearly',asOf,generatedAt),{period:year,stocks:yearStocks}));
+  upsertJson_(folders.yearly,'stock_metrics_'+year+'.json',Object.assign(baseDoc_('yearly',asOf,generatedAt),{period:year,stock_order:symbols.slice(),stocks:yearStocks}));
 
   //20261208 william 整合新的技術分析規則 使用完整日線純運算並合併訊號，保留既有欄位及20日繪圖資料
-  //const analysis={};symbols.forEach(s=>analysis[s]={symbol:s,name:CONFIG.STOCKS[s],latest:stocks[s].latest,recent_records:daily[s].filter(x=>x.date<=asOf).slice(-15).map(compactRecentRecord_)});
+  //20261210 陳威良 規則與邏輯修正 新增頂層stock_order、逐檔當日行情完整度檢核，且歷史回補不覆蓋較新latest檔
   const analysis = {};
   symbols.forEach(s => {
     const dailyBars = daily[s].filter(bar => bar.date <= asOf);
@@ -923,11 +1016,20 @@ function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly){
   });
 
   const analysisName='stock_analysis_input_'+asOf.replace(/-/g,'')+'.json';
-  const analysisDoc=Object.assign(baseDoc_('analysis_input',asOf,generatedAt),{stocks:analysis});
+  const analysisDoc=Object.assign(baseDoc_('analysis_input',asOf,generatedAt),{
+    stock_order:symbols.slice(),
+    all_symbols_updated:missingTodaySymbols.length===0,
+    missing_today_symbols:missingTodaySymbols,
+    stocks:analysis
+  });
   const analysisFile=upsertJson_(folders.analysis_input,analysisName,analysisDoc);
+  if (skipLatestPublish) return;
   const analysisFileId=analysisFile&&analysisFile.getId?analysisFile.getId():null;
   const dailyFileId=dailyFile&&dailyFile.getId?dailyFile.getId():null;
-  const readyDoc={status:'READY',as_of:asOf,generated_at:generatedAt,
+  const readyDoc={status:missingTodaySymbols.length===0?'READY':'PARTIAL',as_of:asOf,generated_at:generatedAt,
+    stock_order:symbols.slice(),
+    all_symbols_updated:missingTodaySymbols.length===0,
+    missing_today_symbols:missingTodaySymbols,
     analysis_file:'analysis_input/'+analysisName,
     analysis_file_id:analysisFileId,
     analysis_file_url:analysisFileId?'https://drive.google.com/file/d/'+analysisFileId+'/view':null,
