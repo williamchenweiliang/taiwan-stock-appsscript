@@ -1,30 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T21:08:06+08:00",
-  "date": "2026-12-09",
-  "as_of": "2026-12-09",
+  "generated_at": "2026-12-10T21:07:58+08:00",
+  "date": "2026-12-10",
+  "as_of": "2026-12-10",
   "status": "final",
   "turnover": {
-    "shares": 7971122218,
-    "amount_twd": 566731023392,
-    "amount_billion_twd": 5667.31,
-    "transactions": 3216165,
-    "taiex_close": 38633.29,
-    "change": -343.52,
-    "avg_5d": 7109.72,
-    "avg_20d": 8929.26,
-    "avg_5d_twd": 710971700681,
-    "avg_20d_twd": 892925936291,
-    "rel_v5": 0.7971,
-    "rel_v20": 0.6347,
+    "shares": 8016369908,
+    "amount_twd": 606374928547,
+    "amount_billion_twd": 6063.75,
+    "transactions": 3005099,
+    "taiex_close": 38880.12,
+    "change": 246.83,
+    "avg_5d": 6755.64,
+    "avg_20d": 8704.03,
+    "avg_5d_twd": 675564240329,
+    "avg_20d_twd": 870402559864,
+    "rel_v5": 0.8976,
+    "rel_v20": 0.6967,
     "recent_20d": [
-      {
-        "date": "2026-11-12",
-        "amount_twd": 1056842457091,
-        "amount_billion_twd": 10568.42,
-        "shares": 13624025071,
-        "taiex_close": 43091.87
-      },
       {
         "date": "2026-11-13",
         "amount_twd": 951580008082,
@@ -157,37 +150,44 @@
         "amount_billion_twd": 5667.31,
         "shares": 7971122218,
         "taiex_close": 38633.29
+      },
+      {
+        "date": "2026-12-10",
+        "amount_twd": 606374928547,
+        "amount_billion_twd": 6063.75,
+        "shares": 8016369908,
+        "taiex_close": 38880.12
       }
     ]
   },
   "institutional_investors": [
     {
       "item": "自營商(自行買賣)",
-      "buy_twd": 4639248610,
-      "sell_twd": 5540720747,
-      "net_twd": -901472137,
-      "net_billion_twd": -9.01
+      "buy_twd": 5368624028,
+      "sell_twd": 6248024029,
+      "net_twd": -879400001,
+      "net_billion_twd": -8.79
     },
     {
       "item": "自營商(避險)",
-      "buy_twd": 1700206573,
-      "sell_twd": 2554285751,
-      "net_twd": -854079178,
-      "net_billion_twd": -8.54
+      "buy_twd": 2185983361,
+      "sell_twd": 1765104305,
+      "net_twd": 420879056,
+      "net_billion_twd": 4.21
     },
     {
       "item": "投信",
-      "buy_twd": 16383736587,
-      "sell_twd": 14234497033,
-      "net_twd": 2149239554,
-      "net_billion_twd": 21.49
+      "buy_twd": 18548735061,
+      "sell_twd": 16706142953,
+      "net_twd": 1842592108,
+      "net_billion_twd": 18.43
     },
     {
       "item": "外資及陸資(不含外資自營商)",
-      "buy_twd": 235135627279,
-      "sell_twd": 270866227155,
-      "net_twd": -35730599876,
-      "net_billion_twd": -357.31
+      "buy_twd": 240517620668,
+      "sell_twd": 248815438309,
+      "net_twd": -8297817641,
+      "net_billion_twd": -82.98
     },
     {
       "item": "外資自營商",
@@ -198,41 +198,41 @@
     },
     {
       "item": "合計",
-      "buy_twd": 257858819049,
-      "sell_twd": 293195730686,
-      "net_twd": -35336911637,
-      "net_billion_twd": -353.37
+      "buy_twd": 266620963118,
+      "sell_twd": 273534709596,
+      "net_twd": -6913746478,
+      "net_billion_twd": -69.14
     }
   ],
   "tpex_institutional": {
     "provider": "TPEx",
     "dataset": "上櫃三大法人買賣金額彙總表",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "matches_as_of": true,
     "summary": {
-      "foreign_net_twd": -1807806042,
-      "foreign_net_billion_twd": -18.08,
-      "trust_net_twd": 2243500553,
-      "trust_net_billion_twd": 22.44,
-      "dealer_net_twd": -306936253,
-      "dealer_net_billion_twd": -3.07,
-      "total_net_twd": 128758258,
-      "total_net_billion_twd": 1.29
+      "foreign_net_twd": 991862153,
+      "foreign_net_billion_twd": 9.92,
+      "trust_net_twd": 2031995653,
+      "trust_net_billion_twd": 20.32,
+      "dealer_net_twd": 5106500,
+      "dealer_net_billion_twd": 0.05,
+      "total_net_twd": 3028964306,
+      "total_net_billion_twd": 30.29
     },
     "items": [
       {
         "item": "外資及陸資合計",
-        "buy_twd": 50208195278,
-        "sell_twd": 52016001320,
-        "net_twd": -1807806042,
-        "net_billion_twd": -18.08
+        "buy_twd": 49920632154,
+        "sell_twd": 48928770001,
+        "net_twd": 991862153,
+        "net_billion_twd": 9.92
       },
       {
         "item": "外資及陸資(不含自營商)",
-        "buy_twd": 50208195278,
-        "sell_twd": 52016001320,
-        "net_twd": -1807806042,
-        "net_billion_twd": -18.08
+        "buy_twd": 49920632154,
+        "sell_twd": 48928770001,
+        "net_twd": 991862153,
+        "net_billion_twd": 9.92
       },
       {
         "item": "外資自營商",
@@ -243,96 +243,96 @@
       },
       {
         "item": "投信",
-        "buy_twd": 3980271289,
-        "sell_twd": 1736770736,
-        "net_twd": 2243500553,
-        "net_billion_twd": 22.44
+        "buy_twd": 4936621360,
+        "sell_twd": 2904625707,
+        "net_twd": 2031995653,
+        "net_billion_twd": 20.32
       },
       {
         "item": "自營商合計",
-        "buy_twd": 2608279726,
-        "sell_twd": 2915215979,
-        "net_twd": -306936253,
-        "net_billion_twd": -3.07
+        "buy_twd": 2383564031,
+        "sell_twd": 2378457531,
+        "net_twd": 5106500,
+        "net_billion_twd": 0.05
       },
       {
         "item": "自營商(自行買賣)",
-        "buy_twd": 1215130595,
-        "sell_twd": 1286839959,
-        "net_twd": -71709364,
-        "net_billion_twd": -0.72
+        "buy_twd": 1038587711,
+        "sell_twd": 1161431577,
+        "net_twd": -122843866,
+        "net_billion_twd": -1.23
       },
       {
         "item": "自營商(避險)",
-        "buy_twd": 1393149131,
-        "sell_twd": 1628376020,
-        "net_twd": -235226889,
-        "net_billion_twd": -2.35
+        "buy_twd": 1344976320,
+        "sell_twd": 1217025954,
+        "net_twd": 127950366,
+        "net_billion_twd": 1.28
       },
       {
         "item": "三大法人合計*",
-        "buy_twd": 56796746293,
-        "sell_twd": 56667988035,
-        "net_twd": 128758258,
-        "net_billion_twd": 1.29
+        "buy_twd": 57240817545,
+        "sell_twd": 54211853239,
+        "net_twd": 3028964306,
+        "net_billion_twd": 30.29
       }
     ]
   },
   "margin_trading": [
     [
       "融資(交易單位)",
-      "191,653",
-      "163,218",
-      "7,129",
-      "8,485,099",
-      "8,506,405"
+      "236,325",
+      "202,815",
+      "9,168",
+      "8,506,407",
+      "8,530,749"
     ],
     [
       "融券(交易單位)",
-      "13,629",
-      "15,996",
-      "2,407",
-      "187,338",
-      "187,298"
+      "11,360",
+      "25,793",
+      "3,193",
+      "187,298",
+      "198,538"
     ],
     [
       "融資金額(仟元)",
-      "9,982,564",
-      "9,522,518",
-      "354,552",
-      "429,094,813",
-      "429,200,307"
+      "15,552,650",
+      "10,914,249",
+      "435,277",
+      "429,200,307",
+      "433,403,430"
     ]
   ],
   "taifex_foreign_tx": {
     "provider": "TAIFEX",
     "source": "futContractsDateDown_csv",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "matches_as_of": true,
     "contract": "臺股期貨",
     "identity": "外資及陸資",
-    "trading_volume_long": 58678,
-    "trading_volume_short": 59046,
-    "trading_volume_net": -368,
-    "open_interest_long": 10842,
-    "open_interest_short": 108305,
-    "open_interest_net": -97463,
+    "trading_volume_long": 68993,
+    "trading_volume_short": 71533,
+    "trading_volume_net": -2540,
+    "open_interest_long": 9739,
+    "open_interest_short": 109740,
+    "open_interest_net": -100001,
     "math_verified": true
   },
   "lion_signals": {
     "vol_spike_threshold_rel_v20": 1.25,
     "vol_spike_ref": null,
     "vol_spike_status": "近期無顯著大量",
-    "rebound_pct": 9,
-    "recovery_rate_pct": 21.97,
+    "rebound_pct": 9.7,
+    "recovery_rate_pct": 23.67,
     "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
     "volume_rebound_warning": false,
     "rsi_bullish_divergence_hint": false,
     "volume_rebound_status": "無量縮反彈警訊",
-    "foreign_consec_days": -4,
-    "foreign_3d_sum_billion_twd": -713.84,
+    "foreign_consec_days": -5,
+    "foreign_3d_sum_billion_twd": -689.74,
     "chip_divergence_flag": false,
-    "tx_net_change": -378
+    "tx_net_change": -2538
   },
   "errors": []
 }
