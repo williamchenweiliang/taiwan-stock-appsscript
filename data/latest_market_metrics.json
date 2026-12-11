@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "algorithm_version": "wilder-rsi-v1",
-  "generated_at": "2026-12-10T21:07:58+08:00",
+  "generated_at": "2026-12-11T21:07:56+08:00",
   "symbol": "TAIEX",
   "name": "臺灣證券交易所發行量加權股價指數",
   "timeframe": "daily",
@@ -17,47 +17,166 @@
     "moving_average": "simple moving average including the current close",
     "rounding_decimal_places": 4
   },
-  "date": "2026-12-10",
-  "as_of": "2026-12-10",
-  "previous_trading_date": "2026-12-09",
+  "date": "2026-12-11",
+  "as_of": "2026-12-11",
+  "previous_trading_date": "2026-12-10",
   "price": {
-    "open": 39108.59,
-    "high": 39600.83,
-    "low": 38738.29,
-    "close": 38880.12
+    "open": 37758.85,
+    "high": 37758.85,
+    "low": 36743.82,
+    "close": 36814.39
   },
   "metrics": {
-    "rsi_6": 39.6089,
-    "rsi_12": 41.9886,
-    "ma_5": 39267.992,
-    "ma_20": 39767.3305,
-    "ma_60": 44171.029,
-    "ma_120": 44693.3635
+    "rsi_6": 26.1461,
+    "rsi_12": 35.1423,
+    "ma_5": 38438.178,
+    "ma_20": 39424.294,
+    "ma_60": 44014.8547,
+    "ma_120": 44617.8385
   },
   "state_after_close": {
     "rsi_6": {
-      "average_gain": 317.808561100268,
-      "average_loss": 484.558121968039
+      "average_gain": 264.840467583557,
+      "average_loss": 748.086768306699
     },
     "rsi_12": {
-      "average_gain": 404.745394786713,
-      "average_loss": 559.194937726662
+      "average_gain": 371.01661188782,
+      "average_loss": 684.73952624944
     }
   },
-  "records": [
-    {
-      "date": "2026-09-11",
-      "open": 46651.21,
-      "high": 46651.21,
-      "low": 45942.44,
-      "close": 46184.85,
-      "rsi_6": 43.0604,
-      "rsi_12": 51.8378,
-      "ma_5": 46948.15,
-      "ma_20": 46025.2925,
-      "ma_60": 45220.8223,
-      "ma_120": 42484.9771
+  "weekly_rsi": {
+    "latest_completed": {
+      "week_start": "2026-12-07",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-11",
+      "close": 36814.39,
+      "trading_days": 5,
+      "rsi_6": 34.5074,
+      "rsi_12": 39.0703,
+      "status": "final"
     },
+    "current_week": {
+      "week_start": "2026-12-07",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-11",
+      "close": 36814.39,
+      "trading_days": 5,
+      "rsi_6": 34.5074,
+      "rsi_12": 39.0703,
+      "status": "final"
+    },
+    "recent_12w": [
+      {
+        "week_start": "2026-09-21",
+        "period_start": "2026-09-21",
+        "period_end": "2026-09-24",
+        "close": 48024.6,
+        "trading_days": 4,
+        "rsi_6": 73.3127,
+        "rsi_12": 69.5134
+      },
+      {
+        "week_start": "2026-09-28",
+        "period_start": "2026-09-29",
+        "period_end": "2026-10-02",
+        "close": 48475.74,
+        "trading_days": 4,
+        "rsi_6": 75.6422,
+        "rsi_12": 70.6369
+      },
+      {
+        "week_start": "2026-10-05",
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-08",
+        "close": 49313.44,
+        "trading_days": 4,
+        "rsi_6": 79.6082,
+        "rsi_12": 72.6765
+      },
+      {
+        "week_start": "2026-10-12",
+        "period_start": "2026-10-12",
+        "period_end": "2026-10-16",
+        "close": 47111.26,
+        "trading_days": 5,
+        "rsi_6": 52.5936,
+        "rsi_12": 60.604
+      },
+      {
+        "week_start": "2026-10-19",
+        "period_start": "2026-10-19",
+        "period_end": "2026-10-22",
+        "close": 46041.43,
+        "trading_days": 4,
+        "rsi_6": 43.9076,
+        "rsi_12": 55.7005
+      },
+      {
+        "week_start": "2026-10-26",
+        "period_start": "2026-10-27",
+        "period_end": "2026-10-30",
+        "close": 45211.83,
+        "trading_days": 4,
+        "rsi_6": 38.0586,
+        "rsi_12": 52.1322
+      },
+      {
+        "week_start": "2026-11-02",
+        "period_start": "2026-11-02",
+        "period_end": "2026-11-06",
+        "close": 39701.64,
+        "trading_days": 5,
+        "rsi_6": 18.4595,
+        "rsi_12": 35.6051
+      },
+      {
+        "week_start": "2026-11-09",
+        "period_start": "2026-11-09",
+        "period_end": "2026-11-13",
+        "close": 43675.12,
+        "trading_days": 5,
+        "rsi_6": 43.595,
+        "rsi_12": 48.459
+      },
+      {
+        "week_start": "2026-11-16",
+        "period_start": "2026-11-16",
+        "period_end": "2026-11-20",
+        "close": 36033.29,
+        "trading_days": 5,
+        "rsi_6": 25.4731,
+        "rsi_12": 34.1551
+      },
+      {
+        "week_start": "2026-11-23",
+        "period_start": "2026-11-23",
+        "period_end": "2026-11-27",
+        "close": 39308.08,
+        "trading_days": 5,
+        "rsi_6": 38.5985,
+        "rsi_12": 42.1394
+      },
+      {
+        "week_start": "2026-11-30",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-04",
+        "close": 40963.46,
+        "trading_days": 5,
+        "rsi_6": 44.5249,
+        "rsi_12": 45.766
+      },
+      {
+        "week_start": "2026-12-07",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-11",
+        "close": 36814.39,
+        "trading_days": 5,
+        "rsi_6": 34.5074,
+        "rsi_12": 39.0703
+      }
+    ]
+  },
+  "records": [
     {
       "date": "2026-09-14",
       "open": 46010.74,
@@ -824,25 +943,37 @@
       "ma_20": 39767.3305,
       "ma_60": 44171.029,
       "ma_120": 44693.3635
+    },
+    {
+      "date": "2026-12-11",
+      "open": 37758.85,
+      "high": 37758.85,
+      "low": 36743.82,
+      "close": 36814.39,
+      "rsi_6": 26.1461,
+      "rsi_12": 35.1423,
+      "ma_5": 38438.178,
+      "ma_20": 39424.294,
+      "ma_60": 44014.8547,
+      "ma_120": 44617.8385
     }
   ],
   "margin_financing": {
     "status": "final",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "unit": "thousand_twd",
-    "previous_balance": 429200307,
-    "current_balance": 433403430,
-    "daily_change": 4203123,
-    "current_balance_billion_twd": 4334.0343,
-    "daily_change_billion_twd": 42.0312,
+    "previous_balance": 433403430,
+    "current_balance": 423824097,
+    "daily_change": -9579333,
+    "current_balance_billion_twd": 4238.241,
+    "daily_change_billion_twd": -95.7933,
+    "current_balance_yi_twd": 4238.241,
+    "daily_change_yi_twd": -95.7933,
     "recent_5d": {
+      "status": "complete",
+      "valid_days": 5,
+      "missing_dates": [],
       "records": [
-        {
-          "date": "2026-12-04",
-          "previous_balance_thousand_twd": 437891989,
-          "current_balance_thousand_twd": 436981120,
-          "daily_change_thousand_twd": -910869
-        },
         {
           "date": "2026-12-07",
           "previous_balance_thousand_twd": 436981938,
@@ -866,10 +997,20 @@
           "previous_balance_thousand_twd": 429200307,
           "current_balance_thousand_twd": 433403430,
           "daily_change_thousand_twd": 4203123
+        },
+        {
+          "date": "2026-12-11",
+          "previous_balance_thousand_twd": 433403430,
+          "current_balance_thousand_twd": 423824097,
+          "daily_change_thousand_twd": -9579333
         }
       ],
-      "net_change": -3577690,
-      "net_change_billion_twd": -35.7769,
+      "net_change": -13157866,
+      "net_change_billion_twd": -131.5787,
+      "net_change_yi_twd": -131.5787,
+      "balance_diff": -13157841,
+      "balance_diff_billion_twd": -131.5784,
+      "balance_diff_yi_twd": -131.5784,
       "trend": "decreasing"
     },
     "source": {
@@ -878,138 +1019,6 @@
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN",
       "select_type": "MS"
     },
-    "updated_at": "2026-12-10T21:07:58+08:00"
-  },
-  "weekly_rsi": {
-    "latest_completed": {
-      "week_start": "2026-11-30",
-      "period_start": "2026-11-30",
-      "period_end": "2026-12-04",
-      "close": 40963.46,
-      "trading_days": 5,
-      "rsi_6": 44.5249,
-      "rsi_12": 45.766,
-      "status": "final"
-    },
-    "current_week": {
-      "week_start": "2026-12-07",
-      "period_start": "2026-12-07",
-      "period_end": "2026-12-10",
-      "close": 38880.12,
-      "trading_days": 4,
-      "rsi_6": 38.8604,
-      "rsi_12": 42.1398,
-      "status": "provisional"
-    },
-    "recent_12w": [
-      {
-        "week_start": "2026-09-21",
-        "period_start": "2026-09-21",
-        "period_end": "2026-09-24",
-        "close": 48024.6,
-        "trading_days": 4,
-        "rsi_6": 73.3127,
-        "rsi_12": 69.5134
-      },
-      {
-        "week_start": "2026-09-28",
-        "period_start": "2026-09-29",
-        "period_end": "2026-10-02",
-        "close": 48475.74,
-        "trading_days": 4,
-        "rsi_6": 75.6422,
-        "rsi_12": 70.6369
-      },
-      {
-        "week_start": "2026-10-05",
-        "period_start": "2026-10-05",
-        "period_end": "2026-10-08",
-        "close": 49313.44,
-        "trading_days": 4,
-        "rsi_6": 79.6082,
-        "rsi_12": 72.6765
-      },
-      {
-        "week_start": "2026-10-12",
-        "period_start": "2026-10-12",
-        "period_end": "2026-10-16",
-        "close": 47111.26,
-        "trading_days": 5,
-        "rsi_6": 52.5936,
-        "rsi_12": 60.604
-      },
-      {
-        "week_start": "2026-10-19",
-        "period_start": "2026-10-19",
-        "period_end": "2026-10-22",
-        "close": 46041.43,
-        "trading_days": 4,
-        "rsi_6": 43.9076,
-        "rsi_12": 55.7005
-      },
-      {
-        "week_start": "2026-10-26",
-        "period_start": "2026-10-27",
-        "period_end": "2026-10-30",
-        "close": 45211.83,
-        "trading_days": 4,
-        "rsi_6": 38.0586,
-        "rsi_12": 52.1322
-      },
-      {
-        "week_start": "2026-11-02",
-        "period_start": "2026-11-02",
-        "period_end": "2026-11-06",
-        "close": 39701.64,
-        "trading_days": 5,
-        "rsi_6": 18.4595,
-        "rsi_12": 35.6051
-      },
-      {
-        "week_start": "2026-11-09",
-        "period_start": "2026-11-09",
-        "period_end": "2026-11-13",
-        "close": 43675.12,
-        "trading_days": 5,
-        "rsi_6": 43.595,
-        "rsi_12": 48.459
-      },
-      {
-        "week_start": "2026-11-16",
-        "period_start": "2026-11-16",
-        "period_end": "2026-11-20",
-        "close": 36033.29,
-        "trading_days": 5,
-        "rsi_6": 25.4731,
-        "rsi_12": 34.1551
-      },
-      {
-        "week_start": "2026-11-23",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-27",
-        "close": 39308.08,
-        "trading_days": 5,
-        "rsi_6": 38.5985,
-        "rsi_12": 42.1394
-      },
-      {
-        "week_start": "2026-11-30",
-        "period_start": "2026-11-30",
-        "period_end": "2026-12-04",
-        "close": 40963.46,
-        "trading_days": 5,
-        "rsi_6": 44.5249,
-        "rsi_12": 45.766
-      },
-      {
-        "week_start": "2026-12-07",
-        "period_start": "2026-12-07",
-        "period_end": "2026-12-10",
-        "close": 38880.12,
-        "trading_days": 4,
-        "rsi_6": 38.8604,
-        "rsi_12": 42.1398
-      }
-    ]
+    "updated_at": "2026-12-11T21:07:56+08:00"
   }
 }
