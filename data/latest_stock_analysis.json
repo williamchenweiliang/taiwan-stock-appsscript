@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "algorithm_version": "stock-metrics-v1",
-  "generated_at": "2026-12-10T20:18:03+08:00",
-  "as_of": "2026-12-10",
+  "generated_at": "2026-12-11T20:16:55+08:00",
+  "as_of": "2026-12-11",
   "timeframe": "analysis_input",
   "source": {
     "prices_primary": "TWSE STOCK_DAY",
@@ -19,144 +19,123 @@
     "rounding": 4,
     "margin_financing_and_short_sales": "excluded"
   },
+  "stock_order": [
+    "2330",
+    "3231",
+    "2327",
+    "2344",
+    "2891",
+    "2618",
+    "2317",
+    "3037",
+    "00632R",
+    "00631L",
+    "0050"
+  ],
+  "all_symbols_updated": true,
+  "missing_today_symbols": [],
   "stocks": {
     "2317": {
       "symbol": "2317",
       "name": "鴻海",
       "latest": {
-        "date": "2026-12-10",
-        "open": 218,
-        "high": 219.5,
-        "low": 213,
-        "close": 213,
-        "rsi_6": 37.5239,
-        "rsi_12": 41.4841,
-        "ma_5": 216.5,
-        "ma_20": 219.65,
-        "ma_60": 237.5083,
-        "ma_120": 243.4833,
+        "date": "2026-12-11",
+        "open": 209.5,
+        "high": 211,
+        "low": 206,
+        "close": 206,
+        "rsi_6": 28.9168,
+        "rsi_12": 37.1574,
+        "ma_5": 213.1,
+        "ma_20": 217.9,
+        "ma_60": 236.8083,
+        "ma_120": 242.9625,
         "volume": {
-          "shares": 25475925,
-          "turnover": 5477700811,
-          "avg_5d": 27027591.4,
-          "avg_20d": 46444764.9,
-          "vs_5d": 0.9426,
-          "vs_20d": 0.5485
+          "shares": 34222580,
+          "turnover": 7112061428,
+          "avg_5d": 29262224.2,
+          "avg_20d": 46112966,
+          "vs_5d": 1.1695,
+          "vs_20d": 0.7421
         },
         "price_action": {
-          "change": -2.5,
-          "change_pct": -1.1601,
-          "range": 6.5,
-          "range_pct": 3.0162,
-          "body": 5,
-          "body_pct": 2.2936,
+          "change": -7,
+          "change_pct": -3.2864,
+          "range": 5,
+          "range_pct": 2.3474,
+          "body": 3.5,
+          "body_pct": 1.6706,
           "upper_shadow": 1.5,
-          "upper_shadow_pct": 0.6881,
+          "upper_shadow_pct": 0.716,
           "lower_shadow": 0,
           "lower_shadow_pct": 0,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -1.6166,
+          "dist_ma5_pct": -3.3318,
           "above_ma5": false,
-          "ma5_slope_pct": -3.7778,
-          "dist_ma20_pct": -3.0275,
+          "ma5_slope_pct": -5.6244,
+          "dist_ma20_pct": -5.4612,
           "above_ma20": false,
-          "ma20_slope_pct": -2.3235,
-          "dist_ma60_pct": -10.3189,
+          "ma20_slope_pct": -3.0694,
+          "dist_ma60_pct": -13.0098,
           "above_ma60": false,
-          "ma60_slope_pct": -1.2747,
-          "dist_ma120_pct": -12.5197,
+          "ma60_slope_pct": -1.3402,
+          "dist_ma120_pct": -15.2133,
           "above_ma120": false,
-          "ma120_slope_pct": -0.8316,
+          "ma120_slope_pct": -0.9243,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": -3.6473,
-          "rsi12_change": -1.644,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -8.6071,
+          "rsi12_change": -4.3267,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": -1.1601,
-          "return_3d_pct": -0.4673,
-          "return_5d_pct": -6.5789,
-          "return_10d_pct": -1.6166,
-          "return_20d_pct": -11.25,
-          "return_60d_pct": -15.1394
+          "return_1d_pct": -3.2864,
+          "return_3d_pct": -5.0691,
+          "return_5d_pct": -7.6233,
+          "return_10d_pct": -5.9361,
+          "return_20d_pct": -14.5228,
+          "return_60d_pct": -16.9355
         },
         "volatility": {
-          "true_range": 6.5,
-          "atr_14": 9.2638,
-          "atr_pct": 4.3492,
-          "volatility_5d_pct": 31.7156,
-          "volatility_20d_pct": 68.6959,
-          "volatility_60d_pct": 46.2472
+          "true_range": 7,
+          "atr_14": 9.1021,
+          "atr_pct": 4.4185,
+          "volatility_5d_pct": 34.4129,
+          "volatility_20d_pct": 69.2917,
+          "volatility_60d_pct": 46.6304
         },
         "levels": {
-          "high_5d": 229.5,
-          "low_5d": 211,
-          "high_20d": 244.5,
+          "high_5d": 220,
+          "low_5d": 206,
+          "high_20d": 238,
           "low_20d": 204,
           "high_60d": 266.5,
           "low_60d": 204,
-          "drawdown_from_20d_high_pct": -12.8834,
-          "rebound_from_20d_low_pct": 4.4118,
+          "drawdown_from_20d_high_pct": -13.4454,
+          "rebound_from_20d_low_pct": 0.9804,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -5074366,
-          "investment_trust_net_shares": -748639,
-          "dealer_net_shares": 245360,
-          "total_net_shares": -5577645,
+          "foreign_net_shares": 121413,
+          "investment_trust_net_shares": -621429,
+          "dealer_net_shares": -898861,
+          "total_net_shares": -1398877,
           "five_day": {
-            "foreign_net_shares": -2706859,
-            "investment_trust_net_shares": -3073381,
-            "dealer_net_shares": -159495,
-            "total_net_shares": -5939735
-          }
+            "foreign_net_shares": -2116452,
+            "investment_trust_net_shares": -1356357,
+            "dealer_net_shares": -221657,
+            "total_net_shares": -3694466
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 244,
-          "high": 244.5,
-          "low": 238,
-          "close": 241,
-          "rsi_6": 50.5198,
-          "rsi_12": 47.9587,
-          "ma_5": 240.7,
-          "ma_20": 242.575,
-          "ma_60": 247.475,
-          "ma_120": 252.2583,
-          "volume": {
-            "shares": 40858558,
-            "turnover": 9824951148,
-            "avg_5d": 38051391.8,
-            "avg_20d": 43915366,
-            "vs_5d": 1.0738,
-            "vs_20d": 0.9304
-          },
-          "price_action": {
-            "change": 1,
-            "change_pct": 0.4167,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": 7463169,
-            "investment_trust_net_shares": -3350947,
-            "dealer_net_shares": 787890,
-            "total_net_shares": 4900112,
-            "five_day": {
-              "foreign_net_shares": 20064657,
-              "investment_trust_net_shares": 2485631,
-              "dealer_net_shares": 883277,
-              "total_net_shares": 23433565
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 238,
@@ -192,7 +171,9 @@
               "investment_trust_net_shares": -3059994,
               "dealer_net_shares": 1776818,
               "total_net_shares": -13827119
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -230,7 +211,9 @@
               "investment_trust_net_shares": -2515528,
               "dealer_net_shares": 5071608,
               "total_net_shares": -15620474
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -268,7 +251,9 @@
               "investment_trust_net_shares": -1713304,
               "dealer_net_shares": 6969433,
               "total_net_shares": -18308639
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -306,7 +291,9 @@
               "investment_trust_net_shares": -1694783,
               "dealer_net_shares": 9652273,
               "total_net_shares": -13352342
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -344,7 +331,9 @@
               "investment_trust_net_shares": 2185824,
               "dealer_net_shares": 10976131,
               "total_net_shares": -22284418
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -382,7 +371,9 @@
               "investment_trust_net_shares": 3095364,
               "dealer_net_shares": 11354194,
               "total_net_shares": -6942645
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -420,7 +411,9 @@
               "investment_trust_net_shares": 4326937,
               "dealer_net_shares": 9321464,
               "total_net_shares": -5302685
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -458,7 +451,9 @@
               "investment_trust_net_shares": 3027505,
               "dealer_net_shares": 5540515,
               "total_net_shares": -39811349
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -496,7 +491,9 @@
               "investment_trust_net_shares": 3716433,
               "dealer_net_shares": 4458095,
               "total_net_shares": -38159538
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -534,7 +531,9 @@
               "investment_trust_net_shares": 3461773,
               "dealer_net_shares": 2770488,
               "total_net_shares": -25212453
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -572,7 +571,9 @@
               "investment_trust_net_shares": 2598087,
               "dealer_net_shares": 858272,
               "total_net_shares": -9075961
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -610,7 +611,9 @@
               "investment_trust_net_shares": 587148,
               "dealer_net_shares": -880638,
               "total_net_shares": -6668119
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -648,7 +651,9 @@
               "investment_trust_net_shares": -107614,
               "dealer_net_shares": 1076814,
               "total_net_shares": 31988933
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -686,7 +691,9 @@
               "investment_trust_net_shares": -873432,
               "dealer_net_shares": 146288,
               "total_net_shares": 24079877
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -724,7 +731,9 @@
               "investment_trust_net_shares": -3486885,
               "dealer_net_shares": -1114552,
               "total_net_shares": 11520610
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -762,7 +771,9 @@
               "investment_trust_net_shares": -3117921,
               "dealer_net_shares": -1309578,
               "total_net_shares": 6415109
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -800,7 +811,9 @@
               "investment_trust_net_shares": -2995447,
               "dealer_net_shares": 393914,
               "total_net_shares": 5454661
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -838,7 +851,9 @@
               "investment_trust_net_shares": -2353742,
               "dealer_net_shares": 173293,
               "total_net_shares": 6665262
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -876,156 +891,162 @@
               "investment_trust_net_shares": -3073381,
               "dealer_net_shares": -159495,
               "total_net_shares": -5939735
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 209.5,
+          "high": 211,
+          "low": 206,
+          "close": 206,
+          "rsi_6": 28.9168,
+          "rsi_12": 37.1574,
+          "ma_5": 213.1,
+          "ma_20": 217.9,
+          "ma_60": 236.8083,
+          "ma_120": 242.9625,
+          "volume": {
+            "shares": 34222580,
+            "turnover": 7112061428,
+            "avg_5d": 29262224.2,
+            "avg_20d": 46112966,
+            "vs_5d": 1.1695,
+            "vs_20d": 0.7421
+          },
+          "price_action": {
+            "change": -7,
+            "change_pct": -3.2864,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": 121413,
+            "investment_trust_net_shares": -621429,
+            "dealer_net_shares": -898861,
+            "total_net_shares": -1398877,
+            "five_day": {
+              "foreign_net_shares": -2116452,
+              "investment_trust_net_shares": -1356357,
+              "dealer_net_shares": -221657,
+              "total_net_shares": -3694466
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 4.4118,
-      "recovery_rate_pct": 14.4,
+      "rebound_pct": 0.9804,
+      "recovery_rate_pct": 3.2,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -1,
-      "foreign_3d_sum": -985701,
+      "foreign_consec_days": 1,
+      "foreign_3d_sum": -3347524,
       "chip_divergence_flag": false
     },
     "2327": {
       "symbol": "2327",
       "name": "國巨",
       "latest": {
-        "date": "2026-12-10",
-        "open": 371.5,
-        "high": 375,
-        "low": 360.5,
-        "close": 367.5,
-        "rsi_6": 51.4076,
-        "rsi_12": 46.2585,
-        "ma_5": 365.2,
-        "ma_20": 355.975,
-        "ma_60": 475.9583,
-        "ma_120": 594.6333,
+        "date": "2026-12-11",
+        "open": 350,
+        "high": 350,
+        "low": 331,
+        "close": 331,
+        "rsi_6": 34.0483,
+        "rsi_12": 38.8083,
+        "ma_5": 354.6,
+        "ma_20": 351.975,
+        "ma_60": 472.4083,
+        "ma_120": 588.3917,
         "volume": {
-          "shares": 24187410,
-          "turnover": 8892047804,
-          "avg_5d": 32827153.2,
-          "avg_20d": 44179737.65,
-          "vs_5d": 0.7368,
-          "vs_20d": 0.5475
+          "shares": 22253046,
+          "turnover": 7454463831,
+          "avg_5d": 29467286.6,
+          "avg_20d": 43427394,
+          "vs_5d": 0.7552,
+          "vs_20d": 0.5124
         },
         "price_action": {
-          "change": 11.5,
-          "change_pct": 3.2303,
-          "range": 14.5,
-          "range_pct": 4.073,
-          "body": 4,
-          "body_pct": 1.0767,
-          "upper_shadow": 3.5,
-          "upper_shadow_pct": 0.9421,
-          "lower_shadow": 7,
-          "lower_shadow_pct": 1.8843,
+          "change": -36.5,
+          "change_pct": -9.932,
+          "range": 19,
+          "range_pct": 5.1701,
+          "body": 19,
+          "body_pct": 5.4286,
+          "upper_shadow": 0,
+          "upper_shadow_pct": 0,
+          "lower_shadow": 0,
+          "lower_shadow_pct": 0,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": 0.6298,
-          "above_ma5": true,
-          "ma5_slope_pct": -2.743,
-          "dist_ma20_pct": 3.2376,
-          "above_ma20": true,
-          "ma20_slope_pct": -2.8254,
-          "dist_ma60_pct": -22.7874,
+          "dist_ma5_pct": -6.6554,
+          "above_ma5": false,
+          "ma5_slope_pct": -7.5359,
+          "dist_ma20_pct": -5.9592,
+          "above_ma20": false,
+          "ma20_slope_pct": -4.0483,
+          "dist_ma60_pct": -29.9335,
           "above_ma60": false,
-          "ma60_slope_pct": -3.4779,
-          "dist_ma120_pct": -38.1972,
+          "ma60_slope_pct": -3.618,
+          "dist_ma120_pct": -43.745,
           "above_ma120": false,
-          "ma120_slope_pct": -3.7044,
+          "ma120_slope_pct": -4.1226,
           "ma_alignment": "mixed"
         },
         "momentum": {
-          "rsi6_change": 7.5101,
-          "rsi12_change": 3.1546,
-          "rsi6_zone": "neutral",
-          "rsi12_zone": "neutral",
-          "return_1d_pct": 3.2303,
-          "return_3d_pct": 1.9417,
-          "return_5d_pct": -8.01,
-          "return_10d_pct": 8.2474,
-          "return_20d_pct": -9.7052,
-          "return_60d_pct": -35.7517
+          "rsi6_change": -17.3593,
+          "rsi12_change": -7.4502,
+          "rsi6_zone": "bearish",
+          "rsi12_zone": "bearish",
+          "return_1d_pct": -9.932,
+          "return_3d_pct": -7.5419,
+          "return_5d_pct": -13.8021,
+          "return_10d_pct": -3.7791,
+          "return_20d_pct": -19.4647,
+          "return_60d_pct": -39.1544
         },
         "volatility": {
-          "true_range": 19,
-          "atr_14": 30.4161,
-          "atr_pct": 8.2765,
-          "volatility_5d_pct": 56.608,
-          "volatility_20d_pct": 99.8879,
-          "volatility_60d_pct": 83.1666
+          "true_range": 36.5,
+          "atr_14": 30.8506,
+          "atr_pct": 9.3204,
+          "volatility_5d_pct": 82.3759,
+          "volatility_20d_pct": 105.3618,
+          "volatility_60d_pct": 84.9004
         },
         "levels": {
-          "high_5d": 416,
-          "low_5d": 350,
-          "high_20d": 434.5,
+          "high_5d": 375,
+          "low_5d": 331,
+          "high_20d": 416,
           "low_20d": 288.5,
           "high_60d": 686,
           "low_60d": 288.5,
-          "drawdown_from_20d_high_pct": -15.42,
-          "rebound_from_20d_low_pct": 27.383,
+          "drawdown_from_20d_high_pct": -20.4327,
+          "rebound_from_20d_low_pct": 14.7314,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": 2968564,
-          "investment_trust_net_shares": -165032,
-          "dealer_net_shares": 42020,
-          "total_net_shares": 2845552,
+          "foreign_net_shares": -9379183,
+          "investment_trust_net_shares": -367000,
+          "dealer_net_shares": -407555,
+          "total_net_shares": -10153738,
           "five_day": {
-            "foreign_net_shares": 744789,
-            "investment_trust_net_shares": -367309,
-            "dealer_net_shares": -300925,
-            "total_net_shares": 76555
-          }
+            "foreign_net_shares": -3516371,
+            "investment_trust_net_shares": -741596,
+            "dealer_net_shares": -346239,
+            "total_net_shares": -4604206
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 420,
-          "high": 434.5,
-          "low": 407,
-          "close": 411,
-          "rsi_6": 35.2773,
-          "rsi_12": 34.4303,
-          "ma_5": 414,
-          "ma_20": 480.4,
-          "ma_60": 542.1333,
-          "ma_120": 664.5375,
-          "volume": {
-            "shares": 37299919,
-            "turnover": 15682559546,
-            "avg_5d": 39442040.6,
-            "avg_20d": 42931510.75,
-            "vs_5d": 0.9457,
-            "vs_20d": 0.8688
-          },
-          "price_action": {
-            "change": 4,
-            "change_pct": 0.9828,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": 1213575,
-            "investment_trust_net_shares": -2472309,
-            "dealer_net_shares": 137986,
-            "total_net_shares": -1120748,
-            "five_day": {
-              "foreign_net_shares": 4072807,
-              "investment_trust_net_shares": -9985573,
-              "dealer_net_shares": 729173,
-              "total_net_shares": -5183593
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 404,
@@ -1061,7 +1082,9 @@
               "investment_trust_net_shares": -10697231,
               "dealer_net_shares": 670523,
               "total_net_shares": -7099183
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1099,7 +1122,9 @@
               "investment_trust_net_shares": -11888612,
               "dealer_net_shares": 945482,
               "total_net_shares": -5508871
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1137,7 +1162,9 @@
               "investment_trust_net_shares": -8732533,
               "dealer_net_shares": 1595491,
               "total_net_shares": -4223972
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1175,7 +1202,9 @@
               "investment_trust_net_shares": -10265632,
               "dealer_net_shares": 1911394,
               "total_net_shares": -2427609
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1213,7 +1242,9 @@
               "investment_trust_net_shares": -10392064,
               "dealer_net_shares": 1869720,
               "total_net_shares": -668342
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1251,7 +1282,9 @@
               "investment_trust_net_shares": -15605691,
               "dealer_net_shares": 2154232,
               "total_net_shares": -2396919
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1289,7 +1322,9 @@
               "investment_trust_net_shares": -13229352,
               "dealer_net_shares": 1920568,
               "total_net_shares": -3911386
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1327,7 +1362,9 @@
               "investment_trust_net_shares": -12870388,
               "dealer_net_shares": 860129,
               "total_net_shares": 746797
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1365,7 +1402,9 @@
               "investment_trust_net_shares": -10174407,
               "dealer_net_shares": 674577,
               "total_net_shares": 6772216
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1403,7 +1442,9 @@
               "investment_trust_net_shares": -8325666,
               "dealer_net_shares": 652053,
               "total_net_shares": 1896790
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1441,7 +1482,9 @@
               "investment_trust_net_shares": -3295990,
               "dealer_net_shares": 340257,
               "total_net_shares": 10207230
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1479,7 +1522,9 @@
               "investment_trust_net_shares": -4471945,
               "dealer_net_shares": 662543,
               "total_net_shares": 8274961
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1517,7 +1562,9 @@
               "investment_trust_net_shares": -3321844,
               "dealer_net_shares": 641856,
               "total_net_shares": 3338552
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1555,7 +1602,9 @@
               "investment_trust_net_shares": -3349619,
               "dealer_net_shares": 1044342,
               "total_net_shares": -172464
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1593,7 +1642,9 @@
               "investment_trust_net_shares": -2592332,
               "dealer_net_shares": 608313,
               "total_net_shares": -1408534
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1631,7 +1682,9 @@
               "investment_trust_net_shares": -1397723,
               "dealer_net_shares": 245366,
               "total_net_shares": -746383
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1669,7 +1722,9 @@
               "investment_trust_net_shares": -406997,
               "dealer_net_shares": 100112,
               "total_net_shares": 1914945
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1707,7 +1762,9 @@
               "investment_trust_net_shares": -409277,
               "dealer_net_shares": 226998,
               "total_net_shares": 2485080
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1745,156 +1802,162 @@
               "investment_trust_net_shares": -367309,
               "dealer_net_shares": -300925,
               "total_net_shares": 76555
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 350,
+          "high": 350,
+          "low": 331,
+          "close": 331,
+          "rsi_6": 34.0483,
+          "rsi_12": 38.8083,
+          "ma_5": 354.6,
+          "ma_20": 351.975,
+          "ma_60": 472.4083,
+          "ma_120": 588.3917,
+          "volume": {
+            "shares": 22253046,
+            "turnover": 7454463831,
+            "avg_5d": 29467286.6,
+            "avg_20d": 43427394,
+            "vs_5d": 0.7552,
+            "vs_20d": 0.5124
+          },
+          "price_action": {
+            "change": -36.5,
+            "change_pct": -9.932,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -9379183,
+            "investment_trust_net_shares": -367000,
+            "dealer_net_shares": -407555,
+            "total_net_shares": -10153738,
+            "five_day": {
+              "foreign_net_shares": -3516371,
+              "investment_trust_net_shares": -741596,
+              "dealer_net_shares": -346239,
+              "total_net_shares": -4604206
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 27.383,
-      "recovery_rate_pct": 19.8742,
+      "rebound_pct": 14.7314,
+      "recovery_rate_pct": 10.6918,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": 1,
-      "foreign_3d_sum": 2360065,
+      "foreign_consec_days": -1,
+      "foreign_3d_sum": -6760610,
       "chip_divergence_flag": false
     },
     "2330": {
       "symbol": "2330",
       "name": "台積電",
       "latest": {
-        "date": "2026-12-10",
-        "open": 2160,
-        "high": 2160,
-        "low": 2110,
-        "close": 2110,
-        "rsi_6": 31.7355,
-        "rsi_12": 39.6588,
-        "ma_5": 2152,
-        "ma_20": 2184.5,
-        "ma_60": 2340.6667,
-        "ma_120": 2370.2083,
+        "date": "2026-12-11",
+        "open": 2010,
+        "high": 2035,
+        "low": 2000,
+        "close": 2010,
+        "rsi_6": 20.8481,
+        "rsi_12": 33.0588,
+        "ma_5": 2102,
+        "ma_20": 2167.5,
+        "ma_60": 2334,
+        "ma_120": 2366.875,
         "volume": {
-          "shares": 28217385,
-          "turnover": 59964678008,
-          "avg_5d": 32250354.6,
-          "avg_20d": 46038017.15,
-          "vs_5d": 0.8749,
-          "vs_20d": 0.6129
+          "shares": 39832879,
+          "turnover": 80230835936,
+          "avg_5d": 34409369,
+          "avg_20d": 46481004.75,
+          "vs_5d": 1.1576,
+          "vs_20d": 0.857
         },
         "price_action": {
-          "change": -10,
-          "change_pct": -0.4717,
-          "range": 50,
-          "range_pct": 2.3585,
-          "body": 50,
-          "body_pct": 2.3148,
-          "upper_shadow": 0,
-          "upper_shadow_pct": 0,
-          "lower_shadow": 0,
-          "lower_shadow_pct": 0,
-          "candle_type": "bearish"
+          "change": -100,
+          "change_pct": -4.7393,
+          "range": 35,
+          "range_pct": 1.6588,
+          "body": 0,
+          "body_pct": 0,
+          "upper_shadow": 25,
+          "upper_shadow_pct": 1.2438,
+          "lower_shadow": 10,
+          "lower_shadow_pct": 0.4975,
+          "candle_type": "doji"
         },
         "trend": {
-          "dist_ma5_pct": -1.9517,
+          "dist_ma5_pct": -4.3768,
           "above_ma5": false,
-          "ma5_slope_pct": -5.3234,
-          "dist_ma20_pct": -3.4104,
+          "ma5_slope_pct": -8.1695,
+          "dist_ma20_pct": -7.2664,
           "above_ma20": false,
-          "ma20_slope_pct": -1.4215,
-          "dist_ma60_pct": -9.8547,
+          "ma20_slope_pct": -2.4637,
+          "dist_ma60_pct": -13.8817,
           "above_ma60": false,
-          "ma60_slope_pct": -1.0533,
-          "dist_ma120_pct": -10.9783,
+          "ma60_slope_pct": -1.2307,
+          "dist_ma120_pct": -15.0779,
           "above_ma120": false,
-          "ma120_slope_pct": -0.3364,
+          "ma120_slope_pct": -0.48,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": -1.4439,
-          "rsi12_change": -0.7394,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -10.8874,
+          "rsi12_change": -6.6,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": -0.4717,
-          "return_3d_pct": -1.4019,
-          "return_5d_pct": -8.8553,
-          "return_10d_pct": -1.6317,
-          "return_20d_pct": -9.8291,
-          "return_60d_pct": -13.8776
+          "return_1d_pct": -4.7393,
+          "return_3d_pct": -5.6338,
+          "return_5d_pct": -11.0619,
+          "return_10d_pct": -7.7982,
+          "return_20d_pct": -14.4681,
+          "return_60d_pct": -16.5975
         },
         "volatility": {
-          "true_range": 50,
-          "atr_14": 78.7709,
-          "atr_pct": 3.7332,
-          "volatility_5d_pct": 33.6364,
-          "volatility_20d_pct": 56.4167,
-          "volatility_60d_pct": 39.8157
+          "true_range": 110,
+          "atr_14": 81.0016,
+          "atr_pct": 4.0299,
+          "volatility_5d_pct": 39.7345,
+          "volatility_20d_pct": 58.2923,
+          "volatility_60d_pct": 40.7844
         },
         "levels": {
-          "high_5d": 2335,
-          "low_5d": 2100,
-          "high_20d": 2390,
+          "high_5d": 2235,
+          "low_5d": 2000,
+          "high_20d": 2350,
           "low_20d": 1970,
           "high_60d": 2590,
           "low_60d": 1970,
-          "drawdown_from_20d_high_pct": -11.7155,
-          "rebound_from_20d_low_pct": 7.1066,
+          "drawdown_from_20d_high_pct": -14.4681,
+          "rebound_from_20d_low_pct": 2.0305,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -4966684,
-          "investment_trust_net_shares": -391115,
-          "dealer_net_shares": 245063,
-          "total_net_shares": -5112736,
+          "foreign_net_shares": -7111153,
+          "investment_trust_net_shares": 69978,
+          "dealer_net_shares": -250455,
+          "total_net_shares": -7291630,
           "five_day": {
-            "foreign_net_shares": -30905526,
-            "investment_trust_net_shares": -3805196,
-            "dealer_net_shares": 1543002,
-            "total_net_shares": -33167720
-          }
+            "foreign_net_shares": -31168662,
+            "investment_trust_net_shares": -3398581,
+            "dealer_net_shares": 1926824,
+            "total_net_shares": -32640419
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 2375,
-          "high": 2390,
-          "low": 2340,
-          "close": 2350,
-          "rsi_6": 55.3873,
-          "rsi_12": 49.3832,
-          "ma_5": 2321,
-          "ma_20": 2348.25,
-          "ma_60": 2415.1667,
-          "ma_120": 2394.625,
-          "volume": {
-            "shares": 30973127,
-            "turnover": 73326711390,
-            "avg_5d": 36169580.6,
-            "avg_20d": 40075077.55,
-            "vs_5d": 0.8563,
-            "vs_20d": 0.7729
-          },
-          "price_action": {
-            "change": 10,
-            "change_pct": 0.4274,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": -2618070,
-            "investment_trust_net_shares": 2946069,
-            "dealer_net_shares": 415614,
-            "total_net_shares": 743613,
-            "five_day": {
-              "foreign_net_shares": -17475819,
-              "investment_trust_net_shares": 14913635,
-              "dealer_net_shares": -1475883,
-              "total_net_shares": -4038067
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 2340,
@@ -1930,7 +1993,9 @@
               "investment_trust_net_shares": 8782068,
               "dealer_net_shares": 2374059,
               "total_net_shares": -6027305
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -1968,7 +2033,9 @@
               "investment_trust_net_shares": 5423105,
               "dealer_net_shares": 9965957,
               "total_net_shares": -8218692
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2006,7 +2073,9 @@
               "investment_trust_net_shares": 6420962,
               "dealer_net_shares": 15001940,
               "total_net_shares": -23676076
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2044,7 +2113,9 @@
               "investment_trust_net_shares": 7880418,
               "dealer_net_shares": 20063443,
               "total_net_shares": -21834460
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2082,7 +2153,9 @@
               "investment_trust_net_shares": 1085994,
               "dealer_net_shares": 24457467,
               "total_net_shares": -33479302
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2120,7 +2193,9 @@
               "investment_trust_net_shares": 4683604,
               "dealer_net_shares": 24037005,
               "total_net_shares": -32874869
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2158,7 +2233,9 @@
               "investment_trust_net_shares": 3326064,
               "dealer_net_shares": 17600047,
               "total_net_shares": -30161663
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2196,7 +2273,9 @@
               "investment_trust_net_shares": 4734331,
               "dealer_net_shares": 11976273,
               "total_net_shares": -45895916
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2234,7 +2313,9 @@
               "investment_trust_net_shares": 4331445,
               "dealer_net_shares": 8885903,
               "total_net_shares": -58888640
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2272,7 +2353,9 @@
               "investment_trust_net_shares": 9091851,
               "dealer_net_shares": 4668688,
               "total_net_shares": -55193496
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2310,7 +2393,9 @@
               "investment_trust_net_shares": 9090271,
               "dealer_net_shares": 2148561,
               "total_net_shares": -43012212
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2348,7 +2433,9 @@
               "investment_trust_net_shares": 7681652,
               "dealer_net_shares": 1946751,
               "total_net_shares": -41673628
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2386,7 +2473,9 @@
               "investment_trust_net_shares": 2542457,
               "dealer_net_shares": 1983356,
               "total_net_shares": -13632141
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2424,7 +2513,9 @@
               "investment_trust_net_shares": 921908,
               "dealer_net_shares": 580815,
               "total_net_shares": 823171
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2462,7 +2553,9 @@
               "investment_trust_net_shares": -326780,
               "dealer_net_shares": -645885,
               "total_net_shares": 210325
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2500,7 +2593,9 @@
               "investment_trust_net_shares": -4663625,
               "dealer_net_shares": 119650,
               "total_net_shares": -10996913
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2538,7 +2633,9 @@
               "investment_trust_net_shares": -4357259,
               "dealer_net_shares": 844027,
               "total_net_shares": -20142792
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2576,7 +2673,9 @@
               "investment_trust_net_shares": -3858315,
               "dealer_net_shares": 1356689,
               "total_net_shares": -29096295
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2614,156 +2713,162 @@
               "investment_trust_net_shares": -3805196,
               "dealer_net_shares": 1543002,
               "total_net_shares": -33167720
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 2010,
+          "high": 2035,
+          "low": 2000,
+          "close": 2010,
+          "rsi_6": 20.8481,
+          "rsi_12": 33.0588,
+          "ma_5": 2102,
+          "ma_20": 2167.5,
+          "ma_60": 2334,
+          "ma_120": 2366.875,
+          "volume": {
+            "shares": 39832879,
+            "turnover": 80230835936,
+            "avg_5d": 34409369,
+            "avg_20d": 46481004.75,
+            "vs_5d": 1.1576,
+            "vs_20d": 0.857
+          },
+          "price_action": {
+            "change": -100,
+            "change_pct": -4.7393,
+            "candle_type": "doji"
+          },
+          "institutional": {
+            "foreign_net_shares": -7111153,
+            "investment_trust_net_shares": 69978,
+            "dealer_net_shares": -250455,
+            "total_net_shares": -7291630,
+            "five_day": {
+              "foreign_net_shares": -31168662,
+              "investment_trust_net_shares": -3398581,
+              "dealer_net_shares": 1926824,
+              "total_net_shares": -32640419
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 7.1066,
-      "recovery_rate_pct": 22.5806,
-      "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -6,
-      "foreign_3d_sum": -20085364,
+      "rebound_pct": 2.0305,
+      "recovery_rate_pct": 6.4516,
+      "rebound_status": "反彈尚未達滿足區（持續觀察量價與支撐）",
+      "foreign_consec_days": -7,
+      "foreign_3d_sum": -15870520,
       "chip_divergence_flag": false
     },
     "2344": {
       "symbol": "2344",
       "name": "華邦電",
       "latest": {
-        "date": "2026-12-10",
-        "open": 115,
-        "high": 116,
-        "low": 107.5,
-        "close": 109,
-        "rsi_6": 42.568,
-        "rsi_12": 42.9966,
-        "ma_5": 112.6,
-        "ma_20": 108.96,
-        "ma_60": 144.0533,
-        "ma_120": 159.8808,
+        "date": "2026-12-11",
+        "open": 104,
+        "high": 104.5,
+        "low": 99.9,
+        "close": 101,
+        "rsi_6": 30.6574,
+        "rsi_12": 37.799,
+        "ma_5": 109.2,
+        "ma_20": 107.76,
+        "ma_60": 142.8783,
+        "ma_120": 158.9017,
         "volume": {
-          "shares": 81821732,
-          "turnover": 9124387017,
-          "avg_5d": 63399669,
-          "avg_20d": 69592231.25,
-          "vs_5d": 1.2906,
-          "vs_20d": 1.1757
+          "shares": 54637298,
+          "turnover": 5555720207,
+          "avg_5d": 61590861.8,
+          "avg_20d": 69975799.35,
+          "vs_5d": 0.8871,
+          "vs_20d": 0.7808
         },
         "price_action": {
-          "change": 0,
-          "change_pct": 0,
-          "range": 8.5,
-          "range_pct": 7.7982,
-          "body": 6,
-          "body_pct": 5.2174,
-          "upper_shadow": 1,
-          "upper_shadow_pct": 0.8696,
-          "lower_shadow": 1.5,
-          "lower_shadow_pct": 1.3043,
+          "change": -8,
+          "change_pct": -7.3394,
+          "range": 4.6,
+          "range_pct": 4.2202,
+          "body": 3,
+          "body_pct": 2.8846,
+          "upper_shadow": 0.5,
+          "upper_shadow_pct": 0.4808,
+          "lower_shadow": 1.1,
+          "lower_shadow_pct": 1.0577,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -3.1972,
+          "dist_ma5_pct": -7.5092,
           "above_ma5": false,
-          "ma5_slope_pct": -1.9164,
-          "dist_ma20_pct": 0.0367,
-          "above_ma20": true,
-          "ma20_slope_pct": -3.9238,
-          "dist_ma60_pct": -24.3336,
+          "ma5_slope_pct": -7.1429,
+          "dist_ma20_pct": -6.2732,
+          "above_ma20": false,
+          "ma20_slope_pct": -4.8771,
+          "dist_ma60_pct": -29.3105,
           "above_ma60": false,
-          "ma60_slope_pct": -3.8009,
-          "dist_ma120_pct": -31.8242,
+          "ma60_slope_pct": -3.9872,
+          "dist_ma120_pct": -36.4387,
           "above_ma120": false,
-          "ma120_slope_pct": -1.7941,
+          "ma120_slope_pct": -2.2028,
           "ma_alignment": "mixed"
         },
         "momentum": {
-          "rsi6_change": 0,
-          "rsi12_change": 0,
+          "rsi6_change": -11.9106,
+          "rsi12_change": -5.1976,
           "rsi6_zone": "bearish",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 0,
-          "return_3d_pct": -6.0345,
-          "return_5d_pct": -9.1667,
-          "return_10d_pct": 5.314,
-          "return_20d_pct": -14.5098,
-          "return_60d_pct": -39.2758
+          "return_1d_pct": -7.3394,
+          "return_3d_pct": -9.009,
+          "return_5d_pct": -14.4068,
+          "return_10d_pct": -2.8846,
+          "return_20d_pct": -19.2,
+          "return_60d_pct": -41.1079
         },
         "volatility": {
-          "true_range": 8.5,
-          "atr_14": 9.8144,
-          "atr_pct": 9.004,
-          "volatility_5d_pct": 24.4974,
-          "volatility_20d_pct": 105.8992,
-          "volatility_60d_pct": 82.925
+          "true_range": 9.1,
+          "atr_14": 9.7634,
+          "atr_pct": 9.6667,
+          "volatility_5d_pct": 45.3761,
+          "volatility_20d_pct": 108.5249,
+          "volatility_60d_pct": 83.6906
         },
         "levels": {
-          "high_5d": 125,
-          "low_5d": 106.5,
-          "high_20d": 134,
+          "high_5d": 116,
+          "low_5d": 99.9,
+          "high_20d": 128,
           "low_20d": 88.2,
           "high_60d": 184,
           "low_60d": 88.2,
-          "drawdown_from_20d_high_pct": -18.6567,
-          "rebound_from_20d_low_pct": 23.5828,
+          "drawdown_from_20d_high_pct": -21.0937,
+          "rebound_from_20d_low_pct": 14.5125,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -4634065,
-          "investment_trust_net_shares": 726318,
-          "dealer_net_shares": -1236967,
-          "total_net_shares": -5144714,
+          "foreign_net_shares": 3735377,
+          "investment_trust_net_shares": -14000,
+          "dealer_net_shares": -289938,
+          "total_net_shares": 3431439,
           "five_day": {
-            "foreign_net_shares": -14047794,
-            "investment_trust_net_shares": 947063,
-            "dealer_net_shares": -3748364,
-            "total_net_shares": -16849095
-          }
+            "foreign_net_shares": -5356872,
+            "investment_trust_net_shares": 604225,
+            "dealer_net_shares": -2597837,
+            "total_net_shares": -7350484
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 133,
-          "high": 134,
-          "low": 125,
-          "close": 125,
-          "rsi_6": 29.9443,
-          "rsi_12": 33.301,
-          "ma_5": 131.3,
-          "ma_20": 148.125,
-          "ma_60": 166.475,
-          "ma_120": 168.5625,
-          "volume": {
-            "shares": 46965936,
-            "turnover": 6044742395,
-            "avg_5d": 63671009.2,
-            "avg_20d": 66191251.4,
-            "vs_5d": 0.7376,
-            "vs_20d": 0.7095
-          },
-          "price_action": {
-            "change": -2.5,
-            "change_pct": -1.9608,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": -1239416,
-            "investment_trust_net_shares": -447337,
-            "dealer_net_shares": 389725,
-            "total_net_shares": -1297028,
-            "five_day": {
-              "foreign_net_shares": -16758329,
-              "investment_trust_net_shares": -634874,
-              "dealer_net_shares": 150091,
-              "total_net_shares": -17243112
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 123.5,
@@ -2799,7 +2904,9 @@
               "investment_trust_net_shares": -3753799,
               "dealer_net_shares": -370993,
               "total_net_shares": -19482029
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2837,7 +2944,9 @@
               "investment_trust_net_shares": -5530971,
               "dealer_net_shares": 1025758,
               "total_net_shares": -11965352
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2875,7 +2984,9 @@
               "investment_trust_net_shares": -7027304,
               "dealer_net_shares": 2910148,
               "total_net_shares": -8534574
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2913,7 +3024,9 @@
               "investment_trust_net_shares": -6810590,
               "dealer_net_shares": 4484013,
               "total_net_shares": 7304950
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2951,7 +3064,9 @@
               "investment_trust_net_shares": -8294411,
               "dealer_net_shares": 5578007,
               "total_net_shares": 18724016
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -2989,7 +3104,9 @@
               "investment_trust_net_shares": -4050047,
               "dealer_net_shares": 5531029,
               "total_net_shares": 17974238
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3027,7 +3144,9 @@
               "investment_trust_net_shares": -2682501,
               "dealer_net_shares": 3960538,
               "total_net_shares": 16809833
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3065,7 +3184,9 @@
               "investment_trust_net_shares": -1169582,
               "dealer_net_shares": 747425,
               "total_net_shares": 10804763
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3103,7 +3224,9 @@
               "investment_trust_net_shares": -925750,
               "dealer_net_shares": 1276761,
               "total_net_shares": 12859027
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3141,7 +3264,9 @@
               "investment_trust_net_shares": 4020573,
               "dealer_net_shares": -372204,
               "total_net_shares": 9524453
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3179,7 +3304,9 @@
               "investment_trust_net_shares": 1460265,
               "dealer_net_shares": -757807,
               "total_net_shares": 15434531
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3217,7 +3344,9 @@
               "investment_trust_net_shares": 4866057,
               "dealer_net_shares": -1889098,
               "total_net_shares": 31612847
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3255,7 +3384,9 @@
               "investment_trust_net_shares": 3050304,
               "dealer_net_shares": -1644085,
               "total_net_shares": 19646019
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3293,7 +3424,9 @@
               "investment_trust_net_shares": 2985300,
               "dealer_net_shares": -874355,
               "total_net_shares": 12139581
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3331,7 +3464,9 @@
               "investment_trust_net_shares": 298973,
               "dealer_net_shares": -2149574,
               "total_net_shares": -715055
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3369,7 +3504,9 @@
               "investment_trust_net_shares": 2182842,
               "dealer_net_shares": -554707,
               "total_net_shares": -5008820
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3407,7 +3544,9 @@
               "investment_trust_net_shares": -1322445,
               "dealer_net_shares": -1844010,
               "total_net_shares": -27621157
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3445,7 +3584,9 @@
               "investment_trust_net_shares": 177745,
               "dealer_net_shares": -727953,
               "total_net_shares": -7378596
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3483,156 +3624,162 @@
               "investment_trust_net_shares": 947063,
               "dealer_net_shares": -3748364,
               "total_net_shares": -16849095
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 104,
+          "high": 104.5,
+          "low": 99.9,
+          "close": 101,
+          "rsi_6": 30.6574,
+          "rsi_12": 37.799,
+          "ma_5": 109.2,
+          "ma_20": 107.76,
+          "ma_60": 142.8783,
+          "ma_120": 158.9017,
+          "volume": {
+            "shares": 54637298,
+            "turnover": 5555720207,
+            "avg_5d": 61590861.8,
+            "avg_20d": 69975799.35,
+            "vs_5d": 0.8871,
+            "vs_20d": 0.7808
+          },
+          "price_action": {
+            "change": -8,
+            "change_pct": -7.3394,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": 3735377,
+            "investment_trust_net_shares": -14000,
+            "dealer_net_shares": -289938,
+            "total_net_shares": 3431439,
+            "five_day": {
+              "foreign_net_shares": -5356872,
+              "investment_trust_net_shares": 604225,
+              "dealer_net_shares": -2597837,
+              "total_net_shares": -7350484
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 23.5828,
-      "recovery_rate_pct": 21.7119,
+      "rebound_pct": 14.5125,
+      "recovery_rate_pct": 13.3612,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -1,
-      "foreign_3d_sum": -9485716,
+      "foreign_consec_days": 1,
+      "foreign_3d_sum": -804646,
       "chip_divergence_flag": false
     },
     "2618": {
       "symbol": "2618",
       "name": "長榮航",
       "latest": {
-        "date": "2026-12-10",
-        "open": 43.8,
-        "high": 45.2,
-        "low": 43.4,
-        "close": 43.95,
-        "rsi_6": 38.3345,
-        "rsi_12": 44.1985,
-        "ma_5": 44.21,
-        "ma_20": 46.18,
-        "ma_60": 43.98,
-        "ma_120": 43.1546,
+        "date": "2026-12-11",
+        "open": 43.05,
+        "high": 44.25,
+        "low": 42.4,
+        "close": 42.7,
+        "rsi_6": 31.0695,
+        "rsi_12": 40.1889,
+        "ma_5": 43.78,
+        "ma_20": 45.9275,
+        "ma_60": 43.9858,
+        "ma_120": 43.1558,
         "volume": {
-          "shares": 39417447,
-          "turnover": 1743302900,
-          "avg_5d": 27663729.2,
-          "avg_20d": 39822168.75,
-          "vs_5d": 1.4249,
-          "vs_20d": 0.9898
+          "shares": 50070298,
+          "turnover": 2151091686,
+          "avg_5d": 31860159.2,
+          "avg_20d": 40844206.85,
+          "vs_5d": 1.5716,
+          "vs_20d": 1.2259
         },
         "price_action": {
-          "change": 0.7,
-          "change_pct": 1.6185,
-          "range": 1.8,
-          "range_pct": 4.1618,
-          "body": 0.15,
-          "body_pct": 0.3425,
-          "upper_shadow": 1.25,
-          "upper_shadow_pct": 2.8539,
-          "lower_shadow": 0.4,
-          "lower_shadow_pct": 0.9132,
-          "candle_type": "bullish"
+          "change": -1.25,
+          "change_pct": -2.8441,
+          "range": 1.85,
+          "range_pct": 4.2093,
+          "body": 0.35,
+          "body_pct": 0.813,
+          "upper_shadow": 1.2,
+          "upper_shadow_pct": 2.7875,
+          "lower_shadow": 0.3,
+          "lower_shadow_pct": 0.6969,
+          "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -0.5881,
+          "dist_ma5_pct": -2.4669,
           "above_ma5": false,
-          "ma5_slope_pct": -6.6906,
-          "dist_ma20_pct": -4.8289,
+          "ma5_slope_pct": -7.3635,
+          "dist_ma20_pct": -7.0274,
           "above_ma20": false,
-          "ma20_slope_pct": -0.7629,
-          "dist_ma60_pct": -0.0682,
+          "ma20_slope_pct": -1.4378,
+          "dist_ma60_pct": -2.9232,
           "above_ma60": false,
-          "ma60_slope_pct": 0.367,
-          "dist_ma120_pct": 1.8431,
-          "above_ma120": true,
-          "ma120_slope_pct": 0.4345,
+          "ma60_slope_pct": 0.2906,
+          "dist_ma120_pct": -1.0562,
+          "above_ma120": false,
+          "ma120_slope_pct": 0.2982,
           "ma_alignment": "mixed"
         },
         "momentum": {
-          "rsi6_change": 7.5532,
-          "rsi12_change": 3.0121,
+          "rsi6_change": -7.265,
+          "rsi12_change": -4.0096,
           "rsi6_zone": "bearish",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 1.6185,
-          "return_3d_pct": -1.7877,
-          "return_5d_pct": -5.9893,
-          "return_10d_pct": -4.5603,
-          "return_20d_pct": -6.29,
-          "return_60d_pct": 5.1435
+          "return_1d_pct": -2.8441,
+          "return_3d_pct": -3.5028,
+          "return_5d_pct": -4.7938,
+          "return_10d_pct": -6.0506,
+          "return_20d_pct": -10.5759,
+          "return_60d_pct": 0.8264
         },
         "volatility": {
-          "true_range": 1.95,
-          "atr_14": 1.9494,
-          "atr_pct": 4.4355,
-          "volatility_5d_pct": 33.891,
-          "volatility_20d_pct": 64.1515,
-          "volatility_60d_pct": 42.8284
+          "true_range": 1.85,
+          "atr_14": 1.9423,
+          "atr_pct": 4.5487,
+          "volatility_5d_pct": 28.0132,
+          "volatility_20d_pct": 64.296,
+          "volatility_60d_pct": 43.1788
         },
         "levels": {
-          "high_5d": 46.95,
-          "low_5d": 43,
+          "high_5d": 46.05,
+          "low_5d": 42.4,
           "high_20d": 49.95,
-          "low_20d": 43,
+          "low_20d": 42.4,
           "high_60d": 49.95,
           "low_60d": 40.85,
-          "drawdown_from_20d_high_pct": -12.012,
-          "rebound_from_20d_low_pct": 2.2093,
+          "drawdown_from_20d_high_pct": -14.5145,
+          "rebound_from_20d_low_pct": 0.7075,
           "new_20d_high": false,
-          "new_20d_low": false,
+          "new_20d_low": true,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": 8559724,
-          "investment_trust_net_shares": -12397000,
-          "dealer_net_shares": 44799,
-          "total_net_shares": -3792477,
+          "foreign_net_shares": 19781446,
+          "investment_trust_net_shares": -17381000,
+          "dealer_net_shares": 503774,
+          "total_net_shares": 2904220,
           "five_day": {
-            "foreign_net_shares": -5738516,
-            "investment_trust_net_shares": -8373983,
-            "dealer_net_shares": -98144,
-            "total_net_shares": -14210643
-          }
+            "foreign_net_shares": 22787493,
+            "investment_trust_net_shares": -27353983,
+            "dealer_net_shares": 749234,
+            "total_net_shares": -3817256
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 46.9,
-          "high": 47.75,
-          "low": 45.35,
-          "close": 47.75,
-          "rsi_6": 75.3834,
-          "rsi_12": 70.7458,
-          "ma_5": 46.46,
-          "ma_20": 43.9425,
-          "ma_60": 42.7708,
-          "ma_120": 41.7712,
-          "volume": {
-            "shares": 29629536,
-            "turnover": 1400257244,
-            "avg_5d": 36592443,
-            "avg_20d": 24104525.8,
-            "vs_5d": 0.8097,
-            "vs_20d": 1.2292
-          },
-          "price_action": {
-            "change": 0.85,
-            "change_pct": 1.8124,
-            "candle_type": "bullish"
-          },
-          "institutional": {
-            "foreign_net_shares": 12724008,
-            "investment_trust_net_shares": -21000,
-            "dealer_net_shares": 508801,
-            "total_net_shares": 13211809,
-            "five_day": {
-              "foreign_net_shares": 72622166,
-              "investment_trust_net_shares": -410166,
-              "dealer_net_shares": 2511859,
-              "total_net_shares": 74723859
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 47.8,
@@ -3668,7 +3815,9 @@
               "investment_trust_net_shares": -121000,
               "dealer_net_shares": 2737089,
               "total_net_shares": 79165206
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3706,7 +3855,9 @@
               "investment_trust_net_shares": 1238000,
               "dealer_net_shares": 2682321,
               "total_net_shares": 68340906
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3744,7 +3895,9 @@
               "investment_trust_net_shares": 2234000,
               "dealer_net_shares": 2350712,
               "total_net_shares": 40865374
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3782,7 +3935,9 @@
               "investment_trust_net_shares": 1483000,
               "dealer_net_shares": 3602566,
               "total_net_shares": 34853226
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3820,7 +3975,9 @@
               "investment_trust_net_shares": -732000,
               "dealer_net_shares": 3830101,
               "total_net_shares": 22273648
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3858,7 +4015,9 @@
               "investment_trust_net_shares": -3940000,
               "dealer_net_shares": 3807234,
               "total_net_shares": 10062026
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3896,7 +4055,9 @@
               "investment_trust_net_shares": 9517441,
               "dealer_net_shares": 3286057,
               "total_net_shares": 14335332
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3934,7 +4095,9 @@
               "investment_trust_net_shares": 5613516,
               "dealer_net_shares": 3843466,
               "total_net_shares": 7701677
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -3972,7 +4135,9 @@
               "investment_trust_net_shares": 1945516,
               "dealer_net_shares": 2933421,
               "total_net_shares": 10800518
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4010,7 +4175,9 @@
               "investment_trust_net_shares": 14255516,
               "dealer_net_shares": 2136118,
               "total_net_shares": 8129123
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4048,7 +4215,9 @@
               "investment_trust_net_shares": 29540484,
               "dealer_net_shares": 2184836,
               "total_net_shares": 45015780
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4086,7 +4255,9 @@
               "investment_trust_net_shares": 18213043,
               "dealer_net_shares": 2275473,
               "total_net_shares": 21688521
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4124,7 +4295,9 @@
               "investment_trust_net_shares": 26789968,
               "dealer_net_shares": 1382288,
               "total_net_shares": 26710639
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4162,7 +4335,9 @@
               "investment_trust_net_shares": 32122968,
               "dealer_net_shares": 1328902,
               "total_net_shares": 23375986
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4200,7 +4375,9 @@
               "investment_trust_net_shares": 23647968,
               "dealer_net_shares": 1046265,
               "total_net_shares": 17925983
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4238,7 +4415,9 @@
               "investment_trust_net_shares": 12613000,
               "dealer_net_shares": 825754,
               "total_net_shares": -17432660
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4276,7 +4455,9 @@
               "investment_trust_net_shares": 9649000,
               "dealer_net_shares": 549988,
               "total_net_shares": -9947184
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4314,7 +4495,9 @@
               "investment_trust_net_shares": 5093017,
               "dealer_net_shares": -107187,
               "total_net_shares": -11895815
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4352,156 +4535,162 @@
               "investment_trust_net_shares": -8373983,
               "dealer_net_shares": -98144,
               "total_net_shares": -14210643
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 43.05,
+          "high": 44.25,
+          "low": 42.4,
+          "close": 42.7,
+          "rsi_6": 31.0695,
+          "rsi_12": 40.1889,
+          "ma_5": 43.78,
+          "ma_20": 45.9275,
+          "ma_60": 43.9858,
+          "ma_120": 43.1558,
+          "volume": {
+            "shares": 50070298,
+            "turnover": 2151091686,
+            "avg_5d": 31860159.2,
+            "avg_20d": 40844206.85,
+            "vs_5d": 1.5716,
+            "vs_20d": 1.2259
+          },
+          "price_action": {
+            "change": -1.25,
+            "change_pct": -2.8441,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": 19781446,
+            "investment_trust_net_shares": -17381000,
+            "dealer_net_shares": 503774,
+            "total_net_shares": 2904220,
+            "five_day": {
+              "foreign_net_shares": 22787493,
+              "investment_trust_net_shares": -27353983,
+              "dealer_net_shares": 749234,
+              "total_net_shares": -3817256
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 7.5887,
+      "rebound_pct": 4.5288,
       "recovery_rate_pct": null,
       "rebound_status": "波段觀察中（未形成先高後低，回補率不適用）",
-      "foreign_consec_days": 1,
-      "foreign_3d_sum": 1505159,
+      "foreign_consec_days": 2,
+      "foreign_3d_sum": 25406843,
       "chip_divergence_flag": false
     },
     "2891": {
       "symbol": "2891",
       "name": "中信金",
       "latest": {
-        "date": "2026-12-10",
-        "open": 60.4,
-        "high": 61,
-        "low": 60,
-        "close": 60.3,
-        "rsi_6": 20.208,
-        "rsi_12": 30.5265,
-        "ma_5": 61.5,
-        "ma_20": 68.03,
-        "ma_60": 70.3867,
-        "ma_120": 68.435,
+        "date": "2026-12-11",
+        "open": 58.9,
+        "high": 59.4,
+        "low": 57,
+        "close": 57,
+        "rsi_6": 13.3502,
+        "rsi_12": 25.6568,
+        "ma_5": 60.18,
+        "ma_20": 66.945,
+        "ma_60": 70.2183,
+        "ma_120": 68.3108,
         "volume": {
-          "shares": 40215958,
-          "turnover": 2432118036,
-          "avg_5d": 40673028.6,
-          "avg_20d": 64643146.7,
-          "vs_5d": 0.9888,
-          "vs_20d": 0.6221
+          "shares": 96221653,
+          "turnover": 5563044938,
+          "avg_5d": 50380047.2,
+          "avg_20d": 66235439.05,
+          "vs_5d": 1.9099,
+          "vs_20d": 1.4527
         },
         "price_action": {
-          "change": -0.1,
-          "change_pct": -0.1656,
-          "range": 1,
-          "range_pct": 1.6556,
-          "body": 0.1,
-          "body_pct": 0.1656,
-          "upper_shadow": 0.6,
-          "upper_shadow_pct": 0.9934,
-          "lower_shadow": 0.3,
-          "lower_shadow_pct": 0.4967,
+          "change": -3.3,
+          "change_pct": -5.4726,
+          "range": 2.4,
+          "range_pct": 3.9801,
+          "body": 1.9,
+          "body_pct": 3.2258,
+          "upper_shadow": 0.5,
+          "upper_shadow_pct": 0.8489,
+          "lower_shadow": 0,
+          "lower_shadow_pct": 0,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -1.9512,
+          "dist_ma5_pct": -5.2841,
           "above_ma5": false,
-          "ma5_slope_pct": -8.7808,
-          "dist_ma20_pct": -11.3626,
+          "ma5_slope_pct": -9.3128,
+          "dist_ma20_pct": -14.8555,
           "above_ma20": false,
-          "ma20_slope_pct": -4.5996,
-          "dist_ma60_pct": -14.3304,
+          "ma20_slope_pct": -5.4716,
+          "dist_ma60_pct": -18.8246,
           "above_ma60": false,
-          "ma60_slope_pct": -0.7146,
-          "dist_ma120_pct": -11.8872,
+          "ma60_slope_pct": -0.8403,
+          "dist_ma120_pct": -16.5579,
           "above_ma120": false,
-          "ma120_slope_pct": -0.4787,
+          "ma120_slope_pct": -0.6123,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": -0.2656,
-          "rsi12_change": -0.1618,
-          "rsi6_zone": "oversold",
-          "rsi12_zone": "bearish",
-          "return_1d_pct": -0.1656,
-          "return_3d_pct": -1.9512,
-          "return_5d_pct": -7.5153,
-          "return_10d_pct": -12.4819,
-          "return_20d_pct": -20.0265,
-          "return_60d_pct": -10.4012
+          "rsi6_change": -6.8578,
+          "rsi12_change": -4.8697,
+          "rsi6_zone": "extreme_oversold",
+          "rsi12_zone": "oversold",
+          "return_1d_pct": -5.4726,
+          "return_3d_pct": -7.6175,
+          "return_5d_pct": -10.3774,
+          "return_10d_pct": -17.2714,
+          "return_20d_pct": -27.5731,
+          "return_60d_pct": -15.0522
         },
         "volatility": {
-          "true_range": 1,
-          "atr_14": 2.8391,
-          "atr_pct": 4.7083,
-          "volatility_5d_pct": 24.63,
-          "volatility_20d_pct": 62.5683,
-          "volatility_60d_pct": 43.1622
+          "true_range": 3.3,
+          "atr_14": 2.872,
+          "atr_pct": 5.0387,
+          "volatility_5d_pct": 37.5937,
+          "volatility_20d_pct": 61.0116,
+          "volatility_60d_pct": 44.5211
         },
         "levels": {
-          "high_5d": 65.4,
-          "low_5d": 60,
+          "high_5d": 63.3,
+          "low_5d": 57,
           "high_20d": 80.6,
-          "low_20d": 60,
+          "low_20d": 57,
           "high_60d": 80.6,
-          "low_60d": 60,
-          "drawdown_from_20d_high_pct": -25.1861,
-          "rebound_from_20d_low_pct": 0.5,
+          "low_60d": 57,
+          "drawdown_from_20d_high_pct": -29.2804,
+          "rebound_from_20d_low_pct": 0,
           "new_20d_high": false,
           "new_20d_low": true,
           "new_60d_high": false,
           "new_60d_low": true
         },
         "institutional": {
-          "foreign_net_shares": -11796249,
-          "investment_trust_net_shares": 1000800,
-          "dealer_net_shares": 506941,
-          "total_net_shares": -10288508,
+          "foreign_net_shares": -10693852,
+          "investment_trust_net_shares": -9127000,
+          "dealer_net_shares": 2707590,
+          "total_net_shares": -17113262,
           "five_day": {
-            "foreign_net_shares": -18635135,
-            "investment_trust_net_shares": 99247,
-            "dealer_net_shares": 3801395,
-            "total_net_shares": -14734493
-          }
+            "foreign_net_shares": -20317222,
+            "investment_trust_net_shares": -8153512,
+            "dealer_net_shares": 6437467,
+            "total_net_shares": -22033267
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 75.8,
-          "high": 79.8,
-          "low": 75.3,
-          "close": 78.7,
-          "rsi_6": 71.8533,
-          "rsi_12": 66.4369,
-          "ma_5": 75.68,
-          "ma_20": 74.53,
-          "ma_60": 69.8467,
-          "ma_120": 68.0242,
-          "volume": {
-            "shares": 64375806,
-            "turnover": 5046306617,
-            "avg_5d": 48183384.6,
-            "avg_20d": 46617375.35,
-            "vs_5d": 1.3361,
-            "vs_20d": 1.3809
-          },
-          "price_action": {
-            "change": 3.3,
-            "change_pct": 4.3767,
-            "candle_type": "bullish"
-          },
-          "institutional": {
-            "foreign_net_shares": 6713438,
-            "investment_trust_net_shares": 15568000,
-            "dealer_net_shares": 643806,
-            "total_net_shares": 22925244,
-            "five_day": {
-              "foreign_net_shares": -8920073,
-              "investment_trust_net_shares": 53873905,
-              "dealer_net_shares": 2991927,
-              "total_net_shares": 47945759
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 79.8,
@@ -4537,7 +4726,9 @@
               "investment_trust_net_shares": 42153700,
               "dealer_net_shares": 5589483,
               "total_net_shares": 40371677
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4575,7 +4766,9 @@
               "investment_trust_net_shares": 48677700,
               "dealer_net_shares": 8463545,
               "total_net_shares": 56466936
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4613,7 +4806,9 @@
               "investment_trust_net_shares": 41498700,
               "dealer_net_shares": 14178756,
               "total_net_shares": 50594194
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4651,7 +4846,9 @@
               "investment_trust_net_shares": 37045000,
               "dealer_net_shares": 18576784,
               "total_net_shares": 47406034
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4689,7 +4886,9 @@
               "investment_trust_net_shares": 10289080,
               "dealer_net_shares": 24245526,
               "total_net_shares": 24934422
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4727,7 +4926,9 @@
               "investment_trust_net_shares": 6052873,
               "dealer_net_shares": 24588990,
               "total_net_shares": 14377930
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4765,7 +4966,9 @@
               "investment_trust_net_shares": -8955458,
               "dealer_net_shares": 20849034,
               "total_net_shares": 3188057
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4803,7 +5006,9 @@
               "investment_trust_net_shares": -16981414,
               "dealer_net_shares": 18318474,
               "total_net_shares": 962538
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4841,7 +5046,9 @@
               "investment_trust_net_shares": -34714414,
               "dealer_net_shares": 15110925,
               "total_net_shares": -1307677
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4879,7 +5086,9 @@
               "investment_trust_net_shares": -38418494,
               "dealer_net_shares": 9407431,
               "total_net_shares": 1589570
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4917,7 +5126,9 @@
               "investment_trust_net_shares": -55264931,
               "dealer_net_shares": 5638934,
               "total_net_shares": -3665868
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4955,7 +5166,9 @@
               "investment_trust_net_shares": -66013974,
               "dealer_net_shares": 6721250,
               "total_net_shares": -12471703
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -4993,7 +5206,9 @@
               "investment_trust_net_shares": -88670018,
               "dealer_net_shares": 2065045,
               "total_net_shares": -14428171
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5031,7 +5246,9 @@
               "investment_trust_net_shares": -85703018,
               "dealer_net_shares": 639295,
               "total_net_shares": -26243220
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5069,7 +5286,9 @@
               "investment_trust_net_shares": -71685259,
               "dealer_net_shares": 101759,
               "total_net_shares": -39408587
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5107,7 +5326,9 @@
               "investment_trust_net_shares": -47712615,
               "dealer_net_shares": 1633925,
               "total_net_shares": -29641702
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5145,7 +5366,9 @@
               "investment_trust_net_shares": -31721654,
               "dealer_net_shares": 1677917,
               "total_net_shares": -12102960
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5183,7 +5406,9 @@
               "investment_trust_net_shares": -7895553,
               "dealer_net_shares": 3377035,
               "total_net_shares": -11425101
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5221,156 +5446,162 @@
               "investment_trust_net_shares": 99247,
               "dealer_net_shares": 3801395,
               "total_net_shares": -14734493
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 58.9,
+          "high": 59.4,
+          "low": 57,
+          "close": 57,
+          "rsi_6": 13.3502,
+          "rsi_12": 25.6568,
+          "ma_5": 60.18,
+          "ma_20": 66.945,
+          "ma_60": 70.2183,
+          "ma_120": 68.3108,
+          "volume": {
+            "shares": 96221653,
+            "turnover": 5563044938,
+            "avg_5d": 50380047.2,
+            "avg_20d": 66235439.05,
+            "vs_5d": 1.9099,
+            "vs_20d": 1.4527
+          },
+          "price_action": {
+            "change": -3.3,
+            "change_pct": -5.4726,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -10693852,
+            "investment_trust_net_shares": -9127000,
+            "dealer_net_shares": 2707590,
+            "total_net_shares": -17113262,
+            "five_day": {
+              "foreign_net_shares": -20317222,
+              "investment_trust_net_shares": -8153512,
+              "dealer_net_shares": 6437467,
+              "total_net_shares": -22033267
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 0.5,
-      "recovery_rate_pct": 1.4563,
+      "rebound_pct": 0,
+      "recovery_rate_pct": 0,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -2,
-      "foreign_3d_sum": -8681427,
+      "foreign_consec_days": -3,
+      "foreign_3d_sum": -26241075,
       "chip_divergence_flag": false
     },
     "3037": {
       "symbol": "3037",
       "name": "欣興",
       "latest": {
-        "date": "2026-12-10",
-        "open": 711,
-        "high": 712,
-        "low": 663,
-        "close": 671,
-        "rsi_6": 40.6651,
-        "rsi_12": 42.5924,
-        "ma_5": 703.2,
-        "ma_20": 678.05,
-        "ma_60": 929.75,
-        "ma_120": 942.1583,
+        "date": "2026-12-11",
+        "open": 607,
+        "high": 624,
+        "low": 604,
+        "close": 604,
+        "rsi_6": 29.3666,
+        "rsi_12": 37.0398,
+        "ma_5": 666.4,
+        "ma_20": 669,
+        "ma_60": 923.5333,
+        "ma_120": 939.125,
         "volume": {
-          "shares": 27635820,
-          "turnover": 18922276855,
-          "avg_5d": 29437504.8,
-          "avg_20d": 30847960.75,
-          "vs_5d": 0.9388,
-          "vs_20d": 0.8959
+          "shares": 11769467,
+          "turnover": 7137674844,
+          "avg_5d": 24089198.6,
+          "avg_20d": 29973499.1,
+          "vs_5d": 0.4886,
+          "vs_20d": 0.3927
         },
         "price_action": {
-          "change": 1,
-          "change_pct": 0.1493,
-          "range": 49,
-          "range_pct": 7.3134,
-          "body": 40,
-          "body_pct": 5.6259,
-          "upper_shadow": 1,
-          "upper_shadow_pct": 0.1406,
-          "lower_shadow": 8,
-          "lower_shadow_pct": 1.1252,
+          "change": -67,
+          "change_pct": -9.9851,
+          "range": 20,
+          "range_pct": 2.9806,
+          "body": 3,
+          "body_pct": 0.4942,
+          "upper_shadow": 17,
+          "upper_shadow_pct": 2.8007,
+          "lower_shadow": 0,
+          "lower_shadow_pct": 0,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -4.5791,
+          "dist_ma5_pct": -9.3637,
           "above_ma5": false,
-          "ma5_slope_pct": -5.5347,
-          "dist_ma20_pct": -1.0397,
+          "ma5_slope_pct": -13.7681,
+          "dist_ma20_pct": -9.716,
           "above_ma20": false,
-          "ma20_slope_pct": -3.2256,
-          "dist_ma60_pct": -27.8301,
+          "ma20_slope_pct": -4.9311,
+          "dist_ma60_pct": -34.599,
           "above_ma60": false,
-          "ma60_slope_pct": -2.2362,
-          "dist_ma120_pct": -28.7805,
+          "ma60_slope_pct": -2.6955,
+          "dist_ma120_pct": -35.6848,
           "above_ma120": false,
-          "ma120_slope_pct": -1.0234,
-          "ma_alignment": "mixed"
+          "ma120_slope_pct": -1.285,
+          "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": 0.2853,
-          "rsi12_change": 0.118,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -11.2985,
+          "rsi12_change": -5.5526,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 0.1493,
-          "return_3d_pct": -5.493,
-          "return_5d_pct": -18.7651,
-          "return_10d_pct": 4.3546,
-          "return_20d_pct": -15.2778,
-          "return_60d_pct": -32.495
+          "return_1d_pct": -9.9851,
+          "return_3d_pct": -10.7829,
+          "return_5d_pct": -23.3503,
+          "return_10d_pct": -6.5015,
+          "return_20d_pct": -23.0573,
+          "return_60d_pct": -38.1781
         },
         "volatility": {
-          "true_range": 49,
-          "atr_14": 69.6892,
-          "atr_pct": 10.3859,
-          "volatility_5d_pct": 62.2889,
-          "volatility_20d_pct": 118.6677,
-          "volatility_60d_pct": 93.007
+          "true_range": 67,
+          "atr_14": 69.4971,
+          "atr_pct": 11.5061,
+          "volatility_5d_pct": 75.7913,
+          "volatility_20d_pct": 123.3041,
+          "volatility_60d_pct": 94.9981
         },
         "levels": {
-          "high_5d": 858,
-          "low_5d": 648,
-          "high_20d": 859,
+          "high_5d": 745,
+          "low_5d": 604,
+          "high_20d": 858,
           "low_20d": 484.5,
           "high_60d": 1420,
           "low_60d": 484.5,
-          "drawdown_from_20d_high_pct": -21.8859,
-          "rebound_from_20d_low_pct": 38.4933,
+          "drawdown_from_20d_high_pct": -29.6037,
+          "rebound_from_20d_low_pct": 24.6646,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -1725662,
-          "investment_trust_net_shares": -462805,
-          "dealer_net_shares": 143673,
-          "total_net_shares": -2044794,
+          "foreign_net_shares": -883756,
+          "investment_trust_net_shares": -1166650,
+          "dealer_net_shares": -85384,
+          "total_net_shares": -2135790,
           "five_day": {
-            "foreign_net_shares": -2673702,
-            "investment_trust_net_shares": -7564535,
-            "dealer_net_shares": -115778,
-            "total_net_shares": -10354015
-          }
+            "foreign_net_shares": -2854459,
+            "investment_trust_net_shares": -6806690,
+            "dealer_net_shares": 156948,
+            "total_net_shares": -9504201
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 820,
-          "high": 859,
-          "low": 784,
-          "close": 785,
-          "rsi_6": 33.9701,
-          "rsi_12": 34.0103,
-          "ma_5": 805.2,
-          "ma_20": 952.7,
-          "ma_60": 1048.45,
-          "ma_120": 990.55,
-          "volume": {
-            "shares": 29258700,
-            "turnover": 23828262602,
-            "avg_5d": 31746883.4,
-            "avg_20d": 25632028.7,
-            "vs_5d": 0.9216,
-            "vs_20d": 1.1415
-          },
-          "price_action": {
-            "change": -7,
-            "change_pct": -0.8838,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": -2565951,
-            "investment_trust_net_shares": -359521,
-            "dealer_net_shares": 188764,
-            "total_net_shares": -2736708,
-            "five_day": {
-              "foreign_net_shares": -14620766,
-              "investment_trust_net_shares": 1920402,
-              "dealer_net_shares": -486977,
-              "total_net_shares": -13187341
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 774,
@@ -5406,7 +5637,9 @@
               "investment_trust_net_shares": -449047,
               "dealer_net_shares": -277618,
               "total_net_shares": -8055432
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5444,7 +5677,9 @@
               "investment_trust_net_shares": -5497915,
               "dealer_net_shares": 585956,
               "total_net_shares": -10630552
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5482,7 +5717,9 @@
               "investment_trust_net_shares": -6389481,
               "dealer_net_shares": 858669,
               "total_net_shares": -11974594
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5520,7 +5757,9 @@
               "investment_trust_net_shares": -6571163,
               "dealer_net_shares": 983837,
               "total_net_shares": -12335718
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5558,7 +5797,9 @@
               "investment_trust_net_shares": -4476079,
               "dealer_net_shares": 925941,
               "total_net_shares": -7588509
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5596,7 +5837,9 @@
               "investment_trust_net_shares": -5759733,
               "dealer_net_shares": 1481265,
               "total_net_shares": -5712572
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5634,7 +5877,9 @@
               "investment_trust_net_shares": -1072214,
               "dealer_net_shares": 956107,
               "total_net_shares": -6033177
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5672,7 +5917,9 @@
               "investment_trust_net_shares": -226153,
               "dealer_net_shares": -194555,
               "total_net_shares": -2344428
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5710,7 +5957,9 @@
               "investment_trust_net_shares": 896056,
               "dealer_net_shares": 417856,
               "total_net_shares": -470671
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5748,7 +5997,9 @@
               "investment_trust_net_shares": 19493,
               "dealer_net_shares": 245164,
               "total_net_shares": -4259123
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5786,7 +6037,9 @@
               "investment_trust_net_shares": 2841223,
               "dealer_net_shares": -274989,
               "total_net_shares": -1152802
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5824,7 +6077,9 @@
               "investment_trust_net_shares": 2768058,
               "dealer_net_shares": -339226,
               "total_net_shares": -2750675
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5862,7 +6117,9 @@
               "investment_trust_net_shares": 2192231,
               "dealer_net_shares": 263281,
               "total_net_shares": 722725
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5900,7 +6157,9 @@
               "investment_trust_net_shares": 1281082,
               "dealer_net_shares": 70939,
               "total_net_shares": 3128782
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5938,7 +6197,9 @@
               "investment_trust_net_shares": -1502413,
               "dealer_net_shares": -245347,
               "total_net_shares": 1921129
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -5976,7 +6237,9 @@
               "investment_trust_net_shares": -2235504,
               "dealer_net_shares": -633363,
               "total_net_shares": -620238
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6014,7 +6277,9 @@
               "investment_trust_net_shares": -4539468,
               "dealer_net_shares": -173637,
               "total_net_shares": 174994
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6052,7 +6317,9 @@
               "investment_trust_net_shares": -6942730,
               "dealer_net_shares": -11411,
               "total_net_shares": -5948231
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6090,156 +6357,162 @@
               "investment_trust_net_shares": -7564535,
               "dealer_net_shares": -115778,
               "total_net_shares": -10354015
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 607,
+          "high": 624,
+          "low": 604,
+          "close": 604,
+          "rsi_6": 29.3666,
+          "rsi_12": 37.0398,
+          "ma_5": 666.4,
+          "ma_20": 669,
+          "ma_60": 923.5333,
+          "ma_120": 939.125,
+          "volume": {
+            "shares": 11769467,
+            "turnover": 7137674844,
+            "avg_5d": 24089198.6,
+            "avg_20d": 29973499.1,
+            "vs_5d": 0.4886,
+            "vs_20d": 0.3927
+          },
+          "price_action": {
+            "change": -67,
+            "change_pct": -9.9851,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -883756,
+            "investment_trust_net_shares": -1166650,
+            "dealer_net_shares": -85384,
+            "total_net_shares": -2135790,
+            "five_day": {
+              "foreign_net_shares": -2854459,
+              "investment_trust_net_shares": -6806690,
+              "dealer_net_shares": 156948,
+              "total_net_shares": -9504201
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 38.4933,
-      "recovery_rate_pct": 19.9359,
+      "rebound_pct": 24.6646,
+      "recovery_rate_pct": 12.7739,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -1,
-      "foreign_3d_sum": -415419,
+      "foreign_consec_days": -2,
+      "foreign_3d_sum": -2400755,
       "chip_divergence_flag": false
     },
     "3231": {
       "symbol": "3231",
       "name": "緯創",
       "latest": {
-        "date": "2026-12-10",
-        "open": 159,
-        "high": 160,
-        "low": 156.5,
-        "close": 156.5,
-        "rsi_6": 40.2187,
-        "rsi_12": 43.1542,
-        "ma_5": 158.4,
-        "ma_20": 160.125,
-        "ma_60": 175.3,
-        "ma_120": 173.2708,
+        "date": "2026-12-11",
+        "open": 151,
+        "high": 153,
+        "low": 148,
+        "close": 149,
+        "rsi_6": 28.8199,
+        "rsi_12": 37.5563,
+        "ma_5": 155.4,
+        "ma_20": 159.025,
+        "ma_60": 174.6917,
+        "ma_120": 173.1667,
         "volume": {
-          "shares": 17143090,
-          "turnover": 2705425432,
-          "avg_5d": 19431142.8,
-          "avg_20d": 26510039.2,
-          "vs_5d": 0.8822,
-          "vs_20d": 0.6467
+          "shares": 20050071,
+          "turnover": 3004626337,
+          "avg_5d": 20204218.2,
+          "avg_20d": 26295251.95,
+          "vs_5d": 0.9924,
+          "vs_20d": 0.7625
         },
         "price_action": {
-          "change": 1,
-          "change_pct": 0.6431,
-          "range": 3.5,
-          "range_pct": 2.2508,
-          "body": 2.5,
-          "body_pct": 1.5723,
-          "upper_shadow": 1,
-          "upper_shadow_pct": 0.6289,
-          "lower_shadow": 0,
-          "lower_shadow_pct": 0,
+          "change": -7.5,
+          "change_pct": -4.7923,
+          "range": 5,
+          "range_pct": 3.1949,
+          "body": 2,
+          "body_pct": 1.3245,
+          "upper_shadow": 2,
+          "upper_shadow_pct": 1.3245,
+          "lower_shadow": 1,
+          "lower_shadow_pct": 0.6623,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -1.1995,
+          "dist_ma5_pct": -4.1184,
           "above_ma5": false,
-          "ma5_slope_pct": -4.3478,
-          "dist_ma20_pct": -2.2639,
+          "ma5_slope_pct": -6.3855,
+          "dist_ma20_pct": -6.304,
           "above_ma20": false,
-          "ma20_slope_pct": -1.5978,
-          "dist_ma60_pct": -10.7245,
+          "ma20_slope_pct": -2.3937,
+          "dist_ma60_pct": -14.7069,
           "above_ma60": false,
-          "ma60_slope_pct": -1.5307,
-          "dist_ma120_pct": -9.679,
+          "ma60_slope_pct": -1.559,
+          "dist_ma120_pct": -13.9557,
           "above_ma120": false,
-          "ma120_slope_pct": 0.0072,
+          "ma120_slope_pct": -0.1081,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": 2.7479,
-          "rsi12_change": 1.0548,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -11.3988,
+          "rsi12_change": -5.5979,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 0.6431,
-          "return_3d_pct": -0.3185,
-          "return_5d_pct": -6.2874,
-          "return_10d_pct": -6.2874,
-          "return_20d_pct": -7.9412,
-          "return_60d_pct": -15.4054
+          "return_1d_pct": -4.7923,
+          "return_3d_pct": -6.2893,
+          "return_5d_pct": -9.1463,
+          "return_10d_pct": -8.0247,
+          "return_20d_pct": -12.8655,
+          "return_60d_pct": -19.6765
         },
         "volatility": {
-          "true_range": 4.5,
-          "atr_14": 8.3054,
-          "atr_pct": 5.307,
-          "volatility_5d_pct": 35.7312,
-          "volatility_20d_pct": 72.4133,
-          "volatility_60d_pct": 52.986
+          "true_range": 8.5,
+          "atr_14": 8.3193,
+          "atr_pct": 5.5834,
+          "volatility_5d_pct": 43.9076,
+          "volatility_20d_pct": 74.0233,
+          "volatility_60d_pct": 53.7939
         },
         "levels": {
-          "high_5d": 169.5,
-          "low_5d": 154,
-          "high_20d": 175,
+          "high_5d": 161.5,
+          "low_5d": 148,
+          "high_20d": 172,
           "low_20d": 143,
           "high_60d": 199.5,
           "low_60d": 143,
-          "drawdown_from_20d_high_pct": -10.5714,
-          "rebound_from_20d_low_pct": 9.4406,
+          "drawdown_from_20d_high_pct": -13.3721,
+          "rebound_from_20d_low_pct": 4.1958,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": 2429841,
-          "investment_trust_net_shares": 230346,
-          "dealer_net_shares": -2323559,
-          "total_net_shares": 336628,
+          "foreign_net_shares": -464795,
+          "investment_trust_net_shares": 98000,
+          "dealer_net_shares": -1429964,
+          "total_net_shares": -1796759,
           "five_day": {
-            "foreign_net_shares": -956673,
-            "investment_trust_net_shares": 1658126,
-            "dealer_net_shares": -2176357,
-            "total_net_shares": -1474904
-          }
+            "foreign_net_shares": -2924985,
+            "investment_trust_net_shares": 835269,
+            "dealer_net_shares": -3283704,
+            "total_net_shares": -5373420
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 174,
-          "high": 175,
-          "low": 169,
-          "close": 171,
-          "rsi_6": 43.453,
-          "rsi_12": 42.5709,
-          "ma_5": 171,
-          "ma_20": 179.35,
-          "ma_60": 182.9167,
-          "ma_120": 173.6,
-          "volume": {
-            "shares": 24345816,
-            "turnover": 4168612943,
-            "avg_5d": 30895651.6,
-            "avg_20d": 37784353.8,
-            "vs_5d": 0.788,
-            "vs_20d": 0.6443
-          },
-          "price_action": {
-            "change": 1,
-            "change_pct": 0.5882,
-            "candle_type": "bearish"
-          },
-          "institutional": {
-            "foreign_net_shares": -2075085,
-            "investment_trust_net_shares": -636282,
-            "dealer_net_shares": 209712,
-            "total_net_shares": -2501655,
-            "five_day": {
-              "foreign_net_shares": -16397906,
-              "investment_trust_net_shares": 7822540,
-              "dealer_net_shares": 1202945,
-              "total_net_shares": -7372421
-            }
-          }
-        },
         {
           "date": "2026-11-16",
           "open": 169,
@@ -6275,7 +6548,9 @@
               "investment_trust_net_shares": -3366876,
               "dealer_net_shares": 1216420,
               "total_net_shares": -4694877
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6313,7 +6588,9 @@
               "investment_trust_net_shares": -3587730,
               "dealer_net_shares": 2179079,
               "total_net_shares": -4531130
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6351,7 +6628,9 @@
               "investment_trust_net_shares": 1141224,
               "dealer_net_shares": 2257953,
               "total_net_shares": -8678456
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6389,7 +6668,9 @@
               "investment_trust_net_shares": 1243267,
               "dealer_net_shares": 3073388,
               "total_net_shares": -7496322
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6427,7 +6708,9 @@
               "investment_trust_net_shares": 2319122,
               "dealer_net_shares": 3731922,
               "total_net_shares": -1964115
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6465,7 +6748,9 @@
               "investment_trust_net_shares": 5924618,
               "dealer_net_shares": 4418885,
               "total_net_shares": -3802147
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6503,7 +6788,9 @@
               "investment_trust_net_shares": 5683289,
               "dealer_net_shares": 3591819,
               "total_net_shares": 1642013
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6541,7 +6828,9 @@
               "investment_trust_net_shares": 1149032,
               "dealer_net_shares": 3264496,
               "total_net_shares": -1351180
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6579,7 +6868,9 @@
               "investment_trust_net_shares": 4554592,
               "dealer_net_shares": 3295255,
               "total_net_shares": 1561540
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6617,7 +6908,9 @@
               "investment_trust_net_shares": 2598019,
               "dealer_net_shares": 2424141,
               "total_net_shares": -2554276
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6655,7 +6948,9 @@
               "investment_trust_net_shares": 2179824,
               "dealer_net_shares": 1602404,
               "total_net_shares": -1945167
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6693,7 +6988,9 @@
               "investment_trust_net_shares": 5232390,
               "dealer_net_shares": 1752285,
               "total_net_shares": 10383678
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6731,7 +7028,9 @@
               "investment_trust_net_shares": 4000535,
               "dealer_net_shares": 1233483,
               "total_net_shares": 12477831
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6769,7 +7068,9 @@
               "investment_trust_net_shares": -1742502,
               "dealer_net_shares": 1141024,
               "total_net_shares": 12425468
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6807,7 +7108,9 @@
               "investment_trust_net_shares": 695355,
               "dealer_net_shares": 821275,
               "total_net_shares": 15612489
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6845,7 +7148,9 @@
               "investment_trust_net_shares": 1345097,
               "dealer_net_shares": 620251,
               "total_net_shares": 14374315
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6883,7 +7188,9 @@
               "investment_trust_net_shares": -1941381,
               "dealer_net_shares": 878858,
               "total_net_shares": 4861445
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6921,7 +7228,9 @@
               "investment_trust_net_shares": -1040220,
               "dealer_net_shares": 875361,
               "total_net_shares": -1019534
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -6959,145 +7268,162 @@
               "investment_trust_net_shares": 1658126,
               "dealer_net_shares": -2176357,
               "total_net_shares": -1474904
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 151,
+          "high": 153,
+          "low": 148,
+          "close": 149,
+          "rsi_6": 28.8199,
+          "rsi_12": 37.5563,
+          "ma_5": 155.4,
+          "ma_20": 159.025,
+          "ma_60": 174.6917,
+          "ma_120": 173.1667,
+          "volume": {
+            "shares": 20050071,
+            "turnover": 3004626337,
+            "avg_5d": 20204218.2,
+            "avg_20d": 26295251.95,
+            "vs_5d": 0.9924,
+            "vs_20d": 0.7625
+          },
+          "price_action": {
+            "change": -7.5,
+            "change_pct": -4.7923,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -464795,
+            "investment_trust_net_shares": 98000,
+            "dealer_net_shares": -1429964,
+            "total_net_shares": -1796759,
+            "five_day": {
+              "foreign_net_shares": -2924985,
+              "investment_trust_net_shares": 835269,
+              "dealer_net_shares": -3283704,
+              "total_net_shares": -5373420
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 9.4406,
-      "recovery_rate_pct": 23.8938,
+      "rebound_pct": 4.1958,
+      "recovery_rate_pct": 10.6195,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": 1,
-      "foreign_3d_sum": -3958373,
+      "foreign_consec_days": -1,
+      "foreign_3d_sum": -4476381,
       "chip_divergence_flag": false
     },
     "00632R": {
       "symbol": "00632R",
       "name": "元大台灣50反1",
       "latest": {
-        "date": "2026-12-10",
-        "open": 11.13,
-        "high": 11.37,
-        "low": 11.09,
-        "close": 11.27,
-        "rsi_6": 55.9186,
-        "rsi_12": 54.293,
-        "ma_5": 11.2,
-        "ma_20": 11.1825,
-        "ma_60": 10.2917,
-        "ma_120": 10.2405,
+        "date": "2026-12-11",
+        "open": 11.73,
+        "high": 11.99,
+        "low": 11.7,
+        "close": 11.99,
+        "rsi_6": 71.7854,
+        "rsi_12": 62.4613,
+        "ma_5": 11.44,
+        "ma_20": 11.2665,
+        "ma_60": 10.3253,
+        "ma_120": 10.2568,
         "volume": {
-          "shares": 323252819,
-          "turnover": 3625139977,
-          "avg_5d": 372042324,
-          "avg_20d": 386155414.35,
-          "vs_5d": 0.8689,
-          "vs_20d": 0.8371
+          "shares": 316752113,
+          "turnover": 3756237531,
+          "avg_5d": 364879958.8,
+          "avg_20d": 384307932.95,
+          "vs_5d": 0.8681,
+          "vs_20d": 0.8242
         },
         "price_action": {
-          "change": -0.11,
-          "change_pct": -0.9666,
-          "range": 0.28,
-          "range_pct": 2.4605,
-          "body": 0.14,
-          "body_pct": 1.2579,
-          "upper_shadow": 0.1,
-          "upper_shadow_pct": 0.8985,
-          "lower_shadow": 0.04,
-          "lower_shadow_pct": 0.3594,
+          "change": 0.72,
+          "change_pct": 6.3886,
+          "range": 0.29,
+          "range_pct": 2.5732,
+          "body": 0.26,
+          "body_pct": 2.2165,
+          "upper_shadow": 0,
+          "upper_shadow_pct": 0,
+          "lower_shadow": 0.03,
+          "lower_shadow_pct": 0.2558,
           "candle_type": "bullish"
         },
         "trend": {
-          "dist_ma5_pct": 0.625,
+          "dist_ma5_pct": 4.8077,
           "above_ma5": true,
-          "ma5_slope_pct": 4.1667,
-          "dist_ma20_pct": 0.7825,
+          "ma5_slope_pct": 7.3171,
+          "dist_ma20_pct": 6.4217,
           "above_ma20": true,
-          "ma20_slope_pct": 0.9935,
-          "dist_ma60_pct": 9.5057,
+          "ma20_slope_pct": 2.0609,
+          "dist_ma60_pct": 16.1225,
           "above_ma60": true,
-          "ma60_slope_pct": 1.2,
-          "dist_ma120_pct": 10.0532,
+          "ma60_slope_pct": 1.3394,
+          "dist_ma120_pct": 16.8981,
           "above_ma120": true,
-          "ma120_slope_pct": 0.3298,
+          "ma120_slope_pct": 0.4928,
           "ma_alignment": "bullish"
         },
         "momentum": {
-          "rsi6_change": -4.3124,
-          "rsi12_change": -1.7065,
-          "rsi6_zone": "bullish",
-          "rsi12_zone": "neutral",
-          "return_1d_pct": -0.9666,
-          "return_3d_pct": -0.2655,
-          "return_5d_pct": 7.6409,
-          "return_10d_pct": 0.7149,
-          "return_20d_pct": 7.1293,
-          "return_60d_pct": 13.7235
+          "rsi6_change": 15.8668,
+          "rsi12_change": 8.1683,
+          "rsi6_zone": "overbought",
+          "rsi12_zone": "bullish",
+          "return_1d_pct": 6.3886,
+          "return_3d_pct": 6.4831,
+          "return_5d_pct": 11.1214,
+          "return_10d_pct": 6.5778,
+          "return_20d_pct": 16.2949,
+          "return_60d_pct": 20.2608
         },
         "volatility": {
-          "true_range": 0.29,
-          "atr_14": 0.434,
-          "atr_pct": 3.8512,
-          "volatility_5d_pct": 37.6857,
-          "volatility_20d_pct": 68.7209,
-          "volatility_60d_pct": 46.6452
+          "true_range": 0.72,
+          "atr_14": 0.4545,
+          "atr_pct": 3.7903,
+          "volatility_5d_pct": 51.2929,
+          "volatility_20d_pct": 71.1883,
+          "volatility_60d_pct": 48.3058
         },
         "levels": {
-          "high_5d": 11.48,
-          "low_5d": 10.39,
+          "high_5d": 11.99,
+          "low_5d": 11,
           "high_20d": 12.58,
-          "low_20d": 10.09,
+          "low_20d": 10.37,
           "high_60d": 12.58,
           "low_60d": 9.13,
-          "drawdown_from_20d_high_pct": -10.4134,
-          "rebound_from_20d_low_pct": 11.6947,
+          "drawdown_from_20d_high_pct": -4.69,
+          "rebound_from_20d_low_pct": 15.622,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": 3338500,
+          "foreign_net_shares": 4839000,
           "investment_trust_net_shares": 0,
-          "dealer_net_shares": -21360189,
-          "total_net_shares": -18021689,
+          "dealer_net_shares": 45665062,
+          "total_net_shares": 50504062,
           "five_day": {
-            "foreign_net_shares": -743300,
+            "foreign_net_shares": 2247200,
             "investment_trust_net_shares": 0,
-            "dealer_net_shares": 30889755,
-            "total_net_shares": 30146455
-          }
+            "dealer_net_shares": 94275677,
+            "total_net_shares": 96522877
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 10.27,
-          "high": 10.36,
-          "low": 10.09,
-          "close": 10.31,
-          "rsi_6": 44.8633,
-          "rsi_12": 51.5659,
-          "ma_5": 10.53,
-          "ma_20": 10.2225,
-          "ma_60": 9.887,
-          "ma_120": 10.1213,
-          "volume": {
-            "shares": 353701741,
-            "turnover": 3615720782,
-            "avg_5d": 320107430.8,
-            "avg_20d": 193228259,
-            "vs_5d": 1.1049,
-            "vs_20d": 1.8305
-          },
-          "price_action": {
-            "change": -0.21,
-            "change_pct": -1.9962,
-            "candle_type": "bullish"
-          },
-          "institutional": null
-        },
         {
           "date": "2026-11-16",
           "open": 10.45,
@@ -7187,7 +7513,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 74303963,
               "total_net_shares": 77400963
-            }
+            },
+            "five_day_valid_days": 1,
+            "five_day_complete": false
           }
         },
         {
@@ -7225,7 +7553,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 54317679,
               "total_net_shares": 56535679
-            }
+            },
+            "five_day_valid_days": 2,
+            "five_day_complete": false
           }
         },
         {
@@ -7263,7 +7593,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 15535705,
               "total_net_shares": 14305705
-            }
+            },
+            "five_day_valid_days": 3,
+            "five_day_complete": false
           }
         },
         {
@@ -7301,7 +7633,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 188836479,
               "total_net_shares": 216711779
-            }
+            },
+            "five_day_valid_days": 4,
+            "five_day_complete": false
           }
         },
         {
@@ -7339,7 +7673,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 202039365,
               "total_net_shares": 229925665
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7377,7 +7713,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 94880634,
               "total_net_shares": 114214578
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7415,7 +7753,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 59707344,
               "total_net_shares": 77001288
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7453,7 +7793,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -21431498,
               "total_net_shares": 11754446
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7491,7 +7833,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -185350512,
               "total_net_shares": -182555868
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7529,7 +7873,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -231877387,
               "total_net_shares": -239308243
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7567,7 +7913,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -297891114,
               "total_net_shares": -311965614
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7605,7 +7953,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -279542543,
               "total_net_shares": -297224543
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7643,7 +7993,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -177342587,
               "total_net_shares": -205620087
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7681,7 +8033,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -195520239,
               "total_net_shares": -228956239
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7719,7 +8073,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": -103756754,
               "total_net_shares": -126641554
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7757,7 +8113,9 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 15438941,
               "total_net_shares": 4830641
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -7795,145 +8153,162 @@
               "investment_trust_net_shares": 0,
               "dealer_net_shares": 30889755,
               "total_net_shares": 30146455
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 11.73,
+          "high": 11.99,
+          "low": 11.7,
+          "close": 11.99,
+          "rsi_6": 71.7854,
+          "rsi_12": 62.4613,
+          "ma_5": 11.44,
+          "ma_20": 11.2665,
+          "ma_60": 10.3253,
+          "ma_120": 10.2568,
+          "volume": {
+            "shares": 316752113,
+            "turnover": 3756237531,
+            "avg_5d": 364879958.8,
+            "avg_20d": 384307932.95,
+            "vs_5d": 0.8681,
+            "vs_20d": 0.8242
+          },
+          "price_action": {
+            "change": 0.72,
+            "change_pct": 6.3886,
+            "candle_type": "bullish"
+          },
+          "institutional": {
+            "foreign_net_shares": 4839000,
+            "investment_trust_net_shares": 0,
+            "dealer_net_shares": 45665062,
+            "total_net_shares": 50504062,
+            "five_day": {
+              "foreign_net_shares": 2247200,
+              "investment_trust_net_shares": 0,
+              "dealer_net_shares": 94275677,
+              "total_net_shares": 96522877
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 23.4392,
+      "rebound_pct": 31.3253,
       "recovery_rate_pct": null,
       "rebound_status": "波段觀察中（未形成先高後低，回補率不適用）",
-      "foreign_consec_days": 3,
-      "foreign_3d_sum": 3852700,
+      "foreign_consec_days": 4,
+      "foreign_3d_sum": 8355000,
       "chip_divergence_flag": false
     },
     "00631L": {
       "symbol": "00631L",
       "name": "元大台灣50正2",
       "latest": {
-        "date": "2026-12-10",
-        "open": 25.24,
-        "high": 25.37,
-        "low": 24.3,
-        "close": 24.57,
-        "rsi_6": 38.7831,
-        "rsi_12": 41.0746,
-        "ma_5": 25.096,
-        "ma_20": 26.1035,
-        "ma_60": 32.8483,
-        "ma_120": 34.2393,
+        "date": "2026-12-11",
+        "open": 22.61,
+        "high": 22.74,
+        "low": 21.6,
+        "close": 21.6,
+        "rsi_6": 25.3747,
+        "rsi_12": 34.2478,
+        "ma_5": 23.94,
+        "ma_20": 25.5875,
+        "ma_60": 32.6183,
+        "ma_120": 34.0999,
         "volume": {
-          "shares": 417745672,
-          "turnover": 10386857590,
-          "avg_5d": 462340219,
-          "avg_20d": 633024245.85,
-          "vs_5d": 0.9035,
-          "vs_20d": 0.6599
+          "shares": 811424940,
+          "turnover": 17874322842,
+          "avg_5d": 532392167.6,
+          "avg_20d": 654650643.3,
+          "vs_5d": 1.5241,
+          "vs_20d": 1.2395
         },
         "price_action": {
-          "change": 0.42,
-          "change_pct": 1.7391,
-          "range": 1.07,
-          "range_pct": 4.4306,
-          "body": 0.67,
-          "body_pct": 2.6545,
+          "change": -2.97,
+          "change_pct": -12.0879,
+          "range": 1.14,
+          "range_pct": 4.6398,
+          "body": 1.01,
+          "body_pct": 4.467,
           "upper_shadow": 0.13,
-          "upper_shadow_pct": 0.5151,
-          "lower_shadow": 0.27,
-          "lower_shadow_pct": 1.0697,
+          "upper_shadow_pct": 0.575,
+          "lower_shadow": 0,
+          "lower_shadow_pct": 0,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -2.096,
+          "dist_ma5_pct": -9.7744,
           "above_ma5": false,
-          "ma5_slope_pct": -9.3549,
-          "dist_ma20_pct": -5.8747,
+          "ma5_slope_pct": -14.7497,
+          "dist_ma20_pct": -15.5838,
           "above_ma20": false,
-          "ma20_slope_pct": -4.3057,
-          "dist_ma60_pct": -25.2016,
+          "ma20_slope_pct": -6.3826,
+          "dist_ma60_pct": -33.7795,
           "above_ma60": false,
-          "ma60_slope_pct": -2.9793,
-          "dist_ma120_pct": -28.2404,
+          "ma60_slope_pct": -3.16,
+          "dist_ma120_pct": -36.6567,
           "above_ma120": false,
-          "ma120_slope_pct": -1.3085,
+          "ma120_slope_pct": -1.572,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": 4.0652,
-          "rsi12_change": 1.563,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -13.4084,
+          "rsi12_change": -6.8268,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 1.7391,
-          "return_3d_pct": -0.5263,
-          "return_5d_pct": -15.3343,
-          "return_10d_pct": -3.6471,
-          "return_20d_pct": -20.7164,
-          "return_60d_pct": -31.7121
+          "return_1d_pct": -12.0879,
+          "return_3d_pct": -12.4797,
+          "return_5d_pct": -21.1103,
+          "return_10d_pct": -14.9606,
+          "return_20d_pct": -32.3308,
+          "return_60d_pct": -38.9831
         },
         "volatility": {
-          "true_range": 1.22,
-          "atr_14": 2.0106,
-          "atr_pct": 8.1832,
-          "volatility_5d_pct": 73.0239,
-          "volatility_20d_pct": 130.875,
-          "volatility_60d_pct": 89.1137
+          "true_range": 2.97,
+          "atr_14": 2.0791,
+          "atr_pct": 9.6256,
+          "volatility_5d_pct": 97.0575,
+          "volatility_20d_pct": 135.8753,
+          "volatility_60d_pct": 92.2148
         },
         "levels": {
-          "high_5d": 29.43,
-          "low_5d": 23.84,
-          "high_20d": 33.2,
+          "high_5d": 26.19,
+          "low_5d": 21.6,
+          "high_20d": 31.37,
           "low_20d": 21,
           "high_60d": 41.94,
           "low_60d": 21,
-          "drawdown_from_20d_high_pct": -25.994,
-          "rebound_from_20d_low_pct": 17,
+          "drawdown_from_20d_high_pct": -31.1444,
+          "rebound_from_20d_low_pct": 2.8571,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -4004457,
-          "investment_trust_net_shares": -249000,
-          "dealer_net_shares": -41290014,
-          "total_net_shares": -45543471,
+          "foreign_net_shares": -10802290,
+          "investment_trust_net_shares": -150000,
+          "dealer_net_shares": -261875731,
+          "total_net_shares": -272828021,
           "five_day": {
-            "foreign_net_shares": -59547238,
-            "investment_trust_net_shares": -425000,
-            "dealer_net_shares": -160863974,
-            "total_net_shares": -220836212
-          }
+            "foreign_net_shares": -92031592,
+            "investment_trust_net_shares": -499000,
+            "dealer_net_shares": -405305407,
+            "total_net_shares": -497835999
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 32.33,
-          "high": 33.2,
-          "low": 31.74,
-          "close": 31.92,
-          "rsi_6": 51.8395,
-          "rsi_12": 45.0433,
-          "ma_5": 30.918,
-          "ma_20": 33.3075,
-          "ma_60": 36.0407,
-          "ma_120": 35.8311,
-          "volume": {
-            "shares": 378896991,
-            "turnover": 12334649312,
-            "avg_5d": 451961095.8,
-            "avg_20d": 358524271.25,
-            "vs_5d": 0.8383,
-            "vs_20d": 1.0568
-          },
-          "price_action": {
-            "change": 0.93,
-            "change_pct": 3.001,
-            "candle_type": "bearish"
-          },
-          "institutional": null
-        },
         {
           "date": "2026-11-16",
           "open": 31.25,
@@ -8023,7 +8398,9 @@
               "investment_trust_net_shares": 1020000,
               "dealer_net_shares": -168002200,
               "total_net_shares": -193998278
-            }
+            },
+            "five_day_valid_days": 1,
+            "five_day_complete": false
           }
         },
         {
@@ -8061,7 +8438,9 @@
               "investment_trust_net_shares": -110000,
               "dealer_net_shares": -319187110,
               "total_net_shares": -355746353
-            }
+            },
+            "five_day_valid_days": 2,
+            "five_day_complete": false
           }
         },
         {
@@ -8099,7 +8478,9 @@
               "investment_trust_net_shares": -60000,
               "dealer_net_shares": -690343620,
               "total_net_shares": -717036878
-            }
+            },
+            "five_day_valid_days": 3,
+            "five_day_complete": false
           }
         },
         {
@@ -8137,7 +8518,9 @@
               "investment_trust_net_shares": -11133000,
               "dealer_net_shares": -993100374,
               "total_net_shares": -1066331111
-            }
+            },
+            "five_day_valid_days": 4,
+            "five_day_complete": false
           }
         },
         {
@@ -8175,7 +8558,9 @@
               "investment_trust_net_shares": -8607000,
               "dealer_net_shares": -1009888586,
               "total_net_shares": -1075511923
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8213,7 +8598,9 @@
               "investment_trust_net_shares": -9627000,
               "dealer_net_shares": -871171452,
               "total_net_shares": -933485012
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8251,7 +8638,9 @@
               "investment_trust_net_shares": -7977000,
               "dealer_net_shares": -715950992,
               "total_net_shares": -756034975
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8289,7 +8678,9 @@
               "investment_trust_net_shares": -7979000,
               "dealer_net_shares": -266457211,
               "total_net_shares": -307274795
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8327,7 +8718,9 @@
               "investment_trust_net_shares": 2494000,
               "dealer_net_shares": 161797631,
               "total_net_shares": 179268712
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8365,7 +8758,9 @@
               "investment_trust_net_shares": -4000,
               "dealer_net_shares": 269401900,
               "total_net_shares": 268792861
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8403,7 +8798,9 @@
               "investment_trust_net_shares": -9050000,
               "dealer_net_shares": 383503995,
               "total_net_shares": 422218875
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8441,7 +8838,9 @@
               "investment_trust_net_shares": -9570000,
               "dealer_net_shares": 421169103,
               "total_net_shares": 472671171
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8479,7 +8878,9 @@
               "investment_trust_net_shares": -9694000,
               "dealer_net_shares": 325397534,
               "total_net_shares": 389373282
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8517,7 +8918,9 @@
               "investment_trust_net_shares": -9094000,
               "dealer_net_shares": 134989923,
               "total_net_shares": 163929101
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8555,7 +8958,9 @@
               "investment_trust_net_shares": -9122000,
               "dealer_net_shares": 21696514,
               "total_net_shares": 26921951
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8593,7 +8998,9 @@
               "investment_trust_net_shares": -176000,
               "dealer_net_shares": -77873302,
               "total_net_shares": -109138483
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -8631,145 +9038,162 @@
               "investment_trust_net_shares": -425000,
               "dealer_net_shares": -160863974,
               "total_net_shares": -220836212
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 22.61,
+          "high": 22.74,
+          "low": 21.6,
+          "close": 21.6,
+          "rsi_6": 25.3747,
+          "rsi_12": 34.2478,
+          "ma_5": 23.94,
+          "ma_20": 25.5875,
+          "ma_60": 32.6183,
+          "ma_120": 34.0999,
+          "volume": {
+            "shares": 811424940,
+            "turnover": 17874322842,
+            "avg_5d": 532392167.6,
+            "avg_20d": 654650643.3,
+            "vs_5d": 1.5241,
+            "vs_20d": 1.2395
+          },
+          "price_action": {
+            "change": -2.97,
+            "change_pct": -12.0879,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -10802290,
+            "investment_trust_net_shares": -150000,
+            "dealer_net_shares": -261875731,
+            "total_net_shares": -272828021,
+            "five_day": {
+              "foreign_net_shares": -92031592,
+              "investment_trust_net_shares": -499000,
+              "dealer_net_shares": -405305407,
+              "total_net_shares": -497835999
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 17,
-      "recovery_rate_pct": 17.0487,
+      "rebound_pct": 2.8571,
+      "recovery_rate_pct": 2.8653,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -4,
-      "foreign_3d_sum": -57943918,
+      "foreign_consec_days": -5,
+      "foreign_3d_sum": -34559747,
       "chip_divergence_flag": false
     },
     "0050": {
       "symbol": "0050",
       "name": "元大台灣50",
       "latest": {
-        "date": "2026-12-10",
-        "open": 92.75,
-        "high": 92.75,
-        "low": 90.65,
-        "close": 91.1,
-        "rsi_6": 38.7144,
-        "rsi_12": 41.983,
-        "ma_5": 92.18,
-        "ma_20": 93.6075,
-        "ma_60": 103.1508,
-        "ma_120": 104.1212,
+        "date": "2026-12-11",
+        "open": 87.45,
+        "high": 87.65,
+        "low": 85.7,
+        "close": 86.15,
+        "rsi_6": 25.8507,
+        "rsi_12": 35.2613,
+        "ma_5": 90.13,
+        "ma_20": 92.79,
+        "ma_60": 102.805,
+        "ma_120": 103.945,
         "volume": {
-          "shares": 86152923,
-          "turnover": 7899404728,
-          "avg_5d": 124396625.6,
-          "avg_20d": 255790132.7,
-          "vs_5d": 0.6926,
-          "vs_20d": 0.3368
+          "shares": 388939820,
+          "turnover": 33630782614,
+          "avg_5d": 182027076.8,
+          "avg_20d": 268806763.05,
+          "vs_5d": 2.1367,
+          "vs_20d": 1.4469
         },
         "price_action": {
-          "change": 0.65,
-          "change_pct": 0.7186,
-          "range": 2.1,
-          "range_pct": 2.3217,
-          "body": 1.65,
-          "body_pct": 1.779,
-          "upper_shadow": 0,
-          "upper_shadow_pct": 0,
+          "change": -4.95,
+          "change_pct": -5.4336,
+          "range": 1.95,
+          "range_pct": 2.1405,
+          "body": 1.3,
+          "body_pct": 1.4866,
+          "upper_shadow": 0.2,
+          "upper_shadow_pct": 0.2287,
           "lower_shadow": 0.45,
-          "lower_shadow_pct": 0.4852,
+          "lower_shadow_pct": 0.5146,
           "candle_type": "bearish"
         },
         "trend": {
-          "dist_ma5_pct": -1.1716,
+          "dist_ma5_pct": -4.4158,
           "above_ma5": false,
-          "ma5_slope_pct": -4.7137,
-          "dist_ma20_pct": -2.6787,
+          "ma5_slope_pct": -7.5969,
+          "dist_ma20_pct": -7.1559,
           "above_ma20": false,
-          "ma20_slope_pct": -1.727,
-          "dist_ma60_pct": -11.6827,
+          "ma20_slope_pct": -2.7843,
+          "dist_ma60_pct": -16.2006,
           "above_ma60": false,
-          "ma60_slope_pct": -1.3572,
-          "dist_ma120_pct": -12.5058,
+          "ma60_slope_pct": -1.4759,
+          "dist_ma120_pct": -17.1196,
           "above_ma120": false,
-          "ma120_slope_pct": -0.4625,
+          "ma120_slope_pct": -0.6036,
           "ma_alignment": "bearish"
         },
         "momentum": {
-          "rsi6_change": 3.5294,
-          "rsi12_change": 1.3625,
-          "rsi6_zone": "bearish",
+          "rsi6_change": -12.8637,
+          "rsi12_change": -6.7217,
+          "rsi6_zone": "oversold",
           "rsi12_zone": "bearish",
-          "return_1d_pct": 0.7186,
-          "return_3d_pct": -0.6001,
-          "return_5d_pct": -8.1653,
-          "return_10d_pct": -1.8848,
-          "return_20d_pct": -9.7573,
-          "return_60d_pct": -15.4132
+          "return_1d_pct": -5.4336,
+          "return_3d_pct": -5.6407,
+          "return_5d_pct": -10.6328,
+          "return_10d_pct": -6.7641,
+          "return_20d_pct": -15.9512,
+          "return_60d_pct": -19.4107
         },
         "volatility": {
-          "true_range": 2.3,
-          "atr_14": 3.5465,
-          "atr_pct": 3.893,
-          "volatility_5d_pct": 35.363,
-          "volatility_20d_pct": 64.08,
-          "volatility_60d_pct": 44.014
+          "true_range": 5.4,
+          "atr_14": 3.6789,
+          "atr_pct": 4.2704,
+          "volatility_5d_pct": 44.4264,
+          "volatility_20d_pct": 65.9839,
+          "volatility_60d_pct": 45.2742
         },
         "levels": {
-          "high_5d": 99.85,
-          "low_5d": 89.95,
-          "high_20d": 104.4,
+          "high_5d": 94.15,
+          "low_5d": 85.7,
+          "high_20d": 101.45,
           "low_20d": 83.5,
           "high_60d": 116.6,
           "low_60d": 83.5,
-          "drawdown_from_20d_high_pct": -12.7395,
-          "rebound_from_20d_low_pct": 9.1018,
+          "drawdown_from_20d_high_pct": -15.0813,
+          "rebound_from_20d_low_pct": 3.1737,
           "new_20d_high": false,
           "new_20d_low": false,
           "new_60d_high": false,
           "new_60d_low": false
         },
         "institutional": {
-          "foreign_net_shares": -18499949,
-          "investment_trust_net_shares": 1100000,
-          "dealer_net_shares": -5803683,
-          "total_net_shares": -23203632,
+          "foreign_net_shares": -149786375,
+          "investment_trust_net_shares": 693000,
+          "dealer_net_shares": -107868051,
+          "total_net_shares": -256961426,
           "five_day": {
-            "foreign_net_shares": -134503999,
-            "investment_trust_net_shares": 6340000,
-            "dealer_net_shares": -107297060,
-            "total_net_shares": -235461059
-          }
+            "foreign_net_shares": -269333917,
+            "investment_trust_net_shares": 6833000,
+            "dealer_net_shares": -205295009,
+            "total_net_shares": -467795926
+          },
+          "five_day_valid_days": 5,
+          "five_day_complete": true
         }
       },
       "recent_records": [
-        {
-          "date": "2026-11-13",
-          "open": 102.85,
-          "high": 104.4,
-          "low": 102.1,
-          "close": 102.5,
-          "rsi_6": 54.2482,
-          "rsi_12": 47.2324,
-          "ma_5": 100.76,
-          "ma_20": 103.59,
-          "ma_60": 107.41,
-          "ma_120": 105.7021,
-          "volume": {
-            "shares": 128607213,
-            "turnover": 13308375271,
-            "avg_5d": 175472596.2,
-            "avg_20d": 211785149.1,
-            "vs_5d": 0.7329,
-            "vs_20d": 0.6073
-          },
-          "price_action": {
-            "change": 1.55,
-            "change_pct": 1.5354,
-            "candle_type": "bearish"
-          },
-          "institutional": null
-        },
         {
           "date": "2026-11-16",
           "open": 101.2,
@@ -8859,7 +9283,9 @@
               "investment_trust_net_shares": 5008000,
               "dealer_net_shares": -93710281,
               "total_net_shares": -115083754
-            }
+            },
+            "five_day_valid_days": 1,
+            "five_day_complete": false
           }
         },
         {
@@ -8897,7 +9323,9 @@
               "investment_trust_net_shares": 10708000,
               "dealer_net_shares": -276863331,
               "total_net_shares": -350792145
-            }
+            },
+            "five_day_valid_days": 2,
+            "five_day_complete": false
           }
         },
         {
@@ -8935,7 +9363,9 @@
               "investment_trust_net_shares": 14808000,
               "dealer_net_shares": -578522620,
               "total_net_shares": -758806081
-            }
+            },
+            "five_day_valid_days": 3,
+            "five_day_complete": false
           }
         },
         {
@@ -8973,7 +9403,9 @@
               "investment_trust_net_shares": 21358000,
               "dealer_net_shares": -705357453,
               "total_net_shares": -917074187
-            }
+            },
+            "five_day_valid_days": 4,
+            "five_day_complete": false
           }
         },
         {
@@ -9011,7 +9443,9 @@
               "investment_trust_net_shares": 21358000,
               "dealer_net_shares": -703793417,
               "total_net_shares": -919645930
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9049,7 +9483,9 @@
               "investment_trust_net_shares": 38870000,
               "dealer_net_shares": -654067169,
               "total_net_shares": -942931589
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9087,7 +9523,9 @@
               "investment_trust_net_shares": 48170000,
               "dealer_net_shares": -445704811,
               "total_net_shares": -686887534
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9125,7 +9563,9 @@
               "investment_trust_net_shares": 46220000,
               "dealer_net_shares": -146809506,
               "total_net_shares": -268003571
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9163,7 +9603,9 @@
               "investment_trust_net_shares": 45287000,
               "dealer_net_shares": -7700319,
               "total_net_shares": -49200908
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9201,7 +9643,9 @@
               "investment_trust_net_shares": 52146000,
               "dealer_net_shares": -6143598,
               "total_net_shares": -14156755
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9239,7 +9683,9 @@
               "investment_trust_net_shares": 33936000,
               "dealer_net_shares": 40309650,
               "total_net_shares": 130368858
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9277,7 +9723,9 @@
               "investment_trust_net_shares": 22416000,
               "dealer_net_shares": 26050681,
               "total_net_shares": 139185088
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9315,7 +9763,9 @@
               "investment_trust_net_shares": 20466000,
               "dealer_net_shares": 18944563,
               "total_net_shares": 103688502
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9353,7 +9803,9 @@
               "investment_trust_net_shares": 17949000,
               "dealer_net_shares": -29305093,
               "total_net_shares": -46703725
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9391,7 +9843,9 @@
               "investment_trust_net_shares": 12690000,
               "dealer_net_shares": -65413034,
               "total_net_shares": -132132875
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9429,7 +9883,9 @@
               "investment_trust_net_shares": 8720000,
               "dealer_net_shares": -90543038,
               "total_net_shares": -183105533
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         },
         {
@@ -9467,17 +9923,59 @@
               "investment_trust_net_shares": 6340000,
               "dealer_net_shares": -107297060,
               "total_net_shares": -235461059
-            }
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "open": 87.45,
+          "high": 87.65,
+          "low": 85.7,
+          "close": 86.15,
+          "rsi_6": 25.8507,
+          "rsi_12": 35.2613,
+          "ma_5": 90.13,
+          "ma_20": 92.79,
+          "ma_60": 102.805,
+          "ma_120": 103.945,
+          "volume": {
+            "shares": 388939820,
+            "turnover": 33630782614,
+            "avg_5d": 182027076.8,
+            "avg_20d": 268806763.05,
+            "vs_5d": 2.1367,
+            "vs_20d": 1.4469
+          },
+          "price_action": {
+            "change": -4.95,
+            "change_pct": -5.4336,
+            "candle_type": "bearish"
+          },
+          "institutional": {
+            "foreign_net_shares": -149786375,
+            "investment_trust_net_shares": 693000,
+            "dealer_net_shares": -107868051,
+            "total_net_shares": -256961426,
+            "five_day": {
+              "foreign_net_shares": -269333917,
+              "investment_trust_net_shares": 6833000,
+              "dealer_net_shares": -205295009,
+              "total_net_shares": -467795926
+            },
+            "five_day_valid_days": 5,
+            "five_day_complete": true
           }
         }
       ],
       "vol_spike_ref": null,
       "vol_spike_status": "近期無顯著爆量",
-      "rebound_pct": 9.1018,
-      "recovery_rate_pct": 22.9607,
+      "rebound_pct": 3.1737,
+      "recovery_rate_pct": 8.006,
       "rebound_status": "弱勢反彈（未達 0.382 即轉弱，結構偏弱易再測底）",
-      "foreign_consec_days": -5,
-      "foreign_3d_sum": -62565174,
+      "foreign_consec_days": -6,
+      "foreign_3d_sum": -190781993,
       "chip_divergence_flag": false
     }
   }
