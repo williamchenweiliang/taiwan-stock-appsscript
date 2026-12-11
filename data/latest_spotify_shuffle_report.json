@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "version": "V2.0-in-place",
+  "mode": "in_place_reorder_zero_delete",
+  "run_id": "ecae6878-ea10-4187-9cfe-a54fdce11fb2",
+  "run_date": "2026-12-11",
+  "started_at": "2026-12-11T11:03:29+08:00",
+  "completed_at": "2026-12-11T11:04:35+08:00",
+  "overall_status": "FAILED",
+  "summary": {
+    "total_playlists": 8,
+    "processed": 8,
+    "succeeded": 0,
+    "skipped": 0,
+    "failed": 8,
+    "unknown_write_outcome": 0,
+    "total_moves_executed": 17,
+    "tracks_deleted": 0,
+    "tracks_readded": 0,
+    "added_at_preserved": false
+  },
+  "playlists": [
+    {
+      "order": 1,
+      "name": "西洋",
+      "uri": "spotify:playlist:2Ka2NJK9xek25rBkb67bsI",
+      "url": "https://open.spotify.com/playlist/2Ka2NJK9xek25rBkb67bsI",
+      "keep_first": 10,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 17
+    },
+    {
+      "order": 2,
+      "name": "愛聽歌單",
+      "uri": "spotify:playlist:0eht47awaBbftfNOG5wqOc",
+      "url": "https://open.spotify.com/playlist/0eht47awaBbftfNOG5wqOc",
+      "keep_first": 5,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 3,
+      "name": "練唱歌單",
+      "uri": "spotify:playlist:0fRMidJPCJgt4TWb3nhe8k",
+      "url": "https://open.spotify.com/playlist/0fRMidJPCJgt4TWb3nhe8k",
+      "keep_first": 0,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 4,
+      "name": "嗨歌",
+      "uri": "spotify:playlist:3uiK1Az25naqmVCnmVJsr9",
+      "url": "https://open.spotify.com/playlist/3uiK1Az25naqmVCnmVJsr9",
+      "keep_first": 0,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 5,
+      "name": "戰KTV歌曲",
+      "uri": "spotify:playlist:0yM82F7dPrLo7E44NDmxuh",
+      "url": "https://open.spotify.com/playlist/0yM82F7dPrLo7E44NDmxuh",
+      "keep_first": 10,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 6,
+      "name": "韓流",
+      "uri": "spotify:playlist:2EST2tYMlQSkQ2I0hLASr9",
+      "url": "https://open.spotify.com/playlist/2EST2tYMlQSkQ2I0hLASr9",
+      "keep_first": 10,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 7,
+      "name": "日流",
+      "uri": "spotify:playlist:0yjr9zmkVOAr9ud6z8r3JU",
+      "url": "https://open.spotify.com/playlist/0yjr9zmkVOAr9ud6z8r3JU",
+      "keep_first": 10,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    },
+    {
+      "order": 8,
+      "name": "威良的睡覺播放清單",
+      "uri": "spotify:playlist:5nMIwXlEFfWmRWKbYvtIs1",
+      "url": "https://open.spotify.com/playlist/5nMIwXlEFfWmRWKbYvtIs1",
+      "keep_first": 0,
+      "status": "FAILED",
+      "reason": "Spotify HTTP 429 Rate Limited",
+      "fatal_auth_error": false,
+      "unknown_write_outcome": false,
+      "moves_executed": 0
+    }
+  ]
+}
