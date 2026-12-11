@@ -2,10 +2,10 @@
   "schema_version": 1,
   "version": "V2.0-in-place",
   "mode": "in_place_reorder_zero_delete",
-  "run_id": "ecae6878-ea10-4187-9cfe-a54fdce11fb2",
+  "run_id": "7dedd2e7-8a1a-42cf-b46d-35e41b032418",
   "run_date": "2026-12-11",
-  "started_at": "2026-12-11T11:03:29+08:00",
-  "completed_at": "2026-12-11T11:04:35+08:00",
+  "started_at": "2026-12-11T11:10:32+08:00",
+  "completed_at": "2026-12-11T11:11:32+08:00",
   "overall_status": "FAILED",
   "summary": {
     "total_playlists": 8,
@@ -14,7 +14,7 @@
     "skipped": 0,
     "failed": 8,
     "unknown_write_outcome": 0,
-    "total_moves_executed": 17,
+    "total_moves_executed": 0,
     "tracks_deleted": 0,
     "tracks_readded": 0,
     "added_at_preserved": false
@@ -30,7 +30,7 @@
       "reason": "Spotify HTTP 429 Rate Limited",
       "fatal_auth_error": false,
       "unknown_write_outcome": false,
-      "moves_executed": 17
+      "moves_executed": 0
     },
     {
       "order": 2,
