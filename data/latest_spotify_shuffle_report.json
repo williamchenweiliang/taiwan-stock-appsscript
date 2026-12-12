@@ -2,22 +2,26 @@
   "schema_version": 1,
   "version": "V2.0-in-place",
   "mode": "in_place_reorder_zero_delete",
-  "run_id": "7dedd2e7-8a1a-42cf-b46d-35e41b032418",
+  "run_id": "58929c95-1211-4f28-a131-119a7fed71c1",
   "run_date": "2026-12-11",
-  "started_at": "2026-12-11T11:10:32+08:00",
-  "completed_at": "2026-12-11T11:11:32+08:00",
-  "overall_status": "FAILED",
+  "started_at": "2026-12-11T11:46:09+08:00",
+  "completed_at": "2026-12-12T10:42:50+08:00",
+  "updated_at": "2026-12-12T10:42:50+08:00",
+  "overall_status": "SUCCESS",
+  "human_summary": "全部 8 個歌單原地重排完成且全量核對通過（零刪歌、加入日期完整保留，共搬移 562 步）。",
+  "next_retry_at": null,
+  "retry_in_minutes": null,
   "summary": {
     "total_playlists": 8,
     "processed": 8,
-    "succeeded": 0,
+    "succeeded": 8,
     "skipped": 0,
-    "failed": 8,
+    "failed": 0,
     "unknown_write_outcome": 0,
-    "total_moves_executed": 0,
+    "total_moves_executed": 562,
     "tracks_deleted": 0,
     "tracks_readded": 0,
-    "added_at_preserved": false
+    "added_at_preserved": true
   },
   "playlists": [
     {
@@ -26,11 +30,24 @@
       "uri": "spotify:playlist:2Ka2NJK9xek25rBkb67bsI",
       "url": "https://open.spotify.com/playlist/2Ka2NJK9xek25rBkb67bsI",
       "keep_first": 10,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "西洋",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 35,
+      "after_total": 35,
+      "effective_keep_first": 10,
+      "protected_items": 8,
+      "protected_breakdown": {
+        "total": 8,
+        "local_files": 0,
+        "unavailable_or_restricted": 8,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 25,
+      "lis_skipped_moves": 8,
+      "moves_executed": 17,
+      "positions_changed": 25,
+      "verified_snapshot_id": "AAAAQfbt5sTBFZVon7swkq5w6zV5kc4L"
     },
     {
       "order": 2,
@@ -38,11 +55,24 @@
       "uri": "spotify:playlist:0eht47awaBbftfNOG5wqOc",
       "url": "https://open.spotify.com/playlist/0eht47awaBbftfNOG5wqOc",
       "keep_first": 5,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "愛聽歌單",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 81,
+      "after_total": 81,
+      "effective_keep_first": 5,
+      "protected_items": 19,
+      "protected_breakdown": {
+        "total": 19,
+        "local_files": 1,
+        "unavailable_or_restricted": 18,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 76,
+      "lis_skipped_moves": 14,
+      "moves_executed": 62,
+      "positions_changed": 76,
+      "verified_snapshot_id": "AAADMLBDgBMz52/f/GLjPirLPoTpzF8d"
     },
     {
       "order": 3,
@@ -50,11 +80,24 @@
       "uri": "spotify:playlist:0fRMidJPCJgt4TWb3nhe8k",
       "url": "https://open.spotify.com/playlist/0fRMidJPCJgt4TWb3nhe8k",
       "keep_first": 0,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "練唱歌單",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 97,
+      "after_total": 97,
+      "effective_keep_first": 0,
+      "protected_items": 8,
+      "protected_breakdown": {
+        "total": 8,
+        "local_files": 0,
+        "unavailable_or_restricted": 8,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 97,
+      "lis_skipped_moves": 17,
+      "moves_executed": 80,
+      "positions_changed": 96,
+      "verified_snapshot_id": "AAACDT+otBFTJUUi3isrrZz/IMchZaZ2"
     },
     {
       "order": 4,
@@ -62,11 +105,24 @@
       "uri": "spotify:playlist:3uiK1Az25naqmVCnmVJsr9",
       "url": "https://open.spotify.com/playlist/3uiK1Az25naqmVCnmVJsr9",
       "keep_first": 0,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "嗨歌",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 43,
+      "after_total": 43,
+      "effective_keep_first": 0,
+      "protected_items": 6,
+      "protected_breakdown": {
+        "total": 6,
+        "local_files": 0,
+        "unavailable_or_restricted": 6,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 43,
+      "lis_skipped_moves": 10,
+      "moves_executed": 33,
+      "positions_changed": 42,
+      "verified_snapshot_id": "AAAAXGularXpnnStOcxPyS7wsnaVKlcb"
     },
     {
       "order": 5,
@@ -74,11 +130,24 @@
       "uri": "spotify:playlist:0yM82F7dPrLo7E44NDmxuh",
       "url": "https://open.spotify.com/playlist/0yM82F7dPrLo7E44NDmxuh",
       "keep_first": 10,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "戰KTV歌曲",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 207,
+      "after_total": 207,
+      "effective_keep_first": 10,
+      "protected_items": 21,
+      "protected_breakdown": {
+        "total": 21,
+        "local_files": 0,
+        "unavailable_or_restricted": 21,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 197,
+      "lis_skipped_moves": 24,
+      "moves_executed": 173,
+      "positions_changed": 196,
+      "verified_snapshot_id": "AAACXB0OvsLWbGqr9zW4rDlsXxOY0eYS"
     },
     {
       "order": 6,
@@ -86,11 +155,24 @@
       "uri": "spotify:playlist:2EST2tYMlQSkQ2I0hLASr9",
       "url": "https://open.spotify.com/playlist/2EST2tYMlQSkQ2I0hLASr9",
       "keep_first": 10,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "韓流",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 97,
+      "after_total": 97,
+      "effective_keep_first": 10,
+      "protected_items": 20,
+      "protected_breakdown": {
+        "total": 20,
+        "local_files": 0,
+        "unavailable_or_restricted": 20,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 87,
+      "lis_skipped_moves": 16,
+      "moves_executed": 71,
+      "positions_changed": 83,
+      "verified_snapshot_id": "AAAAtmZemGo1MtR1EiQ3mm4G85RGOacn"
     },
     {
       "order": 7,
@@ -98,11 +180,24 @@
       "uri": "spotify:playlist:0yjr9zmkVOAr9ud6z8r3JU",
       "url": "https://open.spotify.com/playlist/0yjr9zmkVOAr9ud6z8r3JU",
       "keep_first": 10,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "日流",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 112,
+      "after_total": 112,
+      "effective_keep_first": 10,
+      "protected_items": 12,
+      "protected_breakdown": {
+        "total": 12,
+        "local_files": 1,
+        "unavailable_or_restricted": 11,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 102,
+      "lis_skipped_moves": 16,
+      "moves_executed": 86,
+      "positions_changed": 101,
+      "verified_snapshot_id": "AAAAvM1YM5L1aUbihz3RIvgUMgnoVCvs"
     },
     {
       "order": 8,
@@ -110,11 +205,24 @@
       "uri": "spotify:playlist:5nMIwXlEFfWmRWKbYvtIs1",
       "url": "https://open.spotify.com/playlist/5nMIwXlEFfWmRWKbYvtIs1",
       "keep_first": 0,
-      "status": "FAILED",
-      "reason": "Spotify HTTP 429 Rate Limited",
-      "fatal_auth_error": false,
-      "unknown_write_outcome": false,
-      "moves_executed": 0
+      "actual_name": "威良的睡覺播放清單",
+      "status": "SUCCESS",
+      "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
+      "before_total": 50,
+      "after_total": 50,
+      "effective_keep_first": 0,
+      "protected_items": 8,
+      "protected_breakdown": {
+        "total": 8,
+        "local_files": 0,
+        "unavailable_or_restricted": 8,
+        "non_track_or_null": 0
+      },
+      "shuffled_count": 50,
+      "lis_skipped_moves": 10,
+      "moves_executed": 40,
+      "positions_changed": 50,
+      "verified_snapshot_id": "AAAA2BapQAI7UTJZ0SuVwLbhFzcNUyOj"
     }
   ]
 }
