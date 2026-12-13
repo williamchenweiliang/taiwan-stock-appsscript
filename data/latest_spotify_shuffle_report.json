@@ -2,13 +2,13 @@
   "schema_version": 1,
   "version": "V2.0-in-place",
   "mode": "in_place_reorder_zero_delete",
-  "run_id": "58929c95-1211-4f28-a131-119a7fed71c1",
-  "run_date": "2026-12-11",
-  "started_at": "2026-12-11T11:46:09+08:00",
-  "completed_at": "2026-12-12T10:42:50+08:00",
-  "updated_at": "2026-12-12T10:42:50+08:00",
+  "run_id": "779ea840-2d15-409a-b6cc-aaa88831a1e3",
+  "run_date": "2026-12-13",
+  "started_at": "2026-12-13T23:04:18+08:00",
+  "completed_at": "2026-12-13T23:11:36+08:00",
+  "updated_at": "2026-12-13T23:11:36+08:00",
   "overall_status": "SUCCESS",
-  "human_summary": "全部 8 個歌單原地重排完成且全量核對通過（零刪歌、加入日期完整保留，共搬移 562 步）。",
+  "human_summary": "全部 8 個歌單原地重排完成且全量核對通過（零刪歌、加入日期完整保留，共搬移 559 步）。",
   "next_retry_at": null,
   "retry_in_minutes": null,
   "summary": {
@@ -18,7 +18,7 @@
     "skipped": 0,
     "failed": 0,
     "unknown_write_outcome": 0,
-    "total_moves_executed": 562,
+    "total_moves_executed": 559,
     "tracks_deleted": 0,
     "tracks_readded": 0,
     "added_at_preserved": true
@@ -44,10 +44,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 25,
-      "lis_skipped_moves": 8,
-      "moves_executed": 17,
-      "positions_changed": 25,
-      "verified_snapshot_id": "AAAAQfbt5sTBFZVon7swkq5w6zV5kc4L"
+      "lis_skipped_moves": 7,
+      "moves_executed": 18,
+      "positions_changed": 24,
+      "verified_snapshot_id": "AAAAUtuMilIVsLodC53aFBEcktDn2yYV"
     },
     {
       "order": 2,
@@ -58,8 +58,8 @@
       "actual_name": "愛聽歌單",
       "status": "SUCCESS",
       "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
-      "before_total": 81,
-      "after_total": 81,
+      "before_total": 82,
+      "after_total": 82,
       "effective_keep_first": 5,
       "protected_items": 19,
       "protected_breakdown": {
@@ -68,11 +68,11 @@
         "unavailable_or_restricted": 18,
         "non_track_or_null": 0
       },
-      "shuffled_count": 76,
-      "lis_skipped_moves": 14,
-      "moves_executed": 62,
-      "positions_changed": 76,
-      "verified_snapshot_id": "AAADMLBDgBMz52/f/GLjPirLPoTpzF8d"
+      "shuffled_count": 77,
+      "lis_skipped_moves": 13,
+      "moves_executed": 64,
+      "positions_changed": 77,
+      "verified_snapshot_id": "AAADOw8BsCFZ3j3qjgB29xBFLnyxqgtI"
     },
     {
       "order": 3,
@@ -94,10 +94,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 97,
-      "lis_skipped_moves": 17,
-      "moves_executed": 80,
+      "lis_skipped_moves": 18,
+      "moves_executed": 79,
       "positions_changed": 96,
-      "verified_snapshot_id": "AAACDT+otBFTJUUi3isrrZz/IMchZaZ2"
+      "verified_snapshot_id": "AAACJdhm4QLCHpjZka5VVu7ZxusFImS9"
     },
     {
       "order": 4,
@@ -122,7 +122,7 @@
       "lis_skipped_moves": 10,
       "moves_executed": 33,
       "positions_changed": 42,
-      "verified_snapshot_id": "AAAAXGularXpnnStOcxPyS7wsnaVKlcb"
+      "verified_snapshot_id": "AAAAfW08n0p9xsd8ktMdOT/oI+14SaYE"
     },
     {
       "order": 5,
@@ -133,21 +133,21 @@
       "actual_name": "戰KTV歌曲",
       "status": "SUCCESS",
       "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
-      "before_total": 207,
-      "after_total": 207,
+      "before_total": 210,
+      "after_total": 210,
       "effective_keep_first": 10,
-      "protected_items": 21,
+      "protected_items": 20,
       "protected_breakdown": {
-        "total": 21,
+        "total": 20,
         "local_files": 0,
-        "unavailable_or_restricted": 21,
+        "unavailable_or_restricted": 20,
         "non_track_or_null": 0
       },
-      "shuffled_count": 197,
+      "shuffled_count": 200,
       "lis_skipped_moves": 24,
-      "moves_executed": 173,
-      "positions_changed": 196,
-      "verified_snapshot_id": "AAACXB0OvsLWbGqr9zW4rDlsXxOY0eYS"
+      "moves_executed": 176,
+      "positions_changed": 200,
+      "verified_snapshot_id": "AAADAy06FtDiASj8bJwra7gnda2nzcUg"
     },
     {
       "order": 6,
@@ -169,10 +169,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 87,
-      "lis_skipped_moves": 16,
-      "moves_executed": 71,
-      "positions_changed": 83,
-      "verified_snapshot_id": "AAAAtmZemGo1MtR1EiQ3mm4G85RGOacn"
+      "lis_skipped_moves": 17,
+      "moves_executed": 70,
+      "positions_changed": 87,
+      "verified_snapshot_id": "AAABDqMxY1MKy5yhRnJcP8TvnR+qTntg"
     },
     {
       "order": 7,
@@ -183,8 +183,8 @@
       "actual_name": "日流",
       "status": "SUCCESS",
       "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
-      "before_total": 112,
-      "after_total": 112,
+      "before_total": 111,
+      "after_total": 111,
       "effective_keep_first": 10,
       "protected_items": 12,
       "protected_breakdown": {
@@ -193,11 +193,11 @@
         "unavailable_or_restricted": 11,
         "non_track_or_null": 0
       },
-      "shuffled_count": 102,
-      "lis_skipped_moves": 16,
-      "moves_executed": 86,
-      "positions_changed": 101,
-      "verified_snapshot_id": "AAAAvM1YM5L1aUbihz3RIvgUMgnoVCvs"
+      "shuffled_count": 101,
+      "lis_skipped_moves": 21,
+      "moves_executed": 80,
+      "positions_changed": 100,
+      "verified_snapshot_id": "AAABE67JVlf9tDBxV5W+Hz/mI2ctDMPf"
     },
     {
       "order": 8,
@@ -219,10 +219,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 50,
-      "lis_skipped_moves": 10,
-      "moves_executed": 40,
+      "lis_skipped_moves": 11,
+      "moves_executed": 39,
       "positions_changed": 50,
-      "verified_snapshot_id": "AAAA2BapQAI7UTJZ0SuVwLbhFzcNUyOj"
+      "verified_snapshot_id": "AAABAEpntlP4QMi05tywL8zPHIue7/X2"
     }
   ]
 }
