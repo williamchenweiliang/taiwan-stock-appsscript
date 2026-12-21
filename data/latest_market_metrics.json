@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "algorithm_version": "wilder-rsi-v1",
-  "generated_at": "2026-12-18T21:07:56+08:00",
+  "generated_at": "2026-12-21T21:07:57+08:00",
   "symbol": "TAIEX",
   "name": "臺灣證券交易所發行量加權股價指數",
   "timeframe": "daily",
@@ -17,31 +17,31 @@
     "moving_average": "simple moving average including the current close",
     "rounding_decimal_places": 4
   },
-  "date": "2026-12-18",
-  "as_of": "2026-12-18",
-  "previous_trading_date": "2026-12-17",
+  "date": "2026-12-21",
+  "as_of": "2026-12-21",
+  "previous_trading_date": "2026-12-18",
   "price": {
-    "open": 39030.44,
-    "high": 39409.04,
-    "low": 38131.29,
-    "close": 38437.38
+    "open": 38879.71,
+    "high": 39621.2,
+    "low": 38759.42,
+    "close": 39520.69
   },
   "metrics": {
-    "rsi_6": 52.7294,
-    "rsi_12": 45.9567,
-    "ma_5": 37340.272,
-    "ma_20": 38969.998,
-    "ma_60": 43281.683,
-    "ma_120": 44226.9647
+    "rsi_6": 62.5619,
+    "rsi_12": 51.1314,
+    "ma_5": 37838.776,
+    "ma_20": 39105.438,
+    "ma_60": 43145.0472,
+    "ma_120": 44184.8724
   },
   "state_after_close": {
     "rsi_6": {
-      "average_gain": 434.996677108875,
-      "average_loss": 389.963175277577
+      "average_gain": 543.04889759073,
+      "average_loss": 324.969312731314
     },
     "rsi_12": {
-      "average_gain": 427.418605569803,
-      "average_loss": 502.627533283495
+      "average_gain": 482.07622177232,
+      "average_loss": 460.74190550987
     }
   },
   "weekly_rsi": {
@@ -56,25 +56,16 @@
       "status": "final"
     },
     "current_week": {
-      "week_start": "2026-12-14",
-      "period_start": "2026-12-14",
-      "period_end": "2026-12-18",
-      "close": 38437.38,
-      "trading_days": 5,
-      "rsi_6": 40.7634,
-      "rsi_12": 42.6507,
-      "status": "final"
+      "week_start": "2026-12-21",
+      "period_start": "2026-12-21",
+      "period_end": "2026-12-21",
+      "close": 39520.69,
+      "trading_days": 1,
+      "rsi_6": 44.9735,
+      "rsi_12": 45.0039,
+      "status": "provisional"
     },
     "recent_12w": [
-      {
-        "week_start": "2026-09-28",
-        "period_start": "2026-09-29",
-        "period_end": "2026-10-02",
-        "close": 48475.74,
-        "trading_days": 4,
-        "rsi_6": 75.6422,
-        "rsi_12": 70.6369
-      },
       {
         "week_start": "2026-10-05",
         "period_start": "2026-10-05",
@@ -173,23 +164,19 @@
         "trading_days": 5,
         "rsi_6": 40.7634,
         "rsi_12": 42.6507
+      },
+      {
+        "week_start": "2026-12-21",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-21",
+        "close": 39520.69,
+        "trading_days": 1,
+        "rsi_6": 44.9735,
+        "rsi_12": 45.0039
       }
     ]
   },
   "records": [
-    {
-      "date": "2026-09-21",
-      "open": 47207.3,
-      "high": 47750.98,
-      "low": 47207.3,
-      "close": 47718.84,
-      "rsi_6": 72.6464,
-      "rsi_12": 64.0928,
-      "ma_5": 46509.596,
-      "ma_20": 46405.535,
-      "ma_60": 45224.6977,
-      "ma_120": 43157.2128
-    },
     {
       "date": "2026-09-22",
       "open": 47981.04,
@@ -956,30 +943,37 @@
       "ma_20": 38969.998,
       "ma_60": 43281.683,
       "ma_120": 44226.9647
+    },
+    {
+      "date": "2026-12-21",
+      "open": 38879.71,
+      "high": 39621.2,
+      "low": 38759.42,
+      "close": 39520.69,
+      "rsi_6": 62.5619,
+      "rsi_12": 51.1314,
+      "ma_5": 37838.776,
+      "ma_20": 39105.438,
+      "ma_60": 43145.0472,
+      "ma_120": 44184.8724
     }
   ],
   "margin_financing": {
     "status": "final",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "unit": "thousand_twd",
-    "previous_balance": 424526530,
-    "current_balance": 421964389,
-    "daily_change": -2562141,
-    "current_balance_billion_twd": 4219.6439,
-    "daily_change_billion_twd": -25.6214,
-    "current_balance_yi_twd": 4219.6439,
-    "daily_change_yi_twd": -25.6214,
+    "previous_balance": 421972224,
+    "current_balance": 424005710,
+    "daily_change": 2033486,
+    "current_balance_billion_twd": 4240.0571,
+    "daily_change_billion_twd": 20.3349,
+    "current_balance_yi_twd": 4240.0571,
+    "daily_change_yi_twd": 20.3349,
     "recent_5d": {
       "status": "complete",
       "valid_days": 5,
       "missing_dates": [],
       "records": [
-        {
-          "date": "2026-12-14",
-          "previous_balance_thousand_twd": 423824097,
-          "current_balance_thousand_twd": 419654018,
-          "daily_change_thousand_twd": -4170079
-        },
         {
           "date": "2026-12-15",
           "previous_balance_thousand_twd": 419654018,
@@ -1003,15 +997,21 @@
           "previous_balance_thousand_twd": 424526530,
           "current_balance_thousand_twd": 421964389,
           "daily_change_thousand_twd": -2562141
+        },
+        {
+          "date": "2026-12-21",
+          "previous_balance_thousand_twd": 421972224,
+          "current_balance_thousand_twd": 424005710,
+          "daily_change_thousand_twd": 2033486
         }
       ],
-      "net_change": -1859708,
-      "net_change_billion_twd": -18.5971,
-      "net_change_yi_twd": -18.5971,
-      "balance_diff": -1859708,
-      "balance_diff_billion_twd": -18.5971,
-      "balance_diff_yi_twd": -18.5971,
-      "trend": "decreasing"
+      "net_change": 4343857,
+      "net_change_billion_twd": 43.4386,
+      "net_change_yi_twd": 43.4386,
+      "balance_diff": 4351692,
+      "balance_diff_billion_twd": 43.5169,
+      "balance_diff_yi_twd": 43.5169,
+      "trend": "increasing"
     },
     "source": {
       "provider": "Taiwan Stock Exchange (TWSE)",
@@ -1019,6 +1019,6 @@
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN",
       "select_type": "MS"
     },
-    "updated_at": "2026-12-18T21:07:56+08:00"
+    "updated_at": "2026-12-21T21:07:57+08:00"
   }
 }
