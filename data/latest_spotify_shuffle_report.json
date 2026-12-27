@@ -2,13 +2,13 @@
   "schema_version": 1,
   "version": "V2.0-in-place",
   "mode": "in_place_reorder_zero_delete",
-  "run_id": "b8961e87-0cf9-4565-81ca-5f4c17a766df",
-  "run_date": "2026-12-20",
-  "started_at": "2026-12-20T23:04:19+08:00",
-  "completed_at": "2026-12-20T23:12:02+08:00",
-  "updated_at": "2026-12-20T23:12:02+08:00",
+  "run_id": "f0232089-78b6-4357-9533-19e8986b05e1",
+  "run_date": "2026-12-27",
+  "started_at": "2026-12-27T23:04:19+08:00",
+  "completed_at": "2026-12-27T23:11:59+08:00",
+  "updated_at": "2026-12-27T23:11:59+08:00",
   "overall_status": "SUCCESS",
-  "human_summary": "全部 8 個歌單原地重排完成且全量核對通過（零刪歌、加入日期完整保留，共搬移 568 步）。",
+  "human_summary": "全部 8 個歌單原地重排完成且全量核對通過（零刪歌、加入日期完整保留，共搬移 608 步）。",
   "next_retry_at": null,
   "retry_in_minutes": null,
   "summary": {
@@ -18,7 +18,7 @@
     "skipped": 0,
     "failed": 0,
     "unknown_write_outcome": 0,
-    "total_moves_executed": 568,
+    "total_moves_executed": 608,
     "tracks_deleted": 0,
     "tracks_readded": 0,
     "added_at_preserved": true
@@ -33,8 +33,8 @@
       "actual_name": "西洋",
       "status": "SUCCESS",
       "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
-      "before_total": 38,
-      "after_total": 38,
+      "before_total": 83,
+      "after_total": 83,
       "effective_keep_first": 10,
       "protected_items": 8,
       "protected_breakdown": {
@@ -43,24 +43,24 @@
         "unavailable_or_restricted": 8,
         "non_track_or_null": 0
       },
-      "shuffled_count": 28,
-      "lis_skipped_moves": 8,
-      "moves_executed": 20,
-      "positions_changed": 28,
-      "verified_snapshot_id": "AAAAcF8IMM435JgVW7krNqnft4IFB7Na"
+      "shuffled_count": 73,
+      "lis_skipped_moves": 16,
+      "moves_executed": 57,
+      "positions_changed": 72,
+      "verified_snapshot_id": "AAAAsiXEulOsIMeEYfJkXXpTdMR0vwro"
     },
     {
       "order": 2,
       "name": "愛聽歌單",
       "uri": "spotify:playlist:0eht47awaBbftfNOG5wqOc",
       "url": "https://open.spotify.com/playlist/0eht47awaBbftfNOG5wqOc",
-      "keep_first": 5,
+      "keep_first": 10,
       "actual_name": "愛聽歌單",
       "status": "SUCCESS",
       "reason": "原地重排完成且全量核對通過（零刪歌、加入日期保留）",
-      "before_total": 82,
-      "after_total": 82,
-      "effective_keep_first": 5,
+      "before_total": 84,
+      "after_total": 84,
+      "effective_keep_first": 10,
       "protected_items": 19,
       "protected_breakdown": {
         "total": 19,
@@ -68,11 +68,11 @@
         "unavailable_or_restricted": 18,
         "non_track_or_null": 0
       },
-      "shuffled_count": 77,
-      "lis_skipped_moves": 13,
-      "moves_executed": 64,
-      "positions_changed": 77,
-      "verified_snapshot_id": "AAADe+sJohLiraK6i8b6yWaBeIM38soF"
+      "shuffled_count": 74,
+      "lis_skipped_moves": 12,
+      "moves_executed": 62,
+      "positions_changed": 74,
+      "verified_snapshot_id": "AAADxqT84TFgrsKya/bhDuXVgtYe5SAB"
     },
     {
       "order": 3,
@@ -94,10 +94,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 98,
-      "lis_skipped_moves": 17,
-      "moves_executed": 81,
-      "positions_changed": 97,
-      "verified_snapshot_id": "AAACdTk7IeJxMsMuYQWBlARqEjpgVVJA"
+      "lis_skipped_moves": 18,
+      "moves_executed": 80,
+      "positions_changed": 98,
+      "verified_snapshot_id": "AAACxgKibBrRy2Vd1TnVmnymo7arvlAF"
     },
     {
       "order": 4,
@@ -119,10 +119,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 43,
-      "lis_skipped_moves": 11,
-      "moves_executed": 32,
-      "positions_changed": 40,
-      "verified_snapshot_id": "AAAAnl0BONNL0R5psngYH7WHJe5WkBPg"
+      "lis_skipped_moves": 9,
+      "moves_executed": 34,
+      "positions_changed": 43,
+      "verified_snapshot_id": "AAAAvrdpVtkEdi04ErL0m/F0r7kZdyBj"
     },
     {
       "order": 5,
@@ -144,10 +144,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 200,
-      "lis_skipped_moves": 25,
-      "moves_executed": 175,
-      "positions_changed": 200,
-      "verified_snapshot_id": "AAADsHqQsZ2Lq56EdIabZp77gTNs3KlS"
+      "lis_skipped_moves": 24,
+      "moves_executed": 176,
+      "positions_changed": 199,
+      "verified_snapshot_id": "AAAEYPL1fdv29HCxbqnSyeA393pO7gmo"
     },
     {
       "order": 6,
@@ -169,10 +169,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 87,
-      "lis_skipped_moves": 12,
-      "moves_executed": 75,
-      "positions_changed": 87,
-      "verified_snapshot_id": "AAABRaAD8yOkxSsXLrMpCehBvMppjBZP"
+      "lis_skipped_moves": 14,
+      "moves_executed": 73,
+      "positions_changed": 86,
+      "verified_snapshot_id": "AAABkTJZZ3AS/TXAaGTvutWZdwrgBNc4"
     },
     {
       "order": 7,
@@ -194,10 +194,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 101,
-      "lis_skipped_moves": 17,
-      "moves_executed": 84,
-      "positions_changed": 100,
-      "verified_snapshot_id": "AAABYxlDaWzCtVS+Wvup/k1WxWKWrHIG"
+      "lis_skipped_moves": 15,
+      "moves_executed": 86,
+      "positions_changed": 101,
+      "verified_snapshot_id": "AAABtwOGQMs4AYuGFtcu/t5uEO01Wt1h"
     },
     {
       "order": 8,
@@ -219,10 +219,10 @@
         "non_track_or_null": 0
       },
       "shuffled_count": 50,
-      "lis_skipped_moves": 13,
-      "moves_executed": 37,
-      "positions_changed": 49,
-      "verified_snapshot_id": "AAABJxcl2Lh0lxwQsDbT/iXSztCVHkDK"
+      "lis_skipped_moves": 10,
+      "moves_executed": 40,
+      "positions_changed": 48,
+      "verified_snapshot_id": "AAABTA9FhUN2juDv70MP4uKtWmMdsqJR"
     }
   ]
 }
