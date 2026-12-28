@@ -9,6 +9,12 @@
   - 個股完成標記：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_stock_ready.json`
   - 盤前精簡個股資料（優先讀取，僅含 `2330`、`00632R`、`00631L`，完整保留 2330 近 20 日預計算 RSI6/12、MA 與法人背景；完整版 `latest_stock_analysis.json` 作備援）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_premarket_stocks.json`
 - 排程觸發即代表正式執行；不得要求確認，不得自動交易，不做當沖。
+- 視覺化戰情室輸出（比照收盤分析，背景排程穩定模式）：
+  1. 強制使用 Python `matplotlib` 直接繪製 **2 張高清 PNG 圖表**顯示於報告中（**禁止使用背景不穩定的 Canvas HTML**）：
+     - **圖 1（`TAIEX Pre-Market Price & RSI6/12 Map`）**：上下兩格；上圖畫近 60 日 TAIEX 收盤、`MA5/MA20/MA60` 與 `R1/R2/S1/S2` 水平線（標註實際數字）；下圖畫預計算 `RSI6` 與 `RSI12` 走勢及 `80/50/20` 參考線。
+     - **圖 2（`Global Overnight & 2330 Pre-Market Dashboard`）**：左右兩格；左圖畫隔夜與亞洲漲跌幅橫條圖（`SOX`, `Nasdaq`, `Dow`, `SP500`, `TSM ADR`, `NQ=F`, `ES=F`, `TX Night`, `KOSPI`, `Nikkei225`，依實際有效欄位繪製、缺值不捏造）；右圖畫今日 `Up% vs Down%` 機率條與 `2330` 防守／前收／轉強價位對照。
+  2. **防亂碼鐵律**：圖表標題、座標軸、圖例與數字標註**一律使用英文與簡潔代號**（嚴禁中文字元入圖，避免 Linux 沙盒缺字型產生方塊亂碼）。
+  3. 文字正文維持繁體中文、搭配燈號／Markdown 精簡表格與 30～60 秒第一畫面速讀，完整保留附錄 A 第 19 節與兩段 RSI 更新。
 
 ---
 
