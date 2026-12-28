@@ -48,8 +48,13 @@ function collectAsiaMarketSnapshot() {
   }
 
   try {
-    const snapshot = asiaBuildSnapshot_(new Date());
+    const now = new Date();
+    const snapshot = asiaBuildSnapshot_(now);
     asiaPersistSnapshot_(snapshot);
+    // 20261229 盤前 08:35～08:50 同步發佈整合盤前快照至 GitHub（<= 08:50 鎖定截止基準）
+    if (typeof publishPremarketSnapshotToGithub_ === 'function') {
+      publishPremarketSnapshotToGithub_(now, snapshot, false);
+    }
     console.log(JSON.stringify(snapshot));
     return snapshot;
   } catch (error) {

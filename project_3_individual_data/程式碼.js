@@ -1042,6 +1042,29 @@ function writeOutputs_(folders,asOf,generatedAt,daily,monthly,yearly,skipLatestP
   //20261203 陳威良 線上問題 同步發佈至GitHub公開data/latest_stock_analysis.json與latest_stock_ready.json（失敗不中斷主流程）
   publishToGithub_('data/latest_stock_analysis.json',analysisDoc,'chore(data): update stock analysis '+asOf);
   publishToGithub_('data/latest_stock_ready.json',readyDoc,'chore(data): update stock ready '+asOf);
+  //20261229 盤前分析同步發佈精簡個股檔（僅 2330、00632R、00631L）供 Gemini 網頁版穩定讀取
+  publishToGithub_('data/latest_premarket_stocks.json',buildPremarketStocksDoc_(analysisDoc),'chore(data): update premarket stocks '+asOf);
+}
+
+/** 產出盤前分析專用精簡個股檔：僅保留 2330（權值確認）與條件式 ETF 00632R、00631L。 */
+function buildPremarketStocksDoc_(analysisDoc) {
+  const keep = ['2330', '00632R', '00631L'];
+  const srcStocks = (analysisDoc && analysisDoc.stocks) ? analysisDoc.stocks : {};
+  const filtered = {};
+  keep.forEach(sym => {
+    if (srcStocks[sym]) filtered[sym] = srcStocks[sym];
+  });
+  return {
+    schema_version: analysisDoc.schema_version || 1,
+    algorithm_version: analysisDoc.algorithm_version || 'stock-metrics-v1',
+    generated_at: analysisDoc.generated_at,
+    as_of: analysisDoc.as_of,
+    timeframe: 'premarket_stocks',
+    stock_order: keep.filter(sym => !!filtered[sym]),
+    source: analysisDoc.source,
+    calculation: analysisDoc.calculation,
+    stocks: filtered
+  };
 }
 
 //20261203 陳威良 線上問題 新增GitHub公開唯讀JSON同步工具與手動立即同步入口
@@ -1108,6 +1131,7 @@ function syncLatestStockToGithub() {
   const analysis = readJson_(folders.analysis_input, analysisName);
   const result = {
     stock_analysis: analysis ? publishToGithub_('data/latest_stock_analysis.json', analysis, 'chore(data): sync stock analysis ' + (ready.as_of || '')) : {status: 'missing_analysis_file'},
+    premarket_stocks: analysis ? publishToGithub_('data/latest_premarket_stocks.json', buildPremarketStocksDoc_(analysis), 'chore(data): sync premarket stocks ' + (ready.as_of || '')) : {status: 'missing_analysis_file'},
     stock_ready: publishToGithub_('data/latest_stock_ready.json', ready, 'chore(data): sync stock ready ' + (ready.as_of || ''))
   };
   console.log(JSON.stringify(result));

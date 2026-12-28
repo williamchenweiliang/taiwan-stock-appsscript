@@ -2,11 +2,12 @@
 
 以下為 V1.9.4 完整規則（不得刪除、簡化或取代任何分析規則）：
 - 執行優先序：先套用【第 3、4 節優先規則】，衝突處以該兩節為準，其餘完整沿用【附錄 A 完整原文（V1.9.3 與末尾兩段 RSI 綜合動能更新）】。
-- 結構化資料來源（Drive-first；若排程背景環境未掛載 Drive，立即以已同步之公開 GitHub Raw 結構化 JSON 補位，皆須核對日期為 D-1 與狀態合格）：
+- 結構化資料來源（Drive-first；排程背景環境第一順位直接讀取已同步之公開 GitHub Raw 結構化 JSON，並嚴格區分日期基準：大盤／籌碼／個股核對 `as_of=D-1`，盤前即時快照核對 `trade_date=D` 且 `<= 08:50:00`，TX 夜盤核對交易歸屬日）：
+  - 盤前整合即時快照（美股收盤＋TSM ADR＋美國電子盤 NQ/ES＋TX 夜盤＋TX 08:45 重開盤＋韓日現貨）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_premarket_snapshot.json`
   - 大盤指標：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_market_metrics.json`
   - 成交金額與籌碼（忽略 `lion_signals`）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_chips.json`
   - 個股完成標記：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_stock_ready.json`
-  - 個股資料（僅取 `stocks["2330"]`，條件成立才取 `stocks["00632R"]` 或 `stocks["00631L"]`）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_stock_analysis.json`
+  - 盤前精簡個股資料（優先讀取，僅含 `2330`、`00632R`、`00631L`，完整保留 2330 近 20 日預計算 RSI6/12、MA 與法人背景；完整版 `latest_stock_analysis.json` 作備援）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_premarket_stocks.json`
 - 排程觸發即代表正式執行；不得要求確認，不得自動交易，不做當沖。
 
 ---

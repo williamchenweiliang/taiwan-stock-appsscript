@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "version": "V1.9.4",
+  "trade_date": "2026-12-29",
+  "cutoff_taipei": "2026-12-29T08:50:00+08:00",
+  "generated_at": "2026-12-29T00:38:36+08:00",
+  "within_0850_cutoff": true,
+  "us_close_and_adr": {
+    "SOX": {
+      "symbol": "^SOX",
+      "status": "valid",
+      "close": 9671.63,
+      "prev_close": 9743.25,
+      "change_pct": -0.74,
+      "market_timestamp": "2026-12-28T22:30:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:36+08:00",
+      "source": "yahoo_finance"
+    },
+    "Nasdaq": {
+      "symbol": "^IXIC",
+      "status": "valid",
+      "close": 24984.58,
+      "prev_close": 25187.15,
+      "change_pct": -0.8,
+      "market_timestamp": "2026-12-28T22:30:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:36+08:00",
+      "source": "yahoo_finance"
+    },
+    "Dow": {
+      "symbol": "^DJI",
+      "status": "valid",
+      "close": 50450.17,
+      "prev_close": 50539.15,
+      "change_pct": -0.18,
+      "market_timestamp": "2026-12-28T22:30:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:36+08:00",
+      "source": "yahoo_finance"
+    },
+    "SP500": {
+      "symbol": "^GSPC",
+      "status": "valid",
+      "close": 7397.9,
+      "prev_close": 7430.93,
+      "change_pct": -0.44,
+      "market_timestamp": "2026-12-28T22:30:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:37+08:00",
+      "source": "yahoo_finance"
+    },
+    "TSM_ADR": {
+      "symbol": "TSM",
+      "status": "valid",
+      "close": 343.73,
+      "prev_close": 348.11,
+      "change_pct": -1.26,
+      "market_timestamp": "2026-12-28T22:30:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:37+08:00",
+      "source": "yahoo_finance"
+    }
+  },
+  "us_electronic_futures": {
+    "NQ_FUT": {
+      "symbol": "NQ=F",
+      "status": "valid",
+      "close": 28016.5,
+      "prev_close": 28272.5,
+      "change_pct": -0.91,
+      "market_timestamp": "2026-12-28T13:00:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:37+08:00",
+      "source": "yahoo_finance"
+    },
+    "ES_FUT": {
+      "symbol": "ES=F",
+      "status": "valid",
+      "close": 7455.5,
+      "prev_close": 7494.25,
+      "change_pct": -0.52,
+      "market_timestamp": "2026-12-28T13:00:00+08:00",
+      "exchange_timezone": "America/New_York",
+      "fetched_at": "2026-12-29T00:38:37+08:00",
+      "source": "yahoo_finance"
+    }
+  },
+  "tx_night_session": {
+    "status": "valid",
+    "contract": "TX",
+    "contract_month": "202701",
+    "trading_session": "盤後",
+    "attribution_date": "2026-12-24",
+    "session_window_note": "2026-12-28 15:00 至 2026-12-29 05:00（跨假日時依期交所實際盤後起迄）",
+    "open": 37450.0,
+    "high": 38203.0,
+    "low": 37272.0,
+    "last": 38162.0,
+    "change": 798.0,
+    "change_pct": 2.14,
+    "volume": 36025,
+    "open_interest": 119912,
+    "open_interest_source_session": "一般（與夜盤成交量分開保存）",
+    "market_timestamp": "2026-12-24T05:00:00+08:00",
+    "fetched_at": "2026-12-29T00:38:38+08:00",
+    "source": "taifex_openapi"
+  },
+  "tx_reopen_0845": {
+    "status": "NOT_OPEN_YET",
+    "note": "台指期日盤 08:45 開盤，將於 08:45～08:50 由 GAS 更新"
+  },
+  "asia_markets": {
+    "KOSPI": {
+      "market": "KOSPI",
+      "base_weight": 0.7,
+      "status": "STALE",
+      "fetched_at": "2026-12-29T00:38:38+08:00",
+      "current": 5139.09,
+      "change_pct": -2.05,
+      "market_status": "CLOSE",
+      "market_timestamp": "2026-12-28T19:15:00+08:00",
+      "age_minutes": 323.6,
+      "freshness_factor": 0.0,
+      "freshness_label": "STALE",
+      "effective_weight": 0.0,
+      "source": "naver_finance"
+    },
+    "Nikkei225": {
+      "market": "Nikkei225",
+      "base_weight": 0.18,
+      "status": "MARKET_CLOSED",
+      "fetched_at": "2026-12-29T00:38:38+08:00",
+      "effective_weight": 0.0,
+      "market_timestamp": "2026-12-28T14:30:00+08:00",
+      "source": "yahoo_finance"
+    },
+    "TOPIX": {
+      "market": "TOPIX",
+      "base_weight": 0.12,
+      "status": "MARKET_CLOSED",
+      "effective_weight": 0.0,
+      "fetched_at": "2026-12-29T00:38:38+08:00",
+      "note": "日本休市不重分配權重"
+    }
+  },
+  "rules_reminders": [
+    "asia_markets.status=READY 僅代表 coverage>=70%，不等於亞洲強訊號，仍須核對韓日同向與漲跌幅門檻",
+    "tx_reopen_0845 與 tx_night_session 嚴格分開，禁止混入夜盤 OHLC",
+    "tx_night_session.volume（夜盤成交量）與 open_interest（一般盤未平倉）分開判讀"
+  ]
+}
