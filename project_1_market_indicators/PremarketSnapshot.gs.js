@@ -68,6 +68,9 @@ function buildPremarketSnapshot_(now, tradeDate, asiaSnapshot) {
     ? pmSafeFetch_('TX_REOPEN_0845', () => pmFetchTxReopen0845_(now))
     : {status: 'NOT_OPEN_YET', note: '台指期日盤 08:45 開盤，目前尚未進入 08:45～08:50 觀察窗'};
 
+  const rawAsia = asiaSnapshot || asiaBuildSnapshot_(now);
+  const asiaNormalized = pmAttachFlatAsiaFields_(rawAsia);
+
   return {
     schema_version: 1,
     version: 'V1.9.4',
@@ -79,13 +82,38 @@ function buildPremarketSnapshot_(now, tradeDate, asiaSnapshot) {
     us_electronic_futures: usFutures,
     tx_night_session: txNight,
     tx_reopen_0845: txReopen0845,
-    asia_markets: asiaSnapshot || asiaBuildSnapshot_(now),
+    asia_markets: asiaNormalized,
     rules_reminders: [
       'asia_markets.status=READY 僅代表 coverage>=70%，不等於亞洲強訊號，仍須核對韓日同向與漲跌幅門檻',
       'tx_reopen_0845 與 tx_night_session 嚴格分開，禁止混入夜盤 OHLC',
       'tx_night_session.volume（夜盤成交量）與 open_interest（一般盤未平倉）分開判讀',
     ],
   };
+}
+
+/** 保留原 asia_markets.markets 結構，同時補上扁平化 KOSPI / Nikkei225 / TOPIX（統一 change_pct 欄名）避免漏讀。 */
+function pmAttachFlatAsiaFields_(rawAsia) {
+  const out = Object.assign({}, rawAsia || {});
+  const mkts = (rawAsia && rawAsia.markets) ? rawAsia.markets : {};
+  const mapOne = (m) => {
+    if (!m) return {status: 'MISSING', change_pct: null};
+    return {
+      status: m.validation_status || m.market_status || 'MISSING',
+      current: m.current !== undefined ? m.current : null,
+      prev_close: m.previous_close !== undefined ? m.previous_close : null,
+      change_pct: m.change_percent !== undefined ? m.change_percent : null,
+      taipei_timestamp: m.taipei_timestamp || null,
+      age_minutes: m.age_minutes !== undefined ? m.age_minutes : null,
+      effective_weight: m.effective_weight !== undefined ? m.effective_weight : 0,
+      source: m.source || null,
+    };
+  };
+  out.KOSPI = mapOne(mkts.KOSPI);
+  out.Nikkei225 = mapOne(mkts.NIKKEI225);
+  out.TOPIX = mapOne(mkts.TOPIX);
+  out.coverage_pct = (rawAsia && rawAsia.quality && rawAsia.quality.asia_coverage_pct !== undefined)
+    ? rawAsia.quality.asia_coverage_pct : null;
+  return out;
 }
 
 function pmSafeFetch_(label, fn) {

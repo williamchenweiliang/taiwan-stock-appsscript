@@ -10,10 +10,10 @@
   - 盤前精簡個股資料（優先讀取，僅含 `2330`、`00632R`、`00631L`，完整保留 2330 近 20 日預計算 RSI6/12、MA 與法人背景；完整版 `latest_stock_analysis.json` 作備援）：`https://raw.githubusercontent.com/williamchenweiliang/taiwan-stock-appsscript/main/data/latest_premarket_stocks.json`
 - 排程觸發即代表正式執行；不得要求確認，不得自動交易，不做當沖。
 - 視覺化戰情室輸出（比照收盤分析，背景排程穩定模式）：
-  1. 強制使用 Python `matplotlib` 直接繪製 **2 張高清 PNG 圖表**顯示於報告中（**禁止使用背景不穩定的 Canvas HTML**）：
-     - **圖 1（`TAIEX Pre-Market Price & RSI6/12 Map`）**：上下兩格；上圖畫近 60 日 TAIEX 收盤、`MA5/MA20/MA60` 與 `R1/R2/S1/S2` 水平線（標註實際數字）；下圖畫預計算 `RSI6` 與 `RSI12` 走勢及 `80/50/20` 參考線。
-     - **圖 2（`Global Overnight & 2330 Pre-Market Dashboard`）**：左右兩格；左圖畫隔夜與亞洲漲跌幅橫條圖（`SOX`, `Nasdaq`, `Dow`, `SP500`, `TSM ADR`, `NQ=F`, `ES=F`, `TX Night`, `KOSPI`, `Nikkei225`，依實際有效欄位繪製、缺值不捏造）；右圖畫今日 `Up% vs Down%` 機率條與 `2330` 防守／前收／轉強價位對照。
-  2. **防亂碼鐵律**：圖表標題、座標軸、圖例與數字標註**一律使用英文與簡潔代號**（嚴禁中文字元入圖，避免 Linux 沙盒缺字型產生方塊亂碼）。
+  1. 強制使用 Python `matplotlib` 直接繪製 **2 張高清 PNG 圖表**並採 **「圖文穿插排版」** 直接放在對應的繁體中文分析段落旁（**禁止把圖表全部集中在開頭或結尾，禁止使用背景不穩定的 Canvas HTML**）：
+     - **圖 1（加權指數盤前技術與 RSI6/12 動能圖）**：放於「一、今日關鍵依據」段落旁。上下兩格；上圖畫近 60 日加權收盤、`MA5/MA20/MA60` 與 `R1/R2/S1/S2` 水平線（標註實際數字）；下圖畫預計算 `RSI6` 與 `RSI12` 走勢及 `80/50/20` 參考線。
+     - **圖 2（全球隔夜、亞洲與台積電 2330 盤前儀表板）**：放於「二、海外與前一晚重大風險」段落旁。左右兩格；左圖畫隔夜與亞洲漲跌幅橫條圖（費半 SOX、那指、道瓊、標普、台積電 ADR、NQ/ES 電子盤、台指期夜盤／08:45 重開盤、韓股 KOSPI、日經 225，依實際有效欄位繪製、缺值不捏造；台股紅漲綠跌）；右圖畫今日上漲／下跌機率條與台積電 `2330` 防守／前收／轉強價位對照。
+  2. **繁體中文圖表與防亂碼鐵律**：圖表標題、座標軸、圖例與標註**優先使用繁體中文**；繪圖前先檢查系統中文字型（如 Noto Sans CJK / WenQuanYi），若無則自動下載 Google 官方輕量繁體中文字型 `https://github.com/notofonts/noto-cjk/raw/main/Sans/SubsetOTF/TC/NotoSansTC-Regular.otf` 至 `/tmp/` 並透過 `matplotlib.font_manager.fontManager.addfont()` 註冊，同時設定 `plt.rcParams['axes.unicode_minus'] = False`（僅在斷網無法載入中文字型時才自動退回英文，嚴禁出現方塊亂碼）。
   3. 文字正文維持繁體中文、搭配燈號／Markdown 精簡表格與 30～60 秒第一畫面速讀，完整保留附錄 A 第 19 節與兩段 RSI 更新。
 
 ---
