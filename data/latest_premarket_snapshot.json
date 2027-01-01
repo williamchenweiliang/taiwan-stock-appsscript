@@ -1,58 +1,58 @@
 {
   "schema_version": 1,
   "version": "V1.9.4",
-  "trade_date": "2026-12-31",
-  "cutoff_taipei": "2026-12-31T08:50:00+08:00",
-  "generated_at": "2026-12-31T08:48:03+08:00",
+  "trade_date": "2027-01-01",
+  "cutoff_taipei": "2027-01-01T08:50:00+08:00",
+  "generated_at": "2027-01-01T08:23:03+08:00",
   "within_0850_cutoff": true,
   "us_close_and_adr": {
     "SOX": {
       "status": "VALID",
       "symbol": "^SOX",
-      "close": 9491.35,
-      "prev_close": 9634.8,
-      "change_pct": -1.49,
-      "market_timestamp": "2026-12-30T22:30:00+08:00",
+      "close": 9339.92,
+      "prev_close": 9491.35,
+      "change_pct": -1.6,
+      "market_timestamp": "2026-12-31T22:30:00+08:00",
       "exchange_timezone": "America/New_York",
       "source": "yahoo_finance"
     },
     "Nasdaq": {
       "status": "VALID",
       "symbol": "^IXIC",
-      "close": 24729.82,
-      "prev_close": 24936.33,
-      "change_pct": -0.83,
-      "market_timestamp": "2026-12-30T22:30:00+08:00",
+      "close": 24493.17,
+      "prev_close": 24729.82,
+      "change_pct": -0.96,
+      "market_timestamp": "2026-12-31T22:30:00+08:00",
       "exchange_timezone": "America/New_York",
       "source": "yahoo_finance"
     },
     "Dow": {
       "status": "VALID",
       "symbol": "^DJI",
-      "close": 49962.51,
-      "prev_close": 50455.94,
-      "change_pct": -0.98,
-      "market_timestamp": "2026-12-30T22:30:00+08:00",
+      "close": 49520.78,
+      "prev_close": 49962.51,
+      "change_pct": -0.88,
+      "market_timestamp": "2026-12-31T22:30:00+08:00",
       "exchange_timezone": "America/New_York",
       "source": "yahoo_finance"
     },
     "SP500": {
       "status": "VALID",
       "symbol": "^GSPC",
-      "close": 7331.44,
-      "prev_close": 7393.4,
-      "change_pct": -0.84,
-      "market_timestamp": "2026-12-30T22:30:00+08:00",
+      "close": 7265.61,
+      "prev_close": 7331.44,
+      "change_pct": -0.9,
+      "market_timestamp": "2026-12-31T22:30:00+08:00",
       "exchange_timezone": "America/New_York",
       "source": "yahoo_finance"
     },
     "TSM_ADR": {
       "status": "VALID",
       "symbol": "TSM",
-      "close": 341.38,
-      "prev_close": 342.59,
-      "change_pct": -0.35,
-      "market_timestamp": "2026-12-30T22:30:00+08:00",
+      "close": 339.09,
+      "prev_close": 341.38,
+      "change_pct": -0.67,
+      "market_timestamp": "2026-12-31T22:30:00+08:00",
       "exchange_timezone": "America/New_York",
       "source": "yahoo_finance"
     }
@@ -70,41 +70,20 @@
     }
   },
   "tx_night_session": {
-    "status": "VALID",
-    "contract": "TX",
-    "contract_month": "202701",
-    "trading_session": "盤後",
-    "attribution_date": "2026-12-30",
-    "open": 39079,
-    "high": 39303,
-    "low": 38613,
-    "last": 38709,
-    "change": -370,
-    "change_pct": -0.95,
-    "volume": 23648,
-    "open_interest": 123182,
-    "open_interest_session": "一般（與夜盤成交量分開判讀）",
-    "source": "taifex_openapi"
+    "status": "MISSING",
+    "label": "TX_NIGHT",
+    "error": "資料下載失敗：HTTP 403: <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
   },
   "tx_reopen_0845": {
-    "status": "VALID",
-    "symbol_id": "TXFA7-F",
-    "last": 38646,
-    "open": 38425,
-    "high": 38680,
-    "low": 38424,
-    "change": -544,
-    "change_pct": -1.39,
-    "total_volume": 1623,
-    "market_timestamp": "2026-12-31T08:48:03+08:00",
-    "source": "taifex_mis_realtime"
+    "status": "NOT_OPEN_YET",
+    "note": "台指期日盤 08:45 開盤，目前尚未進入 08:45～08:50 觀察窗"
   },
   "asia_markets": {
     "schema_version": 1,
     "collector_version": "asia-market-v1",
     "status": "FAILED",
-    "generated_at": "2026-12-31T08:48:03+08:00",
-    "generated_epoch_ms": 1798678083271,
+    "generated_at": "2027-01-01T08:23:03+08:00",
+    "generated_epoch_ms": 1798762983690,
     "timezone": "Asia/Taipei",
     "collection_window_taipei": "08:35-08:55",
     "markets": {
@@ -117,8 +96,8 @@
         "source_timezone": "Asia/Seoul",
         "source_timestamp": "2026-12-30T20:15:00+09:00",
         "taipei_timestamp": "2026-12-30T19:15:00+08:00",
-        "fetched_at": "2026-12-31T08:48:03+08:00",
-        "age_minutes": 813.05,
+        "fetched_at": "2027-01-01T08:23:03+08:00",
+        "age_minutes": 2228.06,
         "current": 5177.8,
         "previous_close": 5238.5674,
         "change": -60.7674,
@@ -139,7 +118,7 @@
         "provider_delay_minutes": 0,
         "http_status": 200,
         "bar_count": null,
-        "raw_response_hash": "fdc948024ed67566b42e9bf71d54efb3da1df24ada635b1e5fbc40d4808f8584"
+        "raw_response_hash": "55d6e17c47c77d6e6d231064309b02c8b699115ac9fb47d8ee98ed961fbe8d54"
       },
       "NIKKEI225": {
         "market": "NIKKEI225",
@@ -150,8 +129,8 @@
         "source_timezone": "Asia/Tokyo",
         "source_timestamp": "2026-12-30T06:30:00.000Z",
         "taipei_timestamp": "2026-12-30T14:30:00+08:00",
-        "fetched_at": "2026-12-31T08:48:03+08:00",
-        "age_minutes": 1098.05,
+        "fetched_at": "2027-01-01T08:23:03+08:00",
+        "age_minutes": 2513.06,
         "current": 61060.4609,
         "previous_close": 60755.81,
         "change": 304.6509,
@@ -172,7 +151,7 @@
         "provider_delay_minutes": null,
         "http_status": 200,
         "bar_count": 391,
-        "raw_response_hash": "bca17ff6f5a17fe6fdb4153fe5494f8f8755eda36463e8897ee4c8ef71475d3d"
+        "raw_response_hash": "e042c669755a6686237c236778cdaf59fd281ec32719a493dcf94662fd8f7b1e"
       },
       "TOPIX": {
         "market": "TOPIX",
@@ -183,7 +162,7 @@
         "source_timezone": "Asia/Tokyo",
         "source_timestamp": null,
         "taipei_timestamp": null,
-        "fetched_at": "2026-12-31T08:48:03+08:00",
+        "fetched_at": "2027-01-01T08:23:03+08:00",
         "age_minutes": null,
         "current": null,
         "previous_close": null,
@@ -213,7 +192,7 @@
       "prev_close": 5238.5674,
       "change_pct": -1.16,
       "taipei_timestamp": "2026-12-30T19:15:00+08:00",
-      "age_minutes": 813.05,
+      "age_minutes": 2228.06,
       "effective_weight": 0,
       "source": "Naver Finance KOSPI basic JSON"
     },
@@ -223,7 +202,7 @@
       "prev_close": 60755.81,
       "change_pct": 0.5014,
       "taipei_timestamp": "2026-12-30T14:30:00+08:00",
-      "age_minutes": 1098.05,
+      "age_minutes": 2513.06,
       "effective_weight": 0,
       "source": "Yahoo Finance Chart 1m (query1.finance.yahoo.com)"
     },
