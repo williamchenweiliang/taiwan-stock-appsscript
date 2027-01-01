@@ -3,7 +3,7 @@
   "version": "V1.9.4",
   "trade_date": "2027-01-01",
   "cutoff_taipei": "2027-01-01T08:50:00+08:00",
-  "generated_at": "2027-01-01T08:38:03+08:00",
+  "generated_at": "2027-01-01T08:43:03+08:00",
   "within_0850_cutoff": true,
   "us_close_and_adr": {
     "SOX": {
@@ -82,8 +82,8 @@
     "schema_version": 1,
     "collector_version": "asia-market-v1",
     "status": "FAILED",
-    "generated_at": "2027-01-01T08:38:03+08:00",
-    "generated_epoch_ms": 1798763883337,
+    "generated_at": "2027-01-01T08:43:03+08:00",
+    "generated_epoch_ms": 1798764183363,
     "timezone": "Asia/Taipei",
     "collection_window_taipei": "08:35-08:55",
     "markets": {
@@ -96,8 +96,8 @@
         "source_timezone": "Asia/Seoul",
         "source_timestamp": "2026-12-30T20:15:00+09:00",
         "taipei_timestamp": "2026-12-30T19:15:00+08:00",
-        "fetched_at": "2027-01-01T08:38:03+08:00",
-        "age_minutes": 2243.06,
+        "fetched_at": "2027-01-01T08:43:03+08:00",
+        "age_minutes": 2248.06,
         "current": 5177.8,
         "previous_close": 5238.5674,
         "change": -60.7674,
@@ -118,7 +118,7 @@
         "provider_delay_minutes": 0,
         "http_status": 200,
         "bar_count": null,
-        "raw_response_hash": "bfb2c5d464d61643ca277c16d5b48a63b9e283c09b72d46c1a790d2a582c2f55"
+        "raw_response_hash": "f3e665c8546c0f47083e173e0f0acb84ec58182b60b4ed69db4deabe9f4b65d2"
       },
       "NIKKEI225": {
         "market": "NIKKEI225",
@@ -129,8 +129,8 @@
         "source_timezone": "Asia/Tokyo",
         "source_timestamp": "2026-12-30T06:30:00.000Z",
         "taipei_timestamp": "2026-12-30T14:30:00+08:00",
-        "fetched_at": "2027-01-01T08:38:03+08:00",
-        "age_minutes": 2528.06,
+        "fetched_at": "2027-01-01T08:43:03+08:00",
+        "age_minutes": 2533.06,
         "current": 61060.4609,
         "previous_close": 60755.81,
         "change": 304.6509,
@@ -151,7 +151,7 @@
         "provider_delay_minutes": null,
         "http_status": 200,
         "bar_count": 391,
-        "raw_response_hash": "ad8e8a45e98b19586a9c341334629ed24887d65723847362a2c5c1ef23fb26cb"
+        "raw_response_hash": "1c1986349ab7eed353ce0268c2f5a3ed2020e8d9ce7b4cabb78bf6136205a975"
       },
       "TOPIX": {
         "market": "TOPIX",
@@ -162,7 +162,7 @@
         "source_timezone": "Asia/Tokyo",
         "source_timestamp": null,
         "taipei_timestamp": null,
-        "fetched_at": "2027-01-01T08:38:03+08:00",
+        "fetched_at": "2027-01-01T08:43:03+08:00",
         "age_minutes": null,
         "current": null,
         "previous_close": null,
@@ -192,7 +192,7 @@
       "prev_close": 5238.5674,
       "change_pct": -1.16,
       "taipei_timestamp": "2026-12-30T19:15:00+08:00",
-      "age_minutes": 2243.06,
+      "age_minutes": 2248.06,
       "effective_weight": 0,
       "source": "Naver Finance KOSPI basic JSON"
     },
@@ -202,7 +202,7 @@
       "prev_close": 60755.81,
       "change_pct": 0.5014,
       "taipei_timestamp": "2026-12-30T14:30:00+08:00",
-      "age_minutes": 2528.06,
+      "age_minutes": 2533.06,
       "effective_weight": 0,
       "source": "Yahoo Finance Chart 1m (query1.finance.yahoo.com)"
     },
